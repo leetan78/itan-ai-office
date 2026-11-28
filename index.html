@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6e7cf">
-<title>이탄 님의 AI 미니 캐릭터 사무실</title>
+<title>이탄 님의 AI 미니 사무실 · 동물 직원 15명</title>
 <style>
   :root{
     --ink:#4a3728;
@@ -89,19 +89,42 @@
   .now span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;color:#3f5137}
   .next{flex:none;font-size:9.5px;font-weight:800;color:#9a8068;white-space:nowrap;display:none}
 
-  .ticker{
-    display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;
-    position:absolute;left:6px;right:6px;top:6px;z-index:5;padding:2px;
+  /* 보기 전환 (입체 3D ↔ 평면 한눈에) */
+  .seg{
+    flex:none;display:inline-flex;gap:1.5px;padding:1.5px;
+    background:#f0dec0;border:2px solid var(--line);border-radius:11px;box-shadow:0 2px 0 #dcc0a0;
   }
-  .ticker::-webkit-scrollbar{display:none}
-  .tk{
-    flex:none;font-size:9.5px;font-weight:800;color:#9a8068;background:rgba(255,250,239,.9);
-    border:1.5px solid #e7d5b7;border-radius:999px;padding:2px 7px;white-space:nowrap;letter-spacing:-.02em;
+  .seg button{
+    font:inherit;font-size:9.5px;font-weight:900;letter-spacing:-.02em;color:#7a5c40;
+    background:transparent;border:0;border-radius:9px;padding:3px 7px;cursor:pointer;white-space:nowrap;line-height:1.1;
   }
-  .tk b{color:#7a5c40;font-weight:900}
-  .tk.done{opacity:.45}
-  .tk.on{background:#fff3cd;border-color:#e2b96a;color:#7a4d12;box-shadow:0 0 0 2px rgba(226,185,106,.22)}
-  .tk.on b{color:#a4620c}
+  .seg button:active{transform:translateY(1px)}
+  .seg button[aria-pressed="true"]{
+    background:linear-gradient(180deg,#fffdf6,#f9e6c3);color:#7a4a0c;box-shadow:0 1px 0 #cfa76e;
+  }
+
+  /* 하루 전체 스케줄 (07:00~22:00 한눈에, 잘림 없음) */
+  .sched{
+    flex:none;display:flex;align-items:stretch;gap:5px;
+    background:rgba(255,252,244,.94);border:2px solid #e3cba9;border-radius:12px;padding:3px 5px;
+  }
+  .sched .lab{
+    flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+    font-size:7.4px;font-weight:900;color:#a5865f;line-height:1.15;padding:0 5px 0 2px;
+    border-right:1.5px dashed #e3cba9;letter-spacing:-.04em;
+  }
+  .sched .lab b{font-size:10.5px;color:#8a6a4e}
+  .sched-list{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;min-width:0}
+  .sched .sc{
+    display:flex;flex-direction:column;justify-content:center;gap:0;min-width:0;
+    padding:1.5px 4px 2px;border:1.5px solid #e7d5b7;border-radius:8px;background:#fffdf7;
+  }
+  .sched .sc b{font-size:8.6px;font-weight:900;color:#a5865f;font-variant-numeric:tabular-nums;line-height:1.2}
+  .sched .sc span{font-size:8.2px;font-weight:800;color:#6b5440;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;letter-spacing:-.03em}
+  .sched .sc.done{opacity:.42}
+  .sched .sc.on{background:#fff1c9;border-color:#e2b96a;box-shadow:0 0 0 1.5px rgba(226,185,106,.28)}
+  .sched .sc.on b{color:#a4620c}
+  .sched .sc.on span{color:#7a4d12}
 
   /* ---------------- map ---------------- */
   .map-wrap{
@@ -144,26 +167,22 @@
   .dim{opacity:.34;transition:opacity .35s ease}
   #world g{transition:opacity .35s ease}
 
-  /* character animation */
-  .ch .sh{opacity:.9}
-  .ch .leg{transform-box:fill-box}
-  .ch .arm{transform-box:fill-box}
-  .ch .head{transform-box:fill-box;transform-origin:50% 100%}
+  /* character animation — 아주 느리고 작게 */
+  .ch .leg{transform-box:fill-box;transform-origin:50% 0%}
+  .ch .arm{transform-box:fill-box;transform-origin:50% 6%}
   .ch .eyes{transform-box:fill-box;transform-origin:center}
-  .ch .bob{transform-box:fill-box;transform-origin:50% 100%}
-  .ch.idle .bob{animation:chBob 3.6s ease-in-out infinite}
-  .ch.idle .head{animation:headTilt 5.2s ease-in-out infinite}
-  .ch.typing .armL{animation:typeArm .42s ease-in-out infinite alternate}
-  .ch.typing .armR{animation:typeArm .42s ease-in-out infinite alternate;animation-delay:-.21s}
-  .ch.typing .bob{animation:chBob 1.7s ease-in-out infinite}
-  .ch.walking .legL{animation:legSwing .5s ease-in-out infinite alternate}
-  .ch.walking .legR{animation:legSwing .5s ease-in-out infinite alternate-reverse}
-  .ch.walking .armL{animation:armSwing .5s ease-in-out infinite alternate-reverse}
-  .ch.walking .armR{animation:armSwing .5s ease-in-out infinite alternate}
-  .ch.walking .bob{animation:walkBob .5s ease-in-out infinite}
-  .ch .eyes{animation:blink 6.2s infinite}
-  .ch.sipping .armR{animation:sip 1.5s ease-in-out infinite}
-  .ch.typing .legs,.ch.typing .sh{display:none}
+  .ch .critter{transform-box:fill-box;transform-origin:50% 100%}
+  .ch .eyes{animation:blink 7.4s infinite}
+  .ch.idle .critter{animation:breathe 6.4s ease-in-out infinite}
+  .ch.typing .critter{animation:breathe 4.2s ease-in-out infinite}
+  .ch.typing .arm{animation:typeArm 1.5s ease-in-out infinite alternate}
+  .ch.typing g[transform^="scale"] .arm{animation-delay:-.75s}
+  .ch.walking .critter{animation:walkBob 1.5s ease-in-out infinite}
+  .ch.walking .leg{animation:legSwing 1.2s ease-in-out infinite alternate}
+  .ch.walking .arm{animation:armSwing 1.2s ease-in-out infinite alternate}
+  .ch.sipping .arm{animation:sip 2.2s ease-in-out infinite}
+  .ch .prop{transform-box:fill-box;transform-origin:50% 100%}
+  .ch[data-seated="1"] .leg{opacity:0}
 
   /* floating labels */
   .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
@@ -215,6 +234,33 @@
   .signboard .board::before,.signboard .board::after{content:"";position:absolute;top:-16px;width:2px;height:16px;background:#c9a97f}
   .signboard .board::before{left:16px}
   .signboard .board::after{right:16px}
+  .sidecard{
+    display:none;position:absolute;top:54px;width:196px;z-index:4;pointer-events:none;
+    background:linear-gradient(180deg,#fffdf5,#fbeed7);border:2px solid #e0c19a;border-radius:13px;
+    padding:7px 9px 8px;box-shadow:0 3px 0 rgba(186,146,102,.22);
+  }
+  .sidecard h4{margin:0 0 4px;font-size:10px;font-weight:900;letter-spacing:-.03em;color:#7a5c40;display:flex;align-items:center;gap:4px}
+  .sidecard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px}
+  .sidecard li{font-size:9px;font-weight:800;color:#5c4732;line-height:1.3;display:flex;gap:4px;letter-spacing:-.03em}
+  .sidecard li i{flex:none;width:5px;height:5px;border-radius:50%;background:#e0a03c;margin-top:4px}
+  .sidecard.l{left:14px}
+  .sidecard.r{right:14px;top:auto;bottom:54px}
+  .sidecard .team{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:800;color:#5c4732}
+  .sidecard .team b{font-size:10px}
+  .sidecard .team em{font-style:normal;margin-left:auto;font-weight:900;color:#a5865f}
+  @media (min-width:1080px){ .sidecard{display:block} }
+
+  .skybrief{
+    position:absolute;left:50%;transform:translateX(-50%);top:152px;z-index:4;
+    width:min(90%,330px);display:flex;flex-direction:column;gap:1px;align-items:flex-start;
+    background:rgba(255,251,242,.94);border:1.8px solid #e6cfa9;border-radius:11px;padding:5px 9px 6px;
+    box-shadow:0 2px 0 rgba(186,146,102,.18);pointer-events:none;
+  }
+  .skybrief b{font-size:9.5px;font-weight:900;color:#8a6a4e;margin-bottom:1px;letter-spacing:-.03em}
+  .skybrief span{font-size:9px;font-weight:800;color:#5c4732;letter-spacing:-.03em;line-height:1.35}
+  .skybrief span::before{content:"• ";color:#e0a03c;font-weight:900}
+  @media (min-width:1080px){ .skybrief{display:none} }
+
   .hint{
     position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
     font-size:9.5px;font-weight:800;color:#9a8068;background:rgba(255,250,241,.86);
@@ -240,6 +286,61 @@
     box-shadow:0 2px 0 #d8b070,inset 0 0 0 1.5px #f0d3a2;
   }
   .dbtn[aria-pressed="true"] .em{transform:scale(1.12)}
+
+  /* ---------------- 평면 한눈에 ---------------- */
+  .map-wrap.flat-mode{background:linear-gradient(180deg,#fdf4e5 0%,#f8ead4 100%);touch-action:pan-y}
+  .map-wrap.flat-mode #map,.map-wrap.flat-mode .sky,.map-wrap.flat-mode .labels,
+  .map-wrap.flat-mode .signboard,.map-wrap.flat-mode .hint,
+  .map-wrap.flat-mode .skybrief,.map-wrap.flat-mode .sidecard{display:none}
+  .flat{position:absolute;inset:0;z-index:3;overflow:auto;-webkit-overflow-scrolling:touch;padding:7px;overscroll-behavior:contain}
+  .flat-in{display:flex;flex-direction:column;gap:7px;max-width:1020px;margin:0 auto}
+  .flat-top{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    background:linear-gradient(180deg,#fffdf6,#fbeed6);border:2px solid #e0c19a;border-radius:12px;
+    padding:4px 9px;box-shadow:0 2px 0 #e2c9a8;
+  }
+  .flat-top h2{margin:0;font-size:12.5px;font-weight:900;letter-spacing:-.03em}
+  .flat-top p{margin:1px 0 0;font-size:8.6px;font-weight:800;color:#9a8068}
+  .flat-top .fnow{
+    flex:none;display:flex;align-items:center;gap:4px;max-width:52%;
+    background:#eaf7e8;border:1.5px solid #bfe2bd;border-radius:9px;padding:2px 7px;
+    font-size:8.8px;font-weight:900;color:#2f6a3f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .flat-top .fnow i{flex:none;width:5px;height:5px;border-radius:50%;background:#4fae5c;animation:pulse 1.6s ease-in-out infinite}
+  .flat-grid{display:grid;grid-template-columns:1fr;gap:7px;align-items:start}
+  .fd{
+    background:linear-gradient(180deg,#fffdf7,#fdf3e2);border:2px solid #e3c69b;border-radius:13px;
+    padding:4px 6px 5px;box-shadow:0 2px 0 rgba(186,146,102,.2);transition:box-shadow .3s ease;
+  }
+  .fd.hl{box-shadow:0 0 0 3px var(--dc),0 2px 0 rgba(186,146,102,.2)}
+  .fd>header{display:flex;align-items:center;gap:5px;padding:0 1px 3px;border-bottom:1.5px dashed #e8d3b3;margin-bottom:3px}
+  .fd>header .em{font-size:12px;line-height:1}
+  .fd>header b{font-size:11.5px;font-weight:900;letter-spacing:-.03em}
+  .fd>header small{font-size:8.4px;font-weight:800;color:#a5865f}
+  .fd>header .tg{margin-left:auto;font-size:7.8px;font-weight:900;color:#fff;background:var(--dc);border-radius:999px;padding:1px 6px;white-space:nowrap}
+  .fd-list{display:flex;flex-direction:column;gap:4px}
+  .fm{
+    display:flex;align-items:center;gap:7px;text-align:left;font:inherit;color:inherit;cursor:pointer;
+    background:#fffaf1;border:1.5px solid #eedcbe;border-radius:10px;padding:2px 6px 2px 3px;
+  }
+  .fm:active{transform:translateY(1px)}
+  .fm .av{flex:none;width:36px;height:36px;border-radius:50%;overflow:hidden;border:1.5px solid #ecd7b8;background:radial-gradient(circle at 50% 35%,#fffdf7,#f6e6cc)}
+  .fm .av svg{display:block;width:100%;height:100%}
+  .fm .tx{display:flex;flex-direction:column;min-width:0;gap:0.5px;flex:1}
+  .fm .ln{display:flex;align-items:center;gap:4px;min-width:0}
+  .fm .ln b{font-size:10.4px;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+  .fm .ln em{font-style:normal;font-size:7.4px;font-weight:900;color:#fff;background:var(--dc);border-radius:999px;padding:0 5px;white-space:nowrap}
+  .fm .bb{font-size:9.2px;font-weight:800;color:#4a3728;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fm .nw{font-size:8.4px;font-weight:700;color:#a0876b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .flat-foot{font-size:8.6px;font-weight:800;color:#a0876b;text-align:center;padding:2px 0 4px}
+  @media (min-width:760px){
+    .flat-grid{display:block;column-count:2;column-gap:7px}
+    .fd{break-inside:avoid;margin-bottom:7px}
+    .flat-top h2{font-size:14px}
+    .fm .ln b{font-size:11.4px}
+    .fm .bb{display:none}
+    .fm .nw{font-size:9.4px}
+  }
 
   /* ---------------- dept cards (modal) ---------------- */
   .cards{display:grid;grid-template-columns:1fr;gap:8px}
@@ -348,11 +449,12 @@
   /* ---------------- animation ---------------- */
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.32;transform:scale(.78)}}
   @keyframes chBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
-  @keyframes walkBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.6px)}}
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-.35px) scale(1.006,1.016)}}
+  @keyframes walkBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-1.8px) rotate(1deg)}}
   @keyframes headTilt{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
-  @keyframes typeArm{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-1.8px) rotate(-9deg)}}
-  @keyframes legSwing{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
-  @keyframes armSwing{from{transform:rotate(14deg)}to{transform:rotate(-18deg)}}
+  @keyframes typeArm{from{transform:translateY(0) rotate(0deg)}to{transform:translateY(-1.1px) rotate(-5deg)}}
+  @keyframes legSwing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  @keyframes armSwing{from{transform:rotate(6deg)}to{transform:rotate(-8deg)}}
   @keyframes sip{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-26deg)}}
   @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
   @keyframes bubFloat{0%,100%{margin-top:0}50%{margin-top:-3px}}
@@ -368,6 +470,10 @@
     .brand small{display:block;font-size:9.5px}
     .bub{font-size:10px;max-width:150px}
     .tag{font-size:9.5px}
+    .sched-list{grid-template-columns:repeat(10,minmax(0,1fr))}
+    .sched .sc b{font-size:9px}
+    .sched .sc span{font-size:8.6px}
+    .seg button{font-size:10px;padding:3px 9px}
   }
   @media (max-width:700px){
     .app{padding:calc(8px + env(safe-area-inset-top)) 8px calc(6px + env(safe-area-inset-bottom));gap:6px}
@@ -381,7 +487,12 @@
     .clock{font-size:9px;padding:2px 6px}
     .gbtn{font-size:9px;padding:2px 6px;border-radius:9px}
     .now{font-size:9px;padding:2px 7px;border-width:1.8px}
-    .tk{font-size:9px;padding:1px 6px}
+    .seg button{font-size:8.8px;padding:2.5px 6px}
+    .sched .sc b{font-size:8px}
+    .sched .sc span{font-size:7.8px}
+    .sched{padding:2.5px 4px;gap:4px}
+    .sched .lab{font-size:6.8px;padding:0 3px 0 0}
+    .sched .lab b{font-size:9.2px}
     .map-wrap{border-radius:16px}
     .dbtn{font-size:9px;border-radius:9px;padding:2px 1px 3px;border-width:1.8px}
     .dbtn .em{font-size:11px}
@@ -410,16 +521,22 @@
         <span class="pf">ㅍ</span>
         <div><b>이탄 대표</b><small>리안헤어 화명역점 · 듀띠 · 꿀잠꿀잠</small></div>
       </div>
-      <span class="pill">출근 <b id="statCount">12</b>명</span>
+      <span class="pill">출근 <b id="statCount">15</b>명</span>
       <span class="pill pay">월급 <b>₩0</b></span>
       <span class="live"><i></i>LIVE</span>
       <span class="clock" id="clock">--:--</span>
     </div>
     <div class="hud-row">
-      <button class="gbtn" id="btnAll" type="button" aria-pressed="true">전체</button>
-      <button class="gbtn" id="btnZoom" type="button" aria-pressed="false">확대</button>
+      <div class="seg" role="group" aria-label="보기 전환">
+        <button type="button" id="btn3d" aria-pressed="true">🏰 입체 3D</button>
+        <button type="button" id="btnFlat" aria-pressed="false">📋 평면 한눈에</button>
+      </div>
       <div class="now" id="nowBadge"><i></i><b>지금</b><span>불러오는 중…</span></div>
       <span class="next" id="nextSlot"></span>
+    </div>
+    <div class="sched" aria-label="오늘 하루 전체 일정">
+      <span class="lab"><b>🗓</b>하루</span>
+      <div class="sched-list" id="schedList"></div>
     </div>
   </header>
 
@@ -456,11 +573,42 @@
       </defs>
       <g id="world"></g>
     </svg>
-    <div class="ticker" id="ticker" aria-label="오늘 피클 루틴"></div>
+    <div class="flat" id="flat" hidden>
+      <div class="flat-in">
+        <div class="flat-top">
+          <div>
+            <h2>오늘의 팀 한눈에</h2>
+            <p id="flatSub">15명 출근 · 6개 팀</p>
+          </div>
+          <div class="fnow" id="flatNow"><i></i><span>지금</span></div>
+        </div>
+        <div class="flat-grid" id="flatGrid"></div>
+        <div class="flat-foot">☕ 휴게 테라스 · 커피는 한 번에 한 명만, 아주 천천히 다녀옵니다</div>
+      </div>
+    </div>
     <div class="labels" id="labels"></div>
     <div class="signboard" aria-hidden="true">
       <span class="rope l"></span><span class="rope r"></span>
       <div class="board"><b>리안헤어</b><i>AI 오피스</i><em>화명역점 · 15명 출근</em></div>
+    </div>
+    <aside class="sidecard l" aria-hidden="true">
+      <h4>📌 오늘 우선순위</h4>
+      <ul>
+        <li><i></i><span>11:00 꿀잠 유튜브 승인 확인</span></li>
+        <li><i></i><span>리뷰 답글 5건 등록 (사장님 승인 후)</span></li>
+        <li><i></i><span>검색광고 잔액 64원 → 30만원 충전</span></li>
+        <li><i></i><span>듀띠 8종 가격·재고 재점검</span></li>
+      </ul>
+    </aside>
+    <aside class="sidecard r" aria-hidden="true">
+      <h4>👥 팀 현황</h4>
+      <ul id="teamList"></ul>
+    </aside>
+    <div class="skybrief" aria-hidden="true">
+      <b>📌 오늘 우선순위</b>
+      <span>11:00 꿀잠 유튜브 승인 확인</span>
+      <span>리뷰 답글 5건 등록 (승인 후)</span>
+      <span>광고 잔액 64원 → 30만원 충전</span>
     </div>
     <div class="hint" id="hint">캐릭터를 누르면 오늘 업무 · 구역을 누르면 부서 현황</div>
   </div>
@@ -834,6 +982,41 @@ STAFF.push(
   }
 );
 
+/* ================= v3: 동물 캐릭터 · 하루 전체 스케줄 ================= */
+const ANIMAL_LOOK = {
+  itan:      { kind:"animal", animal:{ k:"shiba"   }, acc:"crown",      prop:"scissors"  },
+  pickle:    { kind:"pickle", prop:"note" },
+  place:     { kind:"animal", animal:{ k:"rabbit"  }, acc:"flower",     prop:"magnify"   },
+  editor:    { kind:"animal", animal:{ k:"squirrel"}, acc:"",           prop:"pencil"    },
+  coupon:    { kind:"animal", animal:{ k:"sheep"   }, acc:"beret",      prop:"envelope"  },
+  portfolio: { kind:"animal", animal:{ k:"cat"     }, acc:"bow",        prop:"camera"    },
+  review:    { kind:"animal", animal:{ k:"chick"   }, acc:"",           prop:"star"      },
+  sourcing:  { kind:"animal", animal:{ k:"otter"   }, acc:"",           prop:"parcel"    },
+  manager:   { kind:"animal", animal:{ k:"bear"    }, acc:"",           prop:"tablet"    },
+  global:    { kind:"animal", animal:{ k:"fox"     }, acc:"",           prop:"globe"     },
+  sound:     { kind:"animal", animal:{ k:"penguin" }, acc:"headphones", prop:"music"     },
+  uploader:  { kind:"animal", animal:{ k:"dino"    }, acc:"",           prop:"rocket"    },
+  news:      { kind:"animal", animal:{ k:"owl"     }, acc:"",           prop:"newspaper" },
+  designer:  { kind:"animal", animal:{ k:"panda"   }, acc:"beret",      prop:"palette"   },
+  copy:      { kind:"animal", animal:{ k:"puppy"   }, acc:"",           prop:"megaphone" }
+};
+STAFF.forEach(s => { if(ANIMAL_LOOK[s.id]) s.look = ANIMAL_LOOK[s.id]; });
+
+/* 하루 전체 일정 (07:00 ~ 22:00, 20시 이후 포함) */
+ROUTINE.length = 0;
+ROUTINE.push(
+  { t:"07:00", dept:"ceo",   label:"출근 · 오늘 할 일 정리",            short:"출근·할일" },
+  { t:"09:00", dept:"sleep", label:"꿀잠 쇼츠 & @easy_dairy_",           short:"꿀잠 쇼츠" },
+  { t:"09:30", dept:"hair",  label:"리안헤어 매장 체크",                short:"매장 체크" },
+  { t:"10:00", dept:"cafe",  label:"화명동클라스 동네 소식",            short:"동네 소식" },
+  { t:"11:00", dept:"sleep", label:"꿀잠 2시간 빗소리 교체",            short:"꿀잠 2h" },
+  { t:"13:00", dept:"store", label:"듀띠 주문·재고 점검",               short:"듀띠 점검" },
+  { t:"15:00", dept:"hair",  label:"리뷰 답글·블로그 색인",             short:"리뷰·블로그" },
+  { t:"20:00", dept:"sleep", label:"꿀잠 4채널 업로드",                 short:"꿀잠 4채널" },
+  { t:"21:00", dept:"ai",    label:"@easy_dairy_ 저녁 카드뉴스",        short:"@easy 저녁" },
+  { t:"22:00", dept:"ceo",   label:"오늘 매출·주문 마감 정리",          short:"마감 정리" }
+);
+
 /* 부서 순서: 대표실 → 헤어팀 → 스마트스토어팀 → 수면채널팀 → 동네카페팀 → AI마케팅팀 */
 const DEPT_ORDER = ["ceo","hair","store","sleep","cafe","ai"];
 STAFF.sort((a,b) => DEPT_ORDER.indexOf(a.dept) - DEPT_ORDER.indexOf(b.dept));
@@ -895,7 +1078,7 @@ const ZONES = [
   { id:"ai",     name:"AI마케팅팀",     short:"AI",     emoji:"🤖", color:"#5a95c9", rect:[6.55,2.90,8.80,5.05], anchor:[8.35,3.02] },
   { id:"lounge", name:"휴게 테라스",    short:"휴게",   emoji:"☕", color:"#c08a4a", rect:[3.65,3.10,5.70,5.70], anchor:[4.05,3.20] },
   { id:"hair",   name:"헤어팀",         short:"헤어",   emoji:"✂️", color:"#d0707f", rect:[0.25,6.05,3.98,8.82], anchor:[3.05,6.14] },
-  { id:"ceo",    name:"대표실",         short:"대표실", emoji:"👑", color:"#d99a2b", rect:[5.70,5.90,8.80,8.75], anchor:[6.95,6.10] }
+  { id:"ceo",    name:"대표실",         short:"대표실", emoji:"👑", color:"#d99a2b", rect:[5.70,5.90,8.80,8.75], anchor:[6.35,6.02] }
 ];
 
 /* ================= 좌표 유틸 ================= */
@@ -917,120 +1100,567 @@ function box(x, y, w, d, h, z, cols, opt){
 }
 const C = (t, r, l) => ({ t:t, r:r, l:l });
 
-/* ================= 캐릭터 ================= */
-function hairSVG(L){
-  const c = L.hair || "#3a2b26", s = L.hairStyle || "short", cap = L.cap || "#3fa088";
-  const fringe = `<path d="M-10.2,-42.5 C-10.2,-52.5 10.2,-52.5 10.2,-42.5 C6.5,-47.6 -6.5,-47.6 -10.2,-42.5 Z" fill="${c}"/>`;
-  switch(s){
-    case "long":
-      return fringe + `<path d="M-10.6,-45 C-12.2,-36 -11.6,-31 -9.8,-28.6 L-6.6,-28.6 C-8.8,-34 -9.2,-40 -8.4,-45 Z" fill="${c}"/>
-                       <path d="M10.6,-45 C12.2,-36 11.6,-31 9.8,-28.6 L6.6,-28.6 C8.8,-34 9.2,-40 8.4,-45 Z" fill="${c}"/>`;
-    case "bob":
-      return fringe + `<path d="M-10.6,-45 C-11.8,-38 -11.2,-34 -9.4,-32 L-6.8,-32 C-8.6,-36 -9,-41 -8.4,-45 Z" fill="${c}"/>
-                       <path d="M10.6,-45 C11.8,-38 11.2,-34 9.4,-32 L6.8,-32 C8.6,-36 9,-41 8.4,-45 Z" fill="${c}"/>`;
-    case "bun":
-      return `<circle cx="7.6" cy="-50.4" r="4.4" fill="${c}"/>` + fringe;
-    case "spiky":
-      return `<path d="M-10,-46 l2.4,-6 3,5 3,-7 3.2,6.4 3,-5.4 2.4,6.4 Z" fill="${c}"/>` + fringe;
-    case "visor":
-      return fringe + `<path d="M-10.4,-44.5 C-10,-51.5 10,-51.5 10.4,-44.5 Z" fill="${cap}"/>
-                       <path d="M-1.5,-44.5 H12.6 C13.2,-42 11,-40.8 8.6,-40.8 H-1.5 Z" fill="${cap}"/>
-                       <path d="M-10.4,-45.4 H10.4" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>`;
-    case "beret":
-      return fringe + `<ellipse cx="0" cy="-47.4" rx="11.2" ry="5" fill="${cap}" transform="rotate(-7)"/>
-                       <ellipse cx="0" cy="-48.6" rx="8" ry="2.6" fill="rgba(255,255,255,.22)" transform="rotate(-7)"/>
-                       <circle cx="0" cy="-53" r="1.8" fill="${cap}"/>`;
-    case "phones":
-      return fringe + `<path d="M-10.4,-41.5 C-10.4,-53 10.4,-53 10.4,-41.5" stroke="#46566a" stroke-width="3" fill="none" stroke-linecap="round"/>
-                       <rect x="-13.4" y="-45" width="5" height="9" rx="2.4" fill="#46566a"/>
-                       <rect x="8.4" y="-45" width="5" height="9" rx="2.4" fill="#46566a"/>
-                       <rect x="-12.2" y="-43.4" width="2.6" height="5.8" rx="1.3" fill="#7b8fd6"/>`;
+/* ================= 캐릭터 (3D 클레이풍 동물) ================= */
+/* =====================================================================
+   3D 클레이풍 동물 캐릭터 (자체 SVG · 외부 리소스 0)
+   좌표계: 발 y=0, 머리 cy=-44.6 r=14.2, 전체 높이 약 64
+   ===================================================================== */
+let CRID = 0;
+
+const CR_KIND = {
+  shiba:   { fur:"#f2b878", furD:"#cf8a48", belly:"#fff3e2", earIn:"#f3c6a2" },
+  puppy:   { fur:"#f8e3c6", furD:"#d8b48b", belly:"#fffaf0", earIn:"#f0cdaa" },
+  rabbit:  { fur:"#fffaf7", furD:"#e2d2d6", belly:"#ffffff", earIn:"#ffc3d4" },
+  cat:     { fur:"#bcc6ec", furD:"#8e99cb", belly:"#f6f8ff", earIn:"#f5bccb" },
+  fox:     { fur:"#f89b5d", furD:"#d7713a", belly:"#fff6ed", earIn:"#ffe3cf" },
+  bear:    { fur:"#e6bf93", furD:"#c29365", belly:"#fdf0dd", earIn:"#f6d9b8" },
+  panda:   { fur:"#f5f1ee", furD:"#ded5d0", belly:"#ffffff", earIn:"#d8d0cc" },
+  sheep:   { fur:"#f2e0c6", furD:"#dcc0a0", belly:"#fff8ec", earIn:"#f7c6cc" },
+  otter:   { fur:"#bb8b62", furD:"#94673f", belly:"#f9e9d6", earIn:"#e0b795" },
+  penguin: { fur:"#7b80ac", furD:"#5a5f8c", belly:"#ffffff", earIn:"#ffd8a8" },
+  chick:   { fur:"#ffdf7f", furD:"#eeb845", belly:"#fff3c4", earIn:"#ffc85e" },
+  dino:    { fur:"#82d1a5", furD:"#56a97c", belly:"#ecfaf0", earIn:"#b6e9c8" },
+  owl:     { fur:"#ab9dd2", furD:"#8375b6", belly:"#f5f0ff", earIn:"#ffd9a8" },
+  squirrel:{ fur:"#dda76d", furD:"#b37c45", belly:"#fdeeda", earIn:"#f3cfa9" }
+};
+
+function crCol(A){
+  const d = CR_KIND[A.k] || CR_KIND.bear;
+  const fur = A.fur || d.fur;
+  const isWool = A.k === "sheep";
+  return {
+    fur: fur,
+    furL: A.furL || (isWool ? "#fffdf8" : shade(fur, 26)),
+    furD: A.furD || (A.fur ? shade(fur, -34) : d.furD),
+    belly: A.belly || d.belly,
+    earIn: A.earIn || d.earIn,
+    ink: "#4a3238"
+  };
+}
+
+function crDefs(id, c, k){
+  return `<defs>
+    <radialGradient id="${id}f" cx="34%" cy="24%" r="90%">
+      <stop offset="0" stop-color="${c.furL}"/><stop offset=".52" stop-color="${c.fur}"/><stop offset="1" stop-color="${c.furD}"/>
+    </radialGradient>
+    <radialGradient id="${id}h" cx="36%" cy="22%" r="86%">
+      <stop offset="0" stop-color="${shade(c.fur, 34)}"/><stop offset=".52" stop-color="${c.fur}"/><stop offset="1" stop-color="${shade(c.furD, 4)}"/>
+    </radialGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${shade(c.belly, 8)}"/><stop offset="1" stop-color="${shade(c.belly, -10)}"/>
+    </linearGradient>
+    <linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${shade(c.earIn, 14)}"/><stop offset="1" stop-color="${shade(c.earIn, -12)}"/>
+    </linearGradient>
+    <radialGradient id="${id}bl" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff8fa8" stop-opacity=".68"/><stop offset="1" stop-color="#ff8fa8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="${id}ey" cx="34%" cy="26%" r="80%">
+      <stop offset="0" stop-color="#6d4a44"/><stop offset=".5" stop-color="#33222b"/><stop offset="1" stop-color="#130d12"/>
+    </radialGradient>
+    <linearGradient id="${id}gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9a6"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#e9a93a"/>
+    </linearGradient>
+    <clipPath id="${id}c"><circle cx="0" cy="-44.6" r="14.2"/></clipPath>
+    <clipPath id="${id}bc"><path d="M-9.8,-2.2 C-11,-12.4 -9.8,-25.6 -5.8,-30.4 C-2.6,-34 2.6,-34 5.8,-30.4 C9.8,-25.6 11,-12.4 9.8,-2.2 C6.2,-0.2 -6.2,-0.2 -9.8,-2.2 Z"/></clipPath>
+  </defs>`;
+}
+
+/* ---------- 꼬리 ---------- */
+function crTail(id, c, k){
+  const F = `url(#${id}f)`;
+  switch(k){
+    case "fox":
+      return `<path d="M-7,-9 C-17,-8 -23,-18 -19,-27 C-16.6,-33 -11,-32.4 -9.6,-26.6 C-14.4,-23 -13,-15 -7,-13 Z" fill="${F}"/>
+        <path d="M-19.4,-26.4 C-17,-32 -12.4,-31.6 -10.8,-27.8 C-13.8,-26.8 -16.6,-27.2 -19.4,-26.4 Z" fill="#fff9f3" opacity=".95"/>`;
+    case "squirrel":
+      return `<path d="M-8,-10 C-19,-9 -25,-21 -19.6,-33 C-17,-38.6 -11,-38 -10.4,-32 C-14.8,-29 -14,-18 -7.6,-15 Z" fill="${F}"/>
+        <circle cx="-18.6" cy="-29.6" r="3.2" fill="${c.furL}" opacity=".5"/>
+        <circle cx="-20.6" cy="-21" r="3" fill="${c.furL}" opacity=".42"/>`;
+    case "shiba":
+      return `<path d="M6.6,-12 C15.4,-11.6 17.8,-21.4 12.4,-25 C15.2,-19.4 12.6,-15 7,-15.4 Z" fill="${F}"/>`;
+    case "cat":
+      return `<path d="M7.4,-7 C15.2,-4.6 18.4,-13.6 15.8,-21" stroke="${c.furD}" stroke-width="3.6" fill="none" stroke-linecap="round"/>`;
+    case "rabbit":
+    case "penguin":
+      return `<circle cx="-9.6" cy="-5.6" r="4.8" fill="${F}"/>`;
+    case "dino":
+      return `<path d="M-6,-12 C-15,-12 -21,-6 -19.6,-.6 C-14.4,-3 -9,-4.2 -4.6,-3 Z" fill="${F}"/>
+        <path d="M-16.4,-8.4 l-2.6,-4 M-11.6,-6.2 l-2,-4.4" stroke="${c.furD}" stroke-width="2" stroke-linecap="round"/>`;
+    case "owl":
+      return `<path d="M-6.4,-3.6 l-3,5.6 h6.4 Z" fill="${c.furD}" opacity=".75"/><path d="M6.4,-3.6 l3,5.6 h-6.4 Z" fill="${c.furD}" opacity=".75"/>`;
+    case "chick":
+      return `<path d="M-5.4,-3.4 l-4.4,3 l4.4,2 Z" fill="${c.furD}" opacity=".6"/>`;
+    case "sheep":
+      return `<circle cx="-10.6" cy="-7" r="4.4" fill="${c.furL}"/><circle cx="-13.2" cy="-3.4" r="3.2" fill="${c.fur}"/>`;
     default:
-      return fringe + `<path d="M-8.6,-47.4 C-4,-50.4 4,-50.4 8.6,-47.4" stroke="rgba(255,255,255,.22)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+      return `<circle cx="-9.8" cy="-5.4" r="4.6" fill="${F}"/>`;
   }
 }
 
-function chibi(s){
-  const L = s.look || {};
-  const skin = L.skin || "#ffdfc4";
-  const outfit = L.outfit || "#7b8fd6";
-  const pants = L.pants || "#5a6377";
-  const shoe = L.shoe || "#4a3b31";
-  const isPickle = L.kind === "pickle";
-
-  const eyes = `<g class="eyes">
-      <ellipse cx="-3.5" cy="-40.4" rx="1.55" ry="1.85" fill="#3a2b24"/>
-      <ellipse cx="3.5" cy="-40.4" rx="1.55" ry="1.85" fill="#3a2b24"/>
-      <circle cx="-3" cy="-41.1" r=".5" fill="#fff"/><circle cx="4" cy="-41.1" r=".5" fill="#fff"/>
-    </g>`;
-
-  if(isPickle){
-    return `
-    <ellipse class="sh" cx="0" cy="1.4" rx="9" ry="3.4" fill="rgba(90,60,30,.20)"/>
-    <g class="legs">
-      <g class="leg legL"><rect x="-5.4" y="-11" width="5" height="11" rx="2.4" fill="#5fae6a"/></g>
-      <g class="leg legR"><rect x="0.4" y="-11" width="5" height="11" rx="2.4" fill="#5fae6a"/></g>
-    </g>
-    <g class="bob">
-      <g class="torso">
-        <rect x="-10.2" y="-33" width="20.4" height="24" rx="8.4" fill="#8ad489" stroke="#4f9d58" stroke-width="1.4"/>
-        <path d="M-6.6,-31.4 C-2,-33.6 2,-33.6 6.6,-31.4" stroke="rgba(255,255,255,.55)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M0,-33 c0,-5 4,-7.5 8,-7.5 0 5-3.6 7.5-8 7.5z" fill="#63b268"/>
-        <path d="M0,-33 c0,-5-4-7.5-8-7.5 0 5 3.6 7.5 8 7.5z" fill="#9ede9a"/>
-        <g class="arm armL"><rect x="-13" y="-29.6" width="4" height="10" rx="2" fill="#7ccd7c"/></g>
-        <g class="arm armR"><rect x="9" y="-29.6" width="4" height="10" rx="2" fill="#7ccd7c"/></g>
-        <g class="head">
-          <ellipse cx="-3.6" cy="-25.4" rx="1.5" ry="1.8" fill="#2f4432"/>
-          <ellipse cx="3.6" cy="-25.4" rx="1.5" ry="1.8" fill="#2f4432"/>
-          <circle cx="-3.1" cy="-26" r=".5" fill="#fff"/><circle cx="4.1" cy="-26" r=".5" fill="#fff"/>
-          <path d="M-2.4,-21.6 q2.4,2 4.8,0" stroke="#2f4432" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <ellipse cx="-6.4" cy="-22.6" rx="1.5" ry=".9" fill="#f2a99e" opacity=".8"/>
-          <ellipse cx="6.4" cy="-22.6" rx="1.5" ry=".9" fill="#f2a99e" opacity=".8"/>
-        </g>
-        <g fill="#ecfaea" opacity=".95">
-          <rect x="-5.2" y="-15.6" width="10.4" height="2.2" rx="1.1"/>
-          <rect x="-3.4" y="-14.4" width="2.2" height="6.4" rx="1.1"/>
-          <rect x="1.2" y="-14.4" width="2.2" height="6.4" rx="1.1"/>
-        </g>
-      </g>
-    </g>`;
+/* ---------- 귀 (머리 뒤) ---------- */
+function crEars(id, c, k){
+  const H = `url(#${id}h)`, E = `url(#${id}e)`;
+  const mir = s => `<g transform="scale(-1,1)">${s}</g>`;
+  const pair = s => s + mir(s);
+  switch(k){
+    case "rabbit":
+      return pair(`<g transform="rotate(-9 -7.8 -60)"><ellipse cx="-7.8" cy="-60" rx="4.4" ry="10.6" fill="${H}"/><ellipse cx="-7.8" cy="-60.8" rx="2.2" ry="7.6" fill="${E}" opacity=".92"/></g>`);
+    case "cat":
+      return pair(`<path d="M-12.6,-52.4 C-14.2,-58.6 -13,-62.8 -10.6,-64 C-8,-62 -6,-58.4 -4.4,-55 Z" fill="${H}"/>
+        <path d="M-11.6,-54.8 C-12.4,-58.6 -11.6,-60.8 -10.4,-61.4 C-8.8,-59.6 -7.4,-57.4 -6.6,-55.2 Z" fill="${E}" opacity=".9"/>`);
+    case "fox":
+      return pair(`<path d="M-12.6,-52 C-14.6,-59.4 -13.4,-64.6 -10.6,-65.6 C-7.8,-63 -5.4,-58.6 -4,-55 Z" fill="${H}"/>
+        <path d="M-11.4,-58.6 C-11.8,-61.4 -11.4,-63 -10.7,-63.6 C-9.8,-62.4 -8.8,-60.6 -8.2,-59 Z" fill="#fff6ef"/>
+        <path d="M-12.6,-52 C-14.6,-59.4 -13.4,-64.6 -10.6,-65.6 C-9.6,-64.8 -9,-63.6 -8.6,-62.4 C-10.6,-61.6 -11.6,-57.4 -11.2,-52.4 Z" fill="${c.furD}" opacity=".55"/>`);
+    case "shiba":
+      return pair(`<path d="M-13.4,-51.4 C-15.6,-58.6 -14.4,-63.6 -11.4,-64.8 C-8.2,-62.6 -5.6,-58.2 -4.2,-54.4 Z" fill="${H}"/><path d="M-11.8,-55 C-12.8,-58.8 -12.2,-61.2 -10.8,-61.8 C-9,-59.6 -7.6,-57.2 -7,-55 Z" fill="${c.earIn}" opacity=".85"/>`);
+    case "puppy":
+      return pair(`<g transform="rotate(14 -12.4 -44)"><ellipse cx="-12.4" cy="-45.2" rx="4.8" ry="9.2" fill="${c.furD}"/><ellipse cx="-12.4" cy="-45.8" rx="2.4" ry="6.2" fill="${c.earIn}" opacity=".55"/></g>`);
+    case "bear":
+    case "panda":
+    case "otter":
+      return pair(`<circle cx="-9.8" cy="-55.2" r="5.1" fill="${H}"/><circle cx="-9.8" cy="-55.2" r="2.7" fill="${k==="panda"?"#4a4550":c.earIn}" opacity=".92"/>`);
+    case "sheep":
+      return "";
+    case "penguin":
+      return "";
+    case "chick":
+      return "";
+    case "dino":
+      return "";
+    case "owl":
+      return pair(`<path d="M-12.2,-53.2 C-13.8,-57.4 -13.2,-60.2 -10.8,-60.8 C-8.4,-59 -6.6,-56.6 -5.4,-54.6 Z" fill="${H}"/><path d="M-10.8,-55 C-11.6,-57.4 -11.2,-58.8 -10.2,-59.2 C-9,-57.8 -8,-56.2 -7.4,-54.8 Z" fill="${c.earIn}" opacity=".6"/>`);
+    case "squirrel":
+      return pair(`<path d="M-11.8,-53.4 C-13,-57.6 -12.4,-60.4 -10.4,-61 C-8.4,-59.4 -6.8,-56.8 -5.8,-54.4 Z" fill="${H}"/><path d="M-10.4,-55.2 C-10.8,-57.4 -10.6,-58.6 -9.8,-59.2 C-8.8,-57.8 -8,-56.2 -7.6,-55 Z" fill="${c.earIn}" opacity=".7"/>`);
+    default:
+      return pair(`<circle cx="-9.8" cy="-55.2" r="5.1" fill="${H}"/><circle cx="-9.8" cy="-55.2" r="2.7" fill="${c.earIn}" opacity=".9"/>`);
   }
+}
 
-  return `
-  <ellipse class="sh" cx="0" cy="1.4" rx="9.4" ry="3.4" fill="rgba(90,60,30,.20)"/>
-  <g class="legs">
-    <g class="leg legL"><rect x="-5.8" y="-13.2" width="5.4" height="13.2" rx="2.6" fill="${pants}"/><ellipse cx="-3.1" cy="-.4" rx="3.1" ry="1.7" fill="${shoe}"/></g>
-    <g class="leg legR"><rect x=".4" y="-13.2" width="5.4" height="13.2" rx="2.6" fill="${pants}"/><ellipse cx="3.1" cy="-.4" rx="3.1" ry="1.7" fill="${shoe}"/></g>
-  </g>
-  <g class="bob">
-    <g class="torso">
-      <path d="M-7.6,-30.4 C-9.4,-23 -9,-16.6 -7.2,-13 L7.2,-13 C9,-16.6 9.4,-23 7.6,-30.4 Z" fill="${outfit}"/>
-      <path d="M-3.8,-30.6 L0,-27.6 L3.8,-30.6 Z" fill="rgba(255,255,255,.62)"/>
-      <g class="arm armL"><rect x="-10.6" y="-29" width="4.2" height="11.6" rx="2.1" fill="${outfit}"/><circle cx="-8.5" cy="-17.2" r="2.2" fill="${skin}"/></g>
-      <g class="arm armR"><rect x="6.4" y="-29" width="4.2" height="11.6" rx="2.1" fill="${outfit}"/><circle cx="8.5" cy="-17.2" r="2.2" fill="${skin}"/></g>
+/* ---------- 몸 장식 ---------- */
+function crBodyExtras(id, c, k){
+  if(k === "penguin")
+    return `<path d="M-6.2,-27.4 C-2.2,-29.4 2.2,-29.4 6.2,-27.4 C9.4,-20 9.6,-8 6.4,-3.6 C2.4,-1.8 -2.4,-1.8 -6.4,-3.6 C-9.6,-8 -9.4,-20 -6.2,-27.4 Z" fill="url(#${id}b)"/>`;
+  if(k === "panda")
+    return `<ellipse cx="-8.2" cy="-24.4" rx="3.4" ry="4.6" fill="#4a4550" transform="rotate(-18 -8.2 -24.4)"/><ellipse cx="8.2" cy="-24.4" rx="3.4" ry="4.6" fill="#4a4550" transform="rotate(18 8.2 -24.4)"/>`;
+  if(k === "sheep")
+    return `<g fill="${c.furL}"><circle cx="-9.8" cy="-25" r="5"/><circle cx="-11" cy="-16" r="5.2"/><circle cx="-10.2" cy="-7" r="4.8"/><circle cx="9.8" cy="-25" r="5"/><circle cx="11" cy="-16" r="5.2"/><circle cx="10.2" cy="-7" r="4.8"/></g>
+      <g fill="${shade(c.furD, 12)}" opacity=".28"><circle cx="-10.6" cy="-14" r="2.2"/><circle cx="10.2" cy="-20" r="2.2"/></g>`;
+  if(k === "dino")
+    return `<g stroke="${c.furD}" stroke-width="1.1" opacity=".5" stroke-linecap="round"><path d="M-3.4,-22.4 h6.8"/><path d="M-3,-19 h6"/><path d="M-2.4,-15.6 h4.8"/></g>
+      <g fill="${c.furD}" opacity=".7"><path d="M7.4,-27.6 l3.4,-2.2 l-1.2,3.6 Z"/><path d="M8,-21.4 l3.6,-1.4 l-1.8,3.2 Z"/></g>`;
+  if(k === "owl")
+    return `<ellipse cx="-7" cy="-18" rx="3.2" ry="6.4" fill="${c.furD}" opacity=".35" transform="rotate(10 -7 -18)"/><ellipse cx="7" cy="-18" rx="3.2" ry="6.4" fill="${c.furD}" opacity=".35" transform="rotate(-10 7 -18)"/>
+      <g fill="${c.furD}" opacity=".28"><circle cx="-3" cy="-12" r=".9"/><circle cx="1.6" cy="-8.4" r=".9"/><circle cx="-1" cy="-15.6" r=".8"/></g>`;
+  if(k === "chick")
+    return `<ellipse cx="-7.4" cy="-16.4" rx="2.8" ry="4.6" fill="${c.furD}" opacity=".45" transform="rotate(12 -7.4 -16.4)"/><ellipse cx="7.4" cy="-16.4" rx="2.8" ry="4.6" fill="${c.furD}" opacity=".45" transform="rotate(-12 7.4 -16.4)"/>`;
+  return "";
+}
+
+/* ---------- 팔 ---------- */
+function crArms(id, c, k){
+  const H = `url(#${id}h)`;
+  const mir = s => `<g transform="scale(-1,1)">${s}</g>`;
+  if(k === "penguin" || k === "chick" || k === "owl"){
+    const w = `<g class="arm"><path d="M-6.8,-28 C-13.4,-27.4 -16.2,-19.6 -12.8,-12.4 C-11.8,-10 -9.4,-10.2 -8.6,-12.6 C-7.2,-16.8 -6.4,-22.6 -6.8,-28 Z" fill="${c.furD}" opacity=".9"/>
+      <path d="M-9.6,-25.6 C-12.6,-23.6 -13.6,-19.4 -12.6,-16" stroke="${shade(c.fur, 26)}" stroke-opacity=".45" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
+    return w + mir(w);
+  }
+  const arm = `<g class="arm"><rect x="-13.4" y="-27.2" width="5" height="12.8" rx="2.5" fill="${shade(c.fur,-19)}" stroke="${c.furD}" stroke-opacity=".28" stroke-width=".7" transform="rotate(-8 -10.9 -20.8)"/><circle cx="-11.4" cy="-15" r="3" fill="${H}" stroke="${c.furD}" stroke-opacity=".22" stroke-width=".6" class="paw"/></g>`;
+  return arm + mir(arm);
+}
+
+/* ---------- 발 ---------- */
+function crFeet(id, c, k){
+  const col = k === "penguin" || k === "chick" ? "#f2a13c" : shade(c.fur, -18);
+  const mir = s => `<g transform="scale(-1,1)">${s}</g>`;
+  const f = `<g class="leg"><ellipse cx="-4.6" cy="-1" rx="3.6" ry="2.2" fill="${col}"/></g>`;
+  return f + mir(f);
+}
+
+/* ---------- 머리 위 장식 (머리 뒤가 아니라 위) ---------- */
+function crHeadDeco(id, c, k){
+  if(k === "dino")
+    return `<g fill="${c.furD}">
+      <path d="M-7.4,-56.6 C-6.4,-60.6 -4.4,-62 -2.6,-61.6 C-3.4,-59.4 -4.6,-57.2 -5.6,-55.6 Z"/>
+      <path d="M-1.2,-58 C-.4,-62.4 1.4,-64.2 3.2,-64 C2.6,-61.4 1.4,-58.8 .6,-57 Z"/>
+      <path d="M5.4,-56.4 C7.2,-59.8 9.2,-60.8 10.8,-60 C9.6,-58 8.2,-56 7.2,-54.6 Z"/></g>`;
+  if(k === "penguin")
+    return `<path d="M-2.4,-58.2 C-2.4,-62.6 .6,-64.6 3.4,-63.6 C .6,-62.4 1,-59.4 1.4,-58.2 Z" fill="${c.fur}"/>`;
+  if(k === "chick")
+    return `<g stroke="${c.furD}" stroke-width="2.2" stroke-linecap="round" fill="none">
+      <path d="M-3.2,-57.4 C-4,-60.6 -6.2,-61.6 -7.4,-60.8"/>
+      <path d="M-.4,-58.2 C-.4,-61.8 1.2,-63.4 2.6,-63"/>
+      <path d="M2.8,-57.6 C4,-60.4 6,-61 7.2,-60.2"/></g>`;
+  if(k === "sheep")
+    return `<g fill="${c.furL}">
+        <circle cx="-11.8" cy="-52.6" r="5.1"/><circle cx="-7.6" cy="-56.6" r="5.4"/><circle cx="0" cy="-58.4" r="5.4"/><circle cx="7.6" cy="-56.6" r="5.4"/><circle cx="11.8" cy="-52.6" r="5.1"/>
+      </g><g fill="${shade(c.furD, 10)}" opacity=".35">
+        <circle cx="-9.4" cy="-54.4" r="2.2"/><circle cx="2.4" cy="-57.6" r="2"/><circle cx="10.2" cy="-53.6" r="2"/></g>`;
+  return "";
+}
+
+/* ---------- 얼굴 ---------- */
+function crFace(id, c, k){
+  const mir = s => `<g transform="scale(-1,1)">${s}</g>`;
+  const ink = "#4a3238";
+  const eye = `<g class="eyes">
+      <ellipse cx="5.7" cy="-46.4" rx="3.7" ry="4.4" fill="url(#${id}ey)"/>
+      <circle cx="4.4" cy="-48.1" r="1.35" fill="#fff"/>
+      <circle cx="6.9" cy="-44.8" r=".78" fill="#fff" opacity=".85"/>
+    </g>`;
+  const blush = `<ellipse cx="9.9" cy="-40.2" rx="4.1" ry="2.6" fill="url(#${id}bl)"/>`;
+  const patchEye = `<ellipse cx="5.8" cy="-46.2" rx="5.4" ry="6" fill="#4a4550" transform="rotate(-14 5.8 -46.2)"/>`;
+  const patches = k === "panda" ? patchEye + mir(patchEye) : "";
+  let s = patches + eye + mir(eye) + blush + mir(blush);
+
+  const noseMouthDog = `
+    <ellipse cx="0" cy="-39.8" rx="6.3" ry="4.6" fill="${c.belly}" opacity=".97"/>
+    <ellipse cx="0" cy="-39.4" rx="5" ry="3.4" fill="${shade(c.belly, -8)}" opacity=".35"/>
+    <path d="M-2.1,-41.6 C-2.1,-43 2.1,-43 2.1,-41.6 C2.1,-40.4 -2.1,-40.4 -2.1,-41.6 Z" fill="${ink}"/>
+    <path d="M0,-40.4 v1.4 M0,-39 q-2.6,2.2 -4,-.2 M0,-39 q2.6,2.2 4,-.2" stroke="${ink}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".85"/>`;
+
+  switch(k){
+    case "otter":
+      return s + `
+        <ellipse cx="0" cy="-39.6" rx="7.2" ry="5" fill="${c.belly}" opacity=".98"/>
+        <ellipse cx="-5.4" cy="-41.4" rx="2.8" ry="2.4" fill="${c.belly}" opacity=".85"/>
+        <ellipse cx="5.4" cy="-41.4" rx="2.8" ry="2.4" fill="${c.belly}" opacity=".85"/>
+        <path d="M-2.1,-41.8 C-2.1,-43.2 2.1,-43.2 2.1,-41.8 C2.1,-40.6 -2.1,-40.6 -2.1,-41.8 Z" fill="${ink}"/>
+        <path d="M0,-40.6 v1.4 M0,-39.2 q-2.6,2.2 -4,-.2 M0,-39.2 q2.6,2.2 4,-.2" stroke="${ink}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".85"/>
+        <g stroke="${shade(c.furD, 24)}" stroke-width=".8" stroke-linecap="round" opacity=".75">
+          <path d="M-8.4,-41 l-4.6,-.8"/><path d="M-8.6,-39.2 l-4.8,.6"/>
+          <path d="M8.4,-41 l4.6,-.8"/><path d="M8.6,-39.2 l4.8,.6"/></g>`;
+    case "shiba":
+    case "puppy":
+    case "bear":
+    case "panda":
+    case "squirrel":
+      return s + noseMouthDog;
+    case "sheep":
+      return s + `
+        <ellipse cx="0" cy="-40" rx="5.4" ry="4" fill="${shade(c.belly, -4)}" opacity=".95"/>
+        <path d="M-1.8,-41.6 C-1.8,-42.8 1.8,-42.8 1.8,-41.6 C1.8,-40.6 -1.8,-40.6 -1.8,-41.6 Z" fill="#e08a9a"/>
+        <path d="M0,-40.6 v1.2 M0,-39.4 q-2.4,2 -3.6,-.2 M0,-39.4 q2.4,2 3.6,-.2" stroke="${ink}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    case "fox":
+      return s + `
+        <ellipse cx="0" cy="-39.4" rx="5.2" ry="3.8" fill="#fffdfa"/>
+        <path d="M-2,-41.4 C-2,-42.8 2,-42.8 2,-41.4 C2,-40.2 -2,-40.2 -2,-41.4 Z" fill="${ink}"/>
+        <path d="M0,-40.2 v1.3 M0,-38.9 q-2.4,2 -3.7,-.1 M0,-38.9 q2.4,2 3.7,-.1" stroke="${ink}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".85"/>`;
+    case "cat":
+      return s + `
+        <ellipse cx="0" cy="-39.6" rx="5.6" ry="4" fill="${c.belly}" opacity=".9"/>
+        <path d="M-2.1,-42 C-2.1,-43.2 2.1,-43.2 2.1,-42 C2.1,-41 1,-40.4 0,-40.4 C-1,-40.4 -2.1,-41 -2.1,-42 Z" fill="#f2929f"/>
+        <path d="M0,-40.4 v1.2 M0,-39.2 q-2.3,1.9 -3.5,-.2 M0,-39.2 q2.3,1.9 3.5,-.2" stroke="${ink}" stroke-width=".95" fill="none" stroke-linecap="round" opacity=".8"/>
+        <g stroke="${shade(c.furD, 20)}" stroke-width=".8" stroke-linecap="round" opacity=".7">
+          <path d="M-11.4,-41.8 l-4.2,-1"/><path d="M-11.2,-39.8 l-4.4,.4"/>
+          <path d="M11.4,-41.8 l4.2,-1"/><path d="M11.2,-39.8 l4.4,.4"/></g>`;
+    case "rabbit":
+      return s + `
+        <path d="M-1.9,-41.8 C-1.9,-43 1.9,-43 1.9,-41.8 C1.9,-40.8 .9,-40.2 0,-40.2 C-.9,-40.2 -1.9,-40.8 -1.9,-41.8 Z" fill="#f28fa4"/>
+        <path d="M0,-40.2 v1.1 M0,-39.1 q-2.2,1.8 -3.4,-.2 M0,-39.1 q2.2,1.8 3.4,-.2" stroke="${ink}" stroke-width=".95" fill="none" stroke-linecap="round" opacity=".8"/>
+        <rect x="-2.4" y="-37.9" width="4.8" height="3.4" rx="1.2" fill="#fffdfa" stroke="rgba(150,120,120,.35)" stroke-width=".6"/>
+        <path d="M0,-37.9 v3.4" stroke="rgba(150,120,120,.4)" stroke-width=".6"/>`;
+    case "penguin":
+      return s + `
+        <path d="M-3.2,-42.4 L3.2,-42.4 L0,-36.8 Z" fill="#f6a53c"/>
+        <path d="M-3.2,-42.4 L3.2,-42.4 L0,-40.6 Z" fill="#ffc169"/>
+        <path d="M0,-42.4 v5.6" stroke="#d9862c" stroke-width=".6" opacity=".6"/>`;
+    case "chick":
+      return s + `
+        <path d="M-2.8,-42 L2.8,-42 L0,-37.4 Z" fill="#f7a63c"/>
+        <path d="M-2.8,-42 L2.8,-42 L0,-40.4 Z" fill="#ffc466"/>`;
+    case "owl":
+      return `<g class="eyes">
+          <ellipse cx="5.7" cy="-46.8" rx="6.4" ry="6.6" fill="#fdf8ff"/>
+          <ellipse cx="5.7" cy="-46.6" rx="3.8" ry="4.2" fill="url(#${id}ey)"/>
+          <circle cx="4.4" cy="-48.2" r="1.4" fill="#fff"/>
+          <circle cx="6.9" cy="-45" r=".8" fill="#fff" opacity=".85"/>
+        </g>` + mir(`<g class="eyes">
+          <ellipse cx="5.7" cy="-46.8" rx="6.4" ry="6.6" fill="#fdf8ff"/>
+          <ellipse cx="5.7" cy="-46.6" rx="3.8" ry="4.2" fill="url(#${id}ey)"/>
+          <circle cx="4.4" cy="-48.2" r="1.4" fill="#fff"/>
+          <circle cx="6.9" cy="-45" r=".8" fill="#fff" opacity=".85"/>
+        </g>`) + blush + mir(blush) + `
+        <path d="M-2.4,-41.4 L2.4,-41.4 L0,-36.6 Z" fill="#f2b04a"/>
+        <path d="M-2.4,-41.4 L2.4,-41.4 L0,-39.8 Z" fill="#ffcb6d"/>`;
+    case "dino":
+      return s + `
+        <ellipse cx="0" cy="-39" rx="6" ry="3.6" fill="${shade(c.belly, -2)}" opacity=".9"/>
+        <g fill="${ink}" opacity=".8"><circle cx="-2.4" cy="-41.6" r=".75"/><circle cx="2.4" cy="-41.6" r=".75"/></g>
+        <path d="M-2.6,-38.4 q2.6,2.2 5.2,0" stroke="${ink}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    default:
+      return s + noseMouthDog;
+  }
+}
+
+/* ---------- 소품 ---------- */
+function crPropRaw(id, name){
+  switch(name){
+    case "scissors":
+      return `<g class="prop" transform="translate(11.4,-16.6) rotate(12)">
+        <path d="M0,0 L-3,-11" stroke="#cfd9e6" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M0,0 L3,-11" stroke="#eaf1f8" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="-3.2" cy="2.4" r="2.1" fill="none" stroke="#e0a03c" stroke-width="1.6"/>
+        <circle cx="3.2" cy="2.4" r="2.1" fill="none" stroke="#e0a03c" stroke-width="1.6"/>
+        <circle cx="0" cy="-1.2" r=".9" fill="#9aa7b6"/>
+      </g>`;
+    case "tablet":
+      return `<g class="prop" transform="translate(11.6,-16.2) rotate(6)">
+        <rect x="-5.4" y="-8" width="10.8" height="14" rx="2.4" fill="#5c6577"/>
+        <rect x="-4.2" y="-6.6" width="8.4" height="10.2" rx="1.2" fill="#d6ecff"/>
+        <path d="M-3,-4 h6 M-3,-2 h4.6 M-3,.4 h5.4" stroke="#8fb8d8" stroke-width=".9" stroke-linecap="round"/>
+      </g>`;
+    case "magnify":
+      return `<g class="prop" transform="translate(11,-15.6) rotate(-14)">
+        <circle cx="0" cy="-4" r="4.6" fill="rgba(210,240,255,.55)" stroke="#8a6a4e" stroke-width="1.8"/>
+        <path d="M-2.6,-6.2 l3.4,4.6" stroke="#fff" stroke-width="1.2" opacity=".8" stroke-linecap="round"/>
+        <path d="M2.8,-.6 l3.6,4" stroke="#a9825a" stroke-width="2.4" stroke-linecap="round"/>
+      </g>`;
+    case "pencil":
+      return `<g class="prop" transform="translate(10.8,-17) rotate(-24)">
+        <rect x="-1.7" y="-9" width="3.4" height="12" rx="1" fill="#f7c04a"/>
+        <path d="M-1.7,-9 h3.4 l-1.7,-3.4 Z" fill="#f0dcc0"/><path d="M-.7,-12 L0,-13.4 L.7,-12 Z" fill="#4a4048"/>
+        <rect x="-1.7" y="3" width="3.4" height="2" rx=".8" fill="#f08fae"/>
+      </g>`;
+    case "envelope":
+      return `<g class="prop" transform="translate(11,-15.8) rotate(-6)">
+        <rect x="-6" y="-4.6" width="12" height="9" rx="1.6" fill="#fffaf0" stroke="#dcb98c" stroke-width="1"/>
+        <path d="M-6,-4.2 L0,.4 L6,-4.2" fill="none" stroke="#e2b98a" stroke-width="1.2"/>
+        <circle cx="0" cy=".2" r="1.4" fill="#f08fa6"/>
+      </g>`;
+    case "camera":
+      return `<g class="prop" transform="translate(11,-16.4) rotate(-8)">
+        <rect x="-6" y="-4.4" width="12" height="8.8" rx="2.2" fill="#6f7794"/>
+        <rect x="-2.4" y="-6.2" width="4.8" height="2.2" rx="1" fill="#8a92ae"/>
+        <circle cx="0" cy=".2" r="3.1" fill="#c9d6e8"/><circle cx="0" cy=".2" r="1.8" fill="#55617a"/>
+        <circle cx=".8" cy="-.6" r=".6" fill="#fff" opacity=".9"/>
+      </g>`;
+    case "star":
+      return `<g class="prop" transform="translate(11.4,-17.4)">
+        <path d="M0,-7 L2.2,-2.4 L7.2,-1.6 L3.5,1.9 L4.4,6.9 L0,4.5 L-4.4,6.9 L-3.5,1.9 L-7.2,-1.6 L-2.2,-2.4 Z" fill="#ffd05a" stroke="#e5a72f" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M0,-4.6 L1,-1.6 L0,.4 L-1,-1.6 Z" fill="#fff6d2" opacity=".9"/>
+      </g>`;
+    case "parcel":
+      return `<g class="prop" transform="translate(11,-15) rotate(-4)">
+        <rect x="-6" y="-5" width="12" height="10" rx="1.6" fill="#e7c79b" stroke="#c9a273" stroke-width=".9"/>
+        <path d="M0,-5 v10" stroke="#d3a877" stroke-width="1.4"/>
+        <path d="M-6,-1.6 h12" stroke="#d3a877" stroke-width="1.4"/>
+        <rect x="-2.2" y="-2.6" width="4.4" height="2.6" rx=".6" fill="#fff6e4"/>
+      </g>`;
+    case "globe":
+      return `<g class="prop" transform="translate(11,-16) rotate(-6)">
+        <circle cx="0" cy="-3" r="5" fill="#9fd0ee" stroke="#7aa9c9" stroke-width=".9"/>
+        <path d="M-3.6,-5.4 C-1.6,-6.4 1,-5.4 2.4,-6.6 C3.4,-5 2.4,-3 1.4,-2 C.6,-3.6 -1.4,-2.6 -2,-4.2 Z" fill="#8ed3a6"/>
+        <path d="M-4.4,1.4 C-2.4,.2 .6,1.4 2.8,.6" stroke="#8ed3a6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M0,2.2 v3.4 M-2.6,5.8 h5.2" stroke="#b08a5c" stroke-width="1.4" stroke-linecap="round"/>
+      </g>`;
+    case "rocket":
+      return `<g class="prop" transform="translate(11,-16.4) rotate(14)">
+        <path d="M0,-8 C2.6,-5.6 3.2,-1 2.2,3.2 L-2.2,3.2 C-3.2,-1 -2.6,-5.6 0,-8 Z" fill="#f4f7fb" stroke="#b9c6d6" stroke-width=".8"/>
+        <circle cx="0" cy="-3.4" r="1.5" fill="#8fd4ff" stroke="#7bb6da" stroke-width=".6"/>
+        <path d="M-2.2,1.4 L-4.6,4 L-2,3.6 Z" fill="#f08a8a"/><path d="M2.2,1.4 L4.6,4 L2,3.6 Z" fill="#f08a8a"/>
+        <path d="M-1.4,3.6 C-.8,5.6 0,6.6 0,6.6 C0,6.6 .8,5.6 1.4,3.6 Z" fill="#ffb44d"/>
+      </g>`;
+    case "newspaper":
+      return `<g class="prop" transform="translate(11,-16) rotate(-8)">
+        <rect x="-6.4" y="-5" width="12.8" height="10" rx="1.4" fill="#fffdf7" stroke="#d8c8b0" stroke-width=".8"/>
+        <rect x="-5.4" y="-3.8" width="5" height="3" rx=".6" fill="#c8dcef"/>
+        <g stroke="#b8a894" stroke-width=".75" stroke-linecap="round"><path d="M-5.4,0.6 h10.8"/><path d="M-5.4,2.3 h9"/><path d="M-5.4,3.9 h6.4"/></g>
+      </g>`;
+    case "palette":
+      return `<g class="prop" transform="translate(10.8,-15) rotate(-10)">
+        <path d="M0,-5.6 C4.6,-5.6 6.4,-2 6.4,.6 C6.4,3.4 3.4,5 0,5 C-4,5 -6.4,3 -6.4,.2 C-6.4,-3.4 -3.6,-5.6 0,-5.6 Z" fill="#fff8ea" stroke="#dcbf94" stroke-width=".9"/>
+        <circle cx="1.6" cy="2.6" r="1.3" fill="#fbf1dc"/>
+        <g><circle cx="-3.4" cy="-2.4" r="1.5" fill="#f08a8a"/><circle cx="0" cy="-3.6" r="1.5" fill="#f7d05a"/><circle cx="3.2" cy="-2.6" r="1.5" fill="#8fd0a4"/><circle cx="4.2" cy="1" r="1.5" fill="#8fbcf0"/></g>
+      </g>`;
+    case "megaphone":
+      return `<g class="prop" transform="translate(10.8,-15.8) rotate(-16)">
+        <path d="M-4.4,-3.4 L2.6,-6.2 L2.6,6.2 L-4.4,3.4 Z" fill="#f0a1b4" stroke="#d9809a" stroke-width=".8"/>
+        <rect x="-6.4" y="-3.4" width="2.4" height="6.8" rx="1.2" fill="#d9809a"/>
+        <path d="M3.6,-2.2 L6,-3.2" stroke="#f2c34a" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M3.6,0 L6.4,0" stroke="#f2c34a" stroke-width="1.2" stroke-linecap="round"/>
+      </g>`;
+    case "note":
+      return `<g class="prop" transform="translate(11,-16.6) rotate(8)">
+        <rect x="-4.6" y="-6" width="9.2" height="12" rx="1.4" fill="#fffdf5" stroke="#dcc9a8" stroke-width=".8"/>
+        <g stroke="#b9a488" stroke-width=".9" stroke-linecap="round"><path d="M-3,-3.4 h6"/><path d="M-3,-1 h6"/><path d="M-3,1.4 h4.2"/></g>
+        <path d="M-1.4,4.4 h2.8" stroke="#7cc47f" stroke-width="1.4" stroke-linecap="round"/>
+      </g>`;
+    case "music":
+      return `<g class="prop" transform="translate(12.6,-19)">
+        <path d="M0,4.4 V-6.4" stroke="#6f6a9e" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M6,2.6 V-8" stroke="#6f6a9e" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M0,-6.4 C2.2,-7.2 4.2,-7.4 6,-6.6 L6,-8.6 C4.2,-9.4 2.2,-9.2 0,-8.4 Z" fill="#6f6a9e"/>
+        <ellipse cx="-2.2" cy="4.8" rx="2.6" ry="2" fill="#6f6a9e"/>
+        <ellipse cx="3.8" cy="3" rx="2.6" ry="2" fill="#6f6a9e"/>
+      </g>`;
+    default:
+      return "";
+  }
+}
+
+function crProp(id, name){
+  const inner = crPropRaw(id, name);
+  return inner ? `<g transform="translate(2.8,-1.2) scale(1.16)">${inner}</g>` : "";
+}
+
+/* ---------- 액세서리 ---------- */
+function crAcc(id, c, acc){
+  switch(acc){
+    case "crown":
+      return `<g transform="translate(0,-59.4) rotate(-7)">
+        <path d="M-9.8,0 L-8.6,-9.8 L-4.6,-5.2 L0,-12.6 L4.6,-5.2 L8.6,-9.8 L9.8,0 Z" fill="url(#${id}gold)" stroke="#cf9a2f" stroke-width=".9" stroke-linejoin="round"/>
+        <rect x="-9.8" y="0" width="19.6" height="3.1" rx="1.5" fill="#f2c65c" stroke="#cf9a2f" stroke-width=".7"/>
+        <circle cx="0" cy="-1.4" r="1.5" fill="#ff7d94"/>
+        <circle cx="-6.6" cy="-.8" r="1" fill="#79c2ff"/><circle cx="6.6" cy="-.8" r="1" fill="#96e6ae"/>
+        <path d="M0,-11.4 L-1.2,-8.4 L1.2,-8.4 Z" fill="#fff3c4" opacity=".85"/>
+      </g>`;
+    case "headphones":
+      return `<g>
+        <path d="M-12.6,-50.6 C-12.6,-62.6 -5,-66 0,-66 C5,-66 12.6,-62.6 12.6,-50.6" fill="none" stroke="#5f6390" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-15.4" y="-51.8" width="5.6" height="9.6" rx="2.6" fill="#7b80ac" stroke="#5f6390" stroke-width="1"/>
+        <rect x="9.8" y="-51.8" width="5.6" height="9.6" rx="2.6" fill="#7b80ac" stroke="#5f6390" stroke-width="1"/>
+        <rect x="-14.4" y="-50.2" width="3.2" height="6.4" rx="1.6" fill="#ffc8d8"/>
+        <rect x="10.8" y="-50.2" width="3.2" height="6.4" rx="1.6" fill="#ffc8d8"/>
+      </g>`;
+    case "bow":
+      return `<g transform="translate(-9.4,-56.4) rotate(-16)">
+        <path d="M0,0 C-3.4,-3.6 -8,-3.6 -8.4,-.4 C-8.8,2.8 -3.4,3 0,0 Z" fill="#f69ab4" stroke="#e57c9a" stroke-width=".7"/>
+        <path d="M0,0 C3.4,-3.6 8,-3.6 8.4,-.4 C8.8,2.8 3.4,3 0,0 Z" fill="#fbb0c4" stroke="#e57c9a" stroke-width=".7"/>
+        <circle cx="0" cy="0" r="1.7" fill="#e56e8e"/>
+      </g>`;
+    case "beret":
+      return `<g transform="translate(-1.4,-56.4) rotate(-10)">
+        <ellipse cx="0" cy="0" rx="11.4" ry="5.2" fill="#8c7cc4" stroke="#6f5fa8" stroke-width=".9"/>
+        <ellipse cx="-2" cy="-1.6" rx="7.6" ry="2.6" fill="#a99bd8" opacity=".7"/>
+        <path d="M0,-4.6 l1.6,-2.6" stroke="#6f5fa8" stroke-width="1.6" stroke-linecap="round"/>
+      </g>`;
+    case "cap":
+      return `<g transform="translate(0,-56)">
+        <path d="M-11.4,-1.4 C-11.4,-8 -6.4,-11.4 0,-11.4 C6.4,-11.4 11.4,-8 11.4,-1.4 Z" fill="#7fc49b" stroke="#5da57c" stroke-width=".9"/>
+        <path d="M-11.4,-1.4 C-14.6,-1.4 -16.4,.2 -16.4,1.8 L-2.4,1.8 L-2.4,-1.4 Z" fill="#9ad6b2" stroke="#5da57c" stroke-width=".9"/>
+        <circle cx="0" cy="-11.4" r="1.5" fill="#5da57c"/>
+      </g>`;
+    case "flower":
+      return `<g transform="translate(8.6,-57.4) rotate(12)">
+        <g fill="#ffd0dd" stroke="#f0a2ba" stroke-width=".6">
+          <ellipse cx="0" cy="-3.2" rx="2.2" ry="2.8"/><ellipse cx="3" cy="-1" rx="2.8" ry="2.2"/>
+          <ellipse cx="1.9" cy="2.6" rx="2.2" ry="2.6"/><ellipse cx="-1.9" cy="2.6" rx="2.2" ry="2.6"/>
+          <ellipse cx="-3" cy="-1" rx="2.8" ry="2.2"/>
+        </g>
+        <circle cx="0" cy="0" r="1.8" fill="#ffd166"/>
+      </g>`;
+    case "glasses":
+      return `<g fill="none" stroke="#6b5a52" stroke-width="1.2" opacity=".85">
+        <circle cx="-5.7" cy="-46.4" r="4.2"/><circle cx="5.7" cy="-46.4" r="4.2"/>
+        <path d="M-1.5,-46.4 h3"/><path d="M-9.9,-46.4 H-13"/><path d="M9.9,-46.4 H13"/>
+      </g>`;
+    default:
+      return "";
+  }
+}
+
+/* ---------- 본체 ---------- */
+function critterSVG(s){
+  const L = s.look || {};
+  if(L.kind === "pickle") return pickleSVG(L);
+  const A = L.animal || { k:"bear" };
+  const k = A.k || "bear";
+  const c = crCol(A);
+  const id = "cr" + (++CRID) + "_";
+  return `${crDefs(id, c, k)}
+  <g class="critter k-${k}">
+    <ellipse cx="0" cy="1.4" rx="11.6" ry="3.5" fill="rgba(92,62,34,.20)"/>
+    ${crTail(id, c, k)}
+    ${crFeet(id, c, k)}
+    <path d="M-10.2,-2.2 C-11.6,-12.6 -10.2,-25.8 -6,-30.6 C-2.6,-34.2 2.6,-34.2 6,-30.6 C10.2,-25.8 11.6,-12.6 10.2,-2.2 C6.4,0 -6.4,0 -10.2,-2.2 Z" fill="url(#${id}f)" stroke="${c.furD}" stroke-opacity=".26" stroke-width=".9"/>
+    <g clip-path="url(#${id}bc)">
+      <ellipse cx="0" cy="-19" rx="7.4" ry="9.2" fill="url(#${id}b)" opacity=".96"/>
+      <ellipse cx="0" cy="-2.4" rx="10" ry="4.2" fill="${c.furD}" opacity=".3"/>
+      <ellipse cx="-4.4" cy="-27.4" rx="3.6" ry="2.2" fill="#fff" opacity=".28"/>
     </g>
-    <g class="head">
-      <rect x="-2.2" y="-32" width="4.4" height="3.4" rx="1.6" fill="${skin}"/>
-      <circle cx="0" cy="-40.6" r="10.4" fill="${skin}"/>
-      <circle cx="-10.2" cy="-38.6" r="2.1" fill="${skin}"/>
-      <circle cx="10.2" cy="-38.6" r="2.1" fill="${skin}"/>
-      ${hairSVG(L)}
-      ${eyes}
-      ${L.glasses ? `<g fill="none" stroke="#5b4a3f" stroke-width="1.3" opacity=".8"><circle cx="-3.5" cy="-40.4" r="3.1"/><circle cx="3.5" cy="-40.4" r="3.1"/><path d="M-.4,-40.4 h.8"/></g>` : ""}
-      <path d="M-1.8,-35.6 q1.8,1.5 3.6,0" stroke="#8a5346" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-      <ellipse cx="-6.7" cy="-36.7" rx="2" ry="1.15" fill="#f7a79e" opacity=".6"/>
-      <ellipse cx="6.7" cy="-36.7" rx="2" ry="1.15" fill="#f7a79e" opacity=".6"/>
+    ${crBodyExtras(id, c, k)}
+    ${crArms(id, c, k)}
+    ${crEars(id, c, k)}
+    <circle cx="0" cy="-44.6" r="14.2" fill="url(#${id}h)" stroke="${c.furD}" stroke-opacity=".26" stroke-width=".9"/>
+    <g clip-path="url(#${id}c)">
+      <ellipse cx="0" cy="-31.4" rx="13.4" ry="5.4" fill="${c.furD}" opacity=".22"/>
+      <ellipse cx="-6.4" cy="-53.4" rx="4.2" ry="2.4" fill="#fff" opacity=".2" transform="rotate(-28 -6.4 -53.4)"/>
+      <ellipse cx="9.4" cy="-37.4" rx="4.4" ry="3" fill="${c.furD}" opacity=".18"/>
     </g>
+    ${crHeadDeco(id, c, k)}
+    ${crFace(id, c, k)}
+    ${crAcc(id, c, L.acc)}
+    ${crProp(id, L.prop)}
   </g>`;
 }
 
-function portrait(s){
-  return `<svg viewBox="-26 -58 52 62" width="100%" aria-hidden="true">
-    <circle cx="0" cy="-27" r="30" fill="#fdf1dd" stroke="#ecd7b8" stroke-width="1.6"/>
-    <ellipse cx="0" cy="-3" rx="16" ry="4" fill="rgba(120,80,40,.10)"/>
-    <g transform="translate(0,-6) scale(1.02)">${chibi(s)}</g>
+/* ---------- 피클(초록 ㅍ) ---------- */
+function pickleSVG(L){
+  const id = "pk" + (++CRID) + "_";
+  const g1 = "#9ee59a", g2 = "#7ccd7c", g3 = "#4e9d58", dk = "#2f6b37";
+  return `<defs>
+    <radialGradient id="${id}f" cx="34%" cy="22%" r="90%">
+      <stop offset="0" stop-color="${g1}"/><stop offset=".55" stop-color="${g2}"/><stop offset="1" stop-color="${g3}"/>
+    </radialGradient>
+    <radialGradient id="${id}ey" cx="34%" cy="26%" r="80%">
+      <stop offset="0" stop-color="#5c4a3c"/><stop offset=".5" stop-color="#2d2420"/><stop offset="1" stop-color="#151010"/>
+    </radialGradient>
+    <radialGradient id="${id}bl" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff8fa8" stop-opacity=".6"/><stop offset="1" stop-color="#ff8fa8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="critter k-pickle">
+    <ellipse cx="0" cy="1.4" rx="11.4" ry="3.4" fill="rgba(60,90,50,.22)"/>
+    <path d="M-11.6,-4 C-13.2,-16 -12.6,-30 -6.8,-35.6 C-2.6,-39.2 2.6,-39.2 6.8,-35.6 C12.6,-30 13.2,-16 11.6,-4 C6.8,-1.4 -6.8,-1.4 -11.6,-4 Z" fill="url(#${id}f)"/>
+    <path d="M-11.6,-4 C-13.2,-16 -12.6,-30 -6.8,-35.6 C-2.6,-39.2 2.6,-39.2 6.8,-35.6 C12.6,-30 13.2,-16 11.6,-4 C6.8,-1.4 -6.8,-1.4 -11.6,-4 Z" fill="none" stroke="rgba(47,107,55,.35)" stroke-width=".8"/>
+    <g class="arm"><ellipse cx="-12.6" cy="-18" rx="3" ry="4.6" fill="${g3}" transform="rotate(-14 -12.6 -18)"/><circle cx="-12.2" cy="-14.2" r="2.6" fill="${g2}"/></g>
+    <g class="arm"><ellipse cx="12.6" cy="-18" rx="3" ry="4.6" fill="${g3}" transform="rotate(14 12.6 -18)"/><circle cx="12.2" cy="-14.2" r="2.6" fill="${g2}"/></g>
+    <g transform="translate(0,-37.6)">
+      <path d="M0,1 C0,-4 4.4,-6.4 7.4,-5.2 C4.4,-2 2.6,.4 2.6,1 Z" fill="#63b268"/>
+      <path d="M0,1 C0,-4 -4.4,-6.4 -7.4,-5.2 C-4.4,-2 -2.6,.4 -2.6,1 Z" fill="#a2eda0"/>
+      <path d="M0,1 C0,-3 2.2,-4.6 4,-4" stroke="#fff" stroke-opacity=".45" stroke-width="1" fill="none" stroke-linecap="round"/>
+    </g>
+    <path d="M-8.6,-33.6 C-4,-36.4 4,-36.4 8.6,-33.6" stroke="#fff" stroke-opacity=".42" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g class="eyes">
+      <ellipse cx="-4.9" cy="-27.6" rx="3.3" ry="4" fill="url(#${id}ey)"/>
+      <ellipse cx="4.9" cy="-27.6" rx="3.3" ry="4" fill="url(#${id}ey)"/>
+      <circle cx="-5.9" cy="-29" r="1.25" fill="#fff"/><circle cx="3.9" cy="-29" r="1.25" fill="#fff"/>
+      <circle cx="-3.9" cy="-26.2" r=".7" fill="#fff" opacity=".85"/><circle cx="5.9" cy="-26.2" r=".7" fill="#fff" opacity=".85"/>
+    </g>
+    <ellipse cx="-9.2" cy="-23.4" rx="3.6" ry="2.3" fill="url(#${id}bl)"/>
+    <ellipse cx="9.2" cy="-23.4" rx="3.6" ry="2.3" fill="url(#${id}bl)"/>
+    <path d="M-1.6,-24 q1.6,1.8 3.2,0" stroke="${dk}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-14.6" rx="6.6" ry="6.2" fill="#f5fff2" opacity=".97"/>
+    <ellipse cx="0" cy="-14.6" rx="6.6" ry="6.2" fill="none" stroke="rgba(79,157,88,.35)" stroke-width=".8"/>
+    <g stroke="${dk}" stroke-width="1.7" stroke-linecap="round" fill="none" opacity=".92">
+      <path d="M-3.2,-17.6 v6.2"/><path d="M3.2,-17.6 v6.2"/>
+      <path d="M-4.2,-17.8 h8.4"/><path d="M-4.2,-11.4 h8.4"/>
+    </g>
+    ${crProp(id, L.prop)}
+  </g>`;
+}
+
+/* ---------- 초상화(원형) ---------- */
+function portrait(s, headOnly){
+  const uid = "pt" + (++CRID);
+  if(headOnly){
+    const vb = (s.look && s.look.kind === "pickle") ? "-17 -45 34 38" : "-20 -73 40 44";
+    return `<svg viewBox="${vb}" width="100%" aria-hidden="true">
+      <g>${critterSVG(s)}</g>
+    </svg>`;
+  }
+  return `<svg viewBox="-31 -77 62 81" width="100%" aria-hidden="true">
+    <defs><radialGradient id="${uid}bg" cx="50%" cy="30%" r="72%">
+      <stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f8e8cf"/></radialGradient></defs>
+    <circle cx="0" cy="-36" r="33" fill="url(#${uid}bg)" stroke="#ecd7b8" stroke-width="1.6"/>
+    <ellipse cx="0" cy="-3" rx="17" ry="4.6" fill="rgba(120,80,40,.10)"/>
+    <g transform="translate(0,-2) scale(1.02)">${critterSVG(s)}</g>
   </svg>`;
 }
+
 
 /* ================= 방 만들기 ================= */
 const items = [];   // {z, svg, zone, front}
@@ -1608,7 +2238,7 @@ function deskFront(x, y, w, d, h, key){
 }
 
 /* ================= 캐릭터 인스턴스 ================= */
-const SPRITE_H = 58;
+const SPRITE_H = 66;
 let CHARS = [];
 const charLayer = () => document.getElementById("chars");
 
@@ -1620,8 +2250,8 @@ function buildChars(){
     const el = document.createElementNS("http://www.w3.org/2000/svg", "g");
     el.setAttribute("class", "ch idle");
     el.setAttribute("data-staff", s.id);
-    el.innerHTML = `<g class="sprite">${chibi(s)}</g>
-      <g class="hitarea" style="cursor:pointer" pointer-events="all"><ellipse cx="0" cy="-24" rx="12" ry="26" fill="transparent" pointer-events="all"/></g>`;
+    el.innerHTML = `<g class="sprite">${critterSVG(s)}</g>
+      <g class="hitarea" style="cursor:pointer" pointer-events="all"><ellipse cx="0" cy="-30" rx="13" ry="31" fill="transparent" pointer-events="all"/></g>`;
     layer.appendChild(el);
     return {
       s, el, seat,
@@ -1720,7 +2350,7 @@ function placeLabels(){
     const p = P(a[0], a[1], z.tagZ == null ? 0 : z.tagZ);
     const x = p[0]*s + ox, y = p[1]*s + oy;
     const el = tagEls[z.id];
-    if(el) el.style.transform = `translate(${F(x)}px,${F(y)}px) translate(-50%,-100%)`;
+    if(el) el.style.transform = `translate(${F(x)}px,${F(y - 20)}px) translate(-50%,-100%)`;
   });
   CHARS.forEach(c => {
     const p = P(c.x, c.y, 0);
@@ -1734,30 +2364,31 @@ function placeLabels(){
   });
 }
 
-/* ================= 캐릭터 이동 ================= */
-const SPEED = 1.55;
-let lastT = 0;
+/* ================= 캐릭터: 얌전한 자리 · 아주 느린 이동 ================= */
+const SPEED = 0.5;               // 타일/초 (천천히)
+let lastT = 0, walker = null, nextTripAt = performance.now() + 26000;
 
+function isFlatView(){
+  const f = document.getElementById("flat");
+  return !!(f && !f.hidden);
+}
 function setClass(c, cls){
   const p = `ch ${cls}`;
   if(c.el.getAttribute("class") !== p) c.el.setAttribute("class", p);
 }
-
-function goCoffee(c){
+function startTrip(c){
   const route = (ROUTES[c.s.id] || []).map(p => [p[0], p[1]]);
   c.path = route.concat([[c.spot[0], c.spot[1]]]);
-  c.mode = "toBar";
-  c.moving = true;
+  c.mode = "toBar"; c.moving = true; walker = c;
 }
-
-function goHome(c){
+function startHome(c){
   const route = (ROUTES[c.s.id] || []).slice().reverse();
   c.path = route.concat([[c.seat.p[0], c.seat.p[1]]]);
-  c.mode = "toDesk";
-  c.moving = true;
+  c.mode = "toDesk"; c.moving = true;
 }
 
 function updateChars(dt){
+  const now = performance.now();
   CHARS.forEach(c => {
     if(c.path.length){
       const [tx, ty] = c.path[0];
@@ -1765,12 +2396,11 @@ function updateChars(dt){
       const d = Math.hypot(dx, dy);
       const step = SPEED * dt;
       if(d <= step || d < 0.001){
-        c.x = tx; c.y = ty;
-        c.path.shift();
+        c.x = tx; c.y = ty; c.path.shift();
         if(!c.path.length){
           c.moving = false;
-          if(c.mode === "toBar"){ c.mode = "sip"; c.timer = 4 + Math.random()*4; }
-          else if(c.mode === "toDesk"){ c.mode = "work"; c.timer = 8 + Math.random()*12; }
+          if(c.mode === "toBar"){ c.mode = "sip"; c.timer = 9 + Math.random()*5; }
+          else if(c.mode === "toDesk"){ c.mode = "work"; c.timer = 16 + Math.random()*10; walker = null; }
         }
       }else{
         c.x += dx / d * step;
@@ -1782,64 +2412,64 @@ function updateChars(dt){
       c.moving = false;
       c.timer -= dt;
       if(c.timer <= 0){
-        if(c.mode === "work"){
-          if(Math.random() < 0.68){ goCoffee(c); }
-          else { c.timer = 8 + Math.random()*10; c.mode = "work"; }
-        }else if(c.mode === "sip"){
-          goHome(c);
-        }else{
-          c.mode = "work"; c.timer = 10 + Math.random()*14;
-        }
+        if(c.mode === "sip"){ startHome(c); }
+        else if(c.mode === "act"){ c.mode = "work"; c.timer = 6 + Math.random()*8; }
+        else { c.mode = Math.random() < 0.4 ? "act" : "work"; c.timer = 5 + Math.random()*8; }
       }
     }
 
-    // visual class
     let cls = "idle";
     if(c.moving) cls = "walking";
     else if(c.mode === "sip") cls = "sipping";
-    else if(Math.abs(c.x - c.seat.p[0]) < 0.06 && Math.abs(c.y - c.seat.p[1]) < 0.06 && c.mode === "work") cls = "typing";
+    else if(c.mode === "act") cls = "typing";
     setClass(c, cls);
-    if(c.df) c.df.style.display = (cls === "typing") ? "" : "none";
 
     const p = P(c.x, c.y, 0);
     const flip = c.face < 0 ? -1 : 1;
-    c.el.setAttribute("transform", `translate(${F(p[0])},${F(p[1])}) scale(${flip * 1.12},1.12)`);
+    const atSeat = !c.moving && Math.abs(c.x - c.seat.p[0]) < 0.07 && Math.abs(c.y - c.seat.p[1]) < 0.07;
+    if(atSeat) c.el.setAttribute("data-seated", "1"); else c.el.removeAttribute("data-seated");
+    c.el.setAttribute("transform", `translate(${F(p[0])},${F(p[1] - (atSeat ? 15 : 0))}) scale(${flip * 1.42},1.42)`);
   });
+
+  // 휴게실 산책은 한 번에 한 명만, 아주 가끔
+  if(!isFlatView() && !walker && now > nextTripAt){
+    const free = CHARS.filter(c => !c.path.length && c.mode !== "sip");
+    if(free.length) startTrip(free[Math.floor(Math.random() * free.length)]);
+    nextTripAt = now + 38000 + Math.random() * 28000;
+  }
 }
 
 function frame(now){
   const dt = Math.min(0.05, (now - lastT) / 1000 || 0);
   lastT = now;
   updateChars(dt);
-  placeLabels();
+  if(!isFlatView()) placeLabels();
   requestAnimationFrame(frame);
 }
 
-/* ================= 말풍선 ================= */
-let bubTimer = null;
+/* ================= 말풍선 (한 번에 하나, 천천히 교대) ================= */
+let bubLast = -1;
 function bubbleLoop(){
-  const pool = CHARS.slice();
-  const pick = [];
-  while(pick.length < Math.min(3, pool.length)){
-    const i = Math.floor(Math.random() * pool.length);
-    pick.push(pool.splice(i,1)[0]);
-  }
-  const show = (c) => {
-    const s = c.s;
-    s.actIdx = (s.actIdx + 1) % s.acts.length;
-    const el = bubbleEls[s.id];
-    if(!el) return;
-    el.innerHTML = `<span class="who">${s.sn || s.name}</span>${s.acts[s.actIdx]}`;
-    el.classList.add("on");
-    setTimeout(() => el.classList.remove("on"), 3000 + Math.random()*900);
-  };
-  pick.forEach((c, i) => setTimeout(() => show(c), i * 260));
+  if(!CHARS.length) return;
+  const pool = CHARS.map((c, i) => i).filter(i => i !== bubLast);
+  const idx = pool[Math.floor(Math.random() * pool.length)];
+  const c = CHARS[idx];
+  if(!c) return;
+  bubLast = idx;
+  const st = c.s;
+  st.actIdx = ((st.actIdx || 0) + 1) % st.acts.length;
+  Object.keys(bubbleEls).forEach(k => bubbleEls[k].classList.remove("on"));
+  const el = bubbleEls[st.id];
+  if(!el) return;
+  el.innerHTML = `<span class="who">${st.sn || st.name}</span>${st.acts[st.actIdx]}`;
+  requestAnimationFrame(() => el.classList.add("on"));
+  setTimeout(() => el.classList.remove("on"), 4400);
 }
 
-/* ================= 루틴 HUD ================= */
+/* ================= 하루 스케줄 HUD ================= */
 const nowBadge = document.getElementById("nowBadge");
 const nextSlotEl = document.getElementById("nextSlot");
-const tickerEl = document.getElementById("ticker");
+const schedListEl = document.getElementById("schedList");
 const WEEK = ["일","월","화","수","목","금","토"];
 let lastSlot = -2;
 
@@ -1863,15 +2493,12 @@ function clock(){
   const mm = String(d.getMinutes()).padStart(2,"0");
   document.getElementById("clock").textContent = `${WEEK[d.getDay()]} ${hh}:${mm}`;
 }
-function buildTicker(idx){
-  tickerEl.innerHTML = ROUTINE.map((r,i) => {
-    const cls = i === idx ? "tk on" : (idx > -1 && i < idx ? "tk done" : "tk");
-    return `<span class="${cls}" data-tk="${i}"><b>${r.t}</b> ${r.label}</span>`;
+function buildSchedule(idx){
+  if(!schedListEl) return;
+  schedListEl.innerHTML = ROUTINE.map((r,i) => {
+    const cls = i === idx ? "sc on" : (idx > -1 && i < idx ? "sc done" : "sc");
+    return `<div class="${cls}" title="${r.t} ${r.label}"><b>${r.t}</b><span>${r.short || r.label}</span></div>`;
   }).join("");
-  const chip = tickerEl.querySelector(".tk.on");
-  if(chip){
-    tickerEl.scrollTo({ left: Math.max(0, chip.offsetLeft - 40), behavior:"smooth" });
-  }
 }
 function updateRoutine(){
   const idx = slotIndex();
@@ -1883,7 +2510,13 @@ function updateRoutine(){
     nowBadge.innerHTML = `<i></i><b>일정 전</b><span>07:00 출근 준비 중</span>`;
     nextSlotEl.textContent = `다음 07:00 · ${untilText("07:00")}`;
   }
-  if(idx !== lastSlot){ buildTicker(idx); lastSlot = idx; }
+  if(idx !== lastSlot){ buildSchedule(idx); lastSlot = idx; }
+  const f = document.getElementById("flatNow");
+  if(f){
+    f.innerHTML = idx >= 0
+      ? `<i></i><span>${ROUTINE[idx].t} ${ROUTINE[idx].label}</span>`
+      : `<i></i><span>07:00 출근 전</span>`;
+  }
 }
 
 /* ================= 줌 · 포커스 ================= */
@@ -1928,35 +2561,80 @@ function setFocus(id){
   else setView(frontBox(), 620);
 }
 
-function frontBox(){ return { ...WORLD_BOX }; }
+function isPortrait(){ return (wrapEl.clientWidth || 1) / (wrapEl.clientHeight || 1) < 0.92; }
 
-function toggleZoom(){
-  zoomed = !zoomed;
-  document.getElementById("btnZoom").setAttribute("aria-pressed", String(zoomed));
-  document.getElementById("btnAll").setAttribute("aria-pressed", String(!zoomed && !focus));
-  if(focus) return;
-  hideSign(zoomed);
-  setView(zoomed ? zoomBox() : frontBox(), 620);
-}
-function zoomBox(){
-  // front main area: hair + ceo + hub
-  const rect = [0.9, 5.4, 8.6, 8.9];
+function areaBox(rect, pad){
   const [x0,y0,x1,y1] = rect;
-  const pts = [P(x0,y0,WALL_H), P(x1,y0,WALL_H), P(x1,y1,WALL_H), P(x0,y1,WALL_H), P(x0,y0,0), P(x1,y1,0)];
-  const xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]);
-  const pad = 18;
-  let bx = Math.min(...xs)-pad, by = Math.min(...ys)-pad;
-  let bw = Math.max(...xs)-Math.min(...xs)+pad*2, bh = Math.max(...ys)-Math.min(...ys)+pad*2;
-  const W = wrapEl.clientWidth || 400, H = wrapEl.clientHeight || 400;
-  const ar = W / H;
-  if(bw/bh < ar){ const nw = bh*ar; bx -= (nw-bw)/2; bw = nw; }
-  else { const nh = bw/ar; by -= (nh-bh)/2; bh = nh; }
+  pad = pad == null ? 12 : pad;
+  const pts = [P(x0,y0,WALL_H), P(x1,y0,WALL_H), P(x1,y1,WALL_H), P(x0,y1,WALL_H),
+               P(x0,y0,-6), P(x1,y0,-6), P(x1,y1,-6), P(x0,y1,-6)];
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  let bx = Math.min(...xs) - pad, by = Math.min(...ys) - pad;
+  let bw = Math.max(...xs) - Math.min(...xs) + pad*2, bh = Math.max(...ys) - Math.min(...ys) + pad*2;
   return { x:bx, y:by, w:bw, h:bh };
+}
+/* 기본은 사무실 전체. 부서 버튼을 누르면 그 구역으로 확대 */
+function frontBox(){ return { ...WORLD_BOX }; }
+function defaultBox(){ return frontBox(); }
+
+/* ================= 보기 모드: 입체 3D ↔ 평면 한눈에 ================= */
+let MODE = "3d";
+
+function buildFlat(){
+  const grid = document.getElementById("flatGrid");
+  if(!grid) return;
+  grid.innerHTML = DEPTS.map(d => {
+    const crew = STAFF.filter(s => s.dept === d.id);
+    return `<section class="fd" data-dept="${d.id}" style="--dc:${d.chip}">
+      <header><span class="em">${d.emoji}</span><b>${d.name}</b><small>${crew.length}명</small><span class="tg">${d.short}</span></header>
+      <div class="fd-list">${crew.map(s => `
+        <button class="fm" type="button" data-open-staff="${s.id}" style="--dc:${s.chip}">
+          <span class="av">${portrait(s, true)}</span>
+          <span class="tx">
+            <span class="ln"><b>${s.name}</b><em>${s.title}</em></span>
+            <span class="bb">“${s.bubble}”</span>
+            <span class="nw">지금 · ${s.now[0]}</span>
+          </span>
+        </button>`).join("")}</div>
+    </section>`;
+  }).join("");
+  const sub = document.getElementById("flatSub");
+  if(sub) sub.textContent = `${STAFF.length}명 출근 · ${DEPTS.length}개 팀 · 오늘 월급 ₩0`;
+}
+
+function buildTeamList(){
+  const el = document.getElementById("teamList");
+  if(!el) return;
+  el.innerHTML = DEPTS.map(d => {
+    const n = STAFF.filter(s => s.dept === d.id).length;
+    return `<li class="team"><span>${d.emoji}</span><b>${d.short}</b><em>${n}명</em></li>`;
+  }).join("");
+}
+
+function setMode(m){
+  MODE = m;
+  const b3 = document.getElementById("btn3d"), bf = document.getElementById("btnFlat");
+  if(b3) b3.setAttribute("aria-pressed", String(m === "3d"));
+  if(bf) bf.setAttribute("aria-pressed", String(m === "flat"));
+  wrapEl.classList.toggle("flat-mode", m === "flat");
+  document.querySelectorAll(".sidecard").forEach(c => c.style.display = (m === "flat") ? "none" : "");
+  const flat = document.getElementById("flat");
+  if(flat) flat.hidden = (m !== "flat");
+  if(m === "flat"){
+    focus = null;
+    buildFlat();
+    updateRoutine();
+    document.querySelectorAll(".dbtn").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.dept === "all")));
+    flat.scrollTop = 0;
+  }else{
+    applyView(); placeLabels();
+  }
 }
 
 /* ---------- drag / wheel / pinch ---------- */
 let drag = null;
 wrapEl.addEventListener("pointerdown", e => {
+  if(isFlatView()) return;
   if(e.target.closest && e.target.closest(".tag.hit")) return;
   drag = { x:e.clientX, y:e.clientY, vx:VIEW.x, vy:VIEW.y, moved:false, id:e.pointerId, target:e.target };
 });
@@ -1985,6 +2663,7 @@ wrapEl.addEventListener("pointerup", e => {
 wrapEl.addEventListener("pointercancel", () => { drag = null; });
 
 wrapEl.addEventListener("wheel", e => {
+  if(isFlatView()) return;
   e.preventDefault();
   const r = wrapEl.getBoundingClientRect();
   const { s, ox, oy } = cssScale();
@@ -2164,15 +2843,19 @@ function buildDeptBar(){
     const b = e.target.closest("[data-dept]");
     if(!b) return;
     const id = b.dataset.dept;
-    if(id === "all"){
-      focus = null; zoomed = false; hideSign(false);
-      document.getElementById("btnZoom").setAttribute("aria-pressed", "false");
-      document.getElementById("btnAll").setAttribute("aria-pressed", "true");
-      setFocus(null);
-    }else{
-      setFocus(id === focus ? null : id);
-      document.getElementById("btnAll").setAttribute("aria-pressed", "false");
+    if(isFlatView()){
+      const flat = document.getElementById("flat");
+      document.querySelectorAll(".fd").forEach(f => f.classList.remove("hl"));
+      if(id === "all"){ flat.scrollTo({ top:0, behavior:"smooth" }); }
+      else {
+        const card = document.querySelector(`.fd[data-dept="${id}"]`);
+        if(card){ card.scrollIntoView({ block:"nearest", behavior:"smooth" }); card.classList.add("hl"); setTimeout(() => card.classList.remove("hl"), 1800); }
+      }
+      document.querySelectorAll(".dbtn").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.dept === id)));
+      return;
     }
+    if(id === "all"){ focus = null; hideSign(false); setFocus(null); }
+    else setFocus(id === focus ? null : id);
   });
 }
 
@@ -2183,28 +2866,24 @@ function boot(){
   buildChars();
   buildLabels();
   buildDeptBar();
+  buildTeamList();
+  buildFlat();
+  VIEW = { ...defaultBox() };
   applyView();
   placeLabels();
-  updateRoutine();
   clock();
-  bubbleLoop();
+  updateRoutine();
+  setMode("3d");
+  setTimeout(bubbleLoop, 2800);
   requestAnimationFrame(t => { lastT = t; frame(t); });
   setInterval(clock, 15000);
   setInterval(updateRoutine, 20000);
-  setInterval(bubbleLoop, 3400);
-  setTimeout(() => { const h = document.getElementById("hint"); if(h) h.style.opacity = 0; }, 7000);
+  setInterval(bubbleLoop, 7200);
+  setTimeout(() => { const h = document.getElementById("hint"); if(h) h.style.opacity = 0; }, 8000);
 }
 
-document.getElementById("btnAll").addEventListener("click", () => {
-  focus = null; zoomed = false; hideSign(false);
-  document.getElementById("btnZoom").setAttribute("aria-pressed", "false");
-  document.getElementById("btnAll").setAttribute("aria-pressed", "true");
-  setFocus(null);
-});
-document.getElementById("btnZoom").addEventListener("click", () => {
-  if(focus){ focus = null; setFocus(null); }
-  toggleZoom();
-});
+document.getElementById("btn3d").addEventListener("click", () => setMode("3d"));
+document.getElementById("btnFlat").addEventListener("click", () => setMode("flat"));
 
 document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.closest(".modal"))));
 [briefModal, staffModal, deptModal].forEach(m => m.addEventListener("click", e => { if(e.target === m) closeModal(m); }));
@@ -2218,7 +2897,11 @@ document.addEventListener("click", e => {
   if(b){ closeModal(deptModal); openStaff(b.dataset.openStaff); }
 });
 
-window.addEventListener("resize", () => { applyView(); placeLabels(); });
+window.addEventListener("resize", () => {
+  if(!focus && !isFlatView()) setView(defaultBox(), 0);
+  applyView(); placeLabels();
+  if(isFlatView()) buildFlat();
+});
 
 boot();
 </script>
