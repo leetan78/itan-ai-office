@@ -688,7 +688,7 @@ const STAFF = [
   {
     id:"curator", dept:"cafe", name:"핫플 큐레이터", title:"핫플", chip:"#b873a4",
     bubble:"가볼만한곳 사진 글", status:"핫플 콘텐츠",
-    look:{skin:"#f9d8bb", hair:"#3a2b26", hairStyle:"spiky", outfit:"#c98fb5", mug:"#e8a13c", prop:"cards", blink:1.3},
+    look:{skin:"#f9d8bb", hair:"#3a2b26", hairStyle:"short", outfit:"#c98fb5", mug:"#e8a13c", prop:"photo", blink:1.3},
     now:[
       "화명·북구 가볼만한곳 4곳 사진 정리",
       "사진 붙인 핫플 글 초안 작성",
@@ -860,6 +860,12 @@ function propSVG(kind){
       <path d="M5 22 h17 M5 26 h12" stroke="#d5c3a6" stroke-width="2" stroke-linecap="round"/>
       <path d="M14 14 L33 1" stroke="#d98a4a" stroke-width="4.6" stroke-linecap="round"/>
       <path d="M33 1 l-1.6 5.6 -4-4 Z" fill="#6b4b33"/></g>`;
+    case "photo": return `<g transform="translate(148,80) rotate(-4 18 14)">
+      <rect x="2" y="2" width="34" height="27" rx="2.5" fill="#fffdf5" stroke="#c0a887" stroke-width="1.8"/>
+      <rect x="5" y="5" width="28" height="18" rx="1.5" fill="#cfe6f0"/>
+      <circle cx="24" cy="10" r="3" fill="#ffd47a"/>
+      <path d="M5 23 l8-8.5 6 6 4-4 10 6.5z" fill="#8fc07a"/>
+      <path d="M9 27 h20" stroke="#d9c6a8" stroke-width="2" stroke-linecap="round"/></g>`;
     case "note": return `<g transform="translate(150,82) rotate(3 18 14)">
       <rect x="2" y="2" width="34" height="26" rx="2.5" fill="#fff4b8" stroke="#e0c766" stroke-width="1.6"/>
       <path d="M7 9 h24 M7 14 h24 M7 19 h14" stroke="#d8bf74" stroke-width="2.2" stroke-linecap="round"/>
