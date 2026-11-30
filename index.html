@@ -65,7 +65,7 @@
     box-shadow:0 2px 0 var(--shadow);
   }
   .sched .lbl{flex:none;font-size:9.5px;font-weight:900;color:#a07d58;letter-spacing:-.02em;white-space:nowrap}
-  .sched-list{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;-ms-overflow-style:none;padding:1px 0;min-width:0}
+  .sched-list{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;-ms-overflow-style:none;padding:1px 0;min-width:0;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
   .sched-list::-webkit-scrollbar{display:none}
   .slot{
     flex:none;display:flex;align-items:center;gap:3px;
@@ -75,9 +75,10 @@
   .slot b{font-size:8.5px;font-weight:900;color:#a07d58}
   .slot .dots{display:flex;gap:2px}
   .slot .dots i{width:4px;height:4px;border-radius:50%;display:block}
-  .slot.now{background:#e9f8e6;border-color:#79c07c;color:#2f6a3f;box-shadow:0 0 0 2px rgba(87,180,99,.16)}
-  .slot.now b{color:#3f8a4d}
-  .slot.done{opacity:.48}
+  .slot{transition:background .25s ease,border-color .25s ease,opacity .25s ease,color .25s ease}
+  .slot.now{background:#e6f9e2;border-color:#57b463;border-width:2px;color:#276035;box-shadow:0 0 0 2px rgba(87,180,99,.20),0 0 9px rgba(87,180,99,.22)}
+  .slot.now b{color:#2f7a42}
+  .slot.done{opacity:.42}
   .sched-now{flex:none;font-size:9px;font-weight:900;color:#3f8a4d;white-space:nowrap;letter-spacing:-.03em;padding-left:2px}
 
   /* ---------- 부서 탭 ---------- */
@@ -337,6 +338,9 @@
     .live{font-size:9px;padding:2px 6px}
     .sched{margin-top:6px;padding:3px 6px;gap:5px;border-width:1.5px}
     .sched .lbl{font-size:8.5px}
+    .sched .lbl-r{display:none}
+    .sched .slot{font-size:8.5px;padding:2px 5px}
+    .slot.now{box-shadow:0 0 0 1.5px rgba(87,180,99,.20)}
     .sched-now{display:none}
     .slot{font-size:8.5px;padding:2px 5px}
     .tabs{margin-top:6px;gap:4px;overflow:visible;flex-wrap:nowrap}
@@ -411,7 +415,7 @@
     </div>
 
     <div class="sched" aria-label="오늘 스케줄">
-      <span class="lbl">오늘 07:00~22:00</span>
+      <span class="lbl">오늘 <span class="lbl-r">07:00~22:00</span></span>
       <div class="sched-list" id="schedList"></div>
       <span class="sched-now" id="nowLine"></span>
     </div>
@@ -737,16 +741,22 @@ const STAFF = [
 
 /* 오늘 스케줄 07:00~22:00 */
 const SCHED = [
-  {t:"07:00", k:"하루 정리",   d:["ceo"]},
-  {t:"09:00", k:"꿀잠·AI 업로드", d:["sleep","ai"]},
-  {t:"09:30", k:"순위·리뷰 체크", d:["hair"]},
-  {t:"10:00", k:"동네 소식",   d:["cafe"]},
-  {t:"13:00", k:"듀띠 주문 점검", d:["store"]},
-  {t:"15:00", k:"리뷰 답글 정리", d:["hair"]},
-  {t:"18:00", k:"판매·재고 점검", d:["store"]},
-  {t:"20:00", k:"꿀잠 저녁 업로드", d:["sleep"]},
-  {t:"21:00", k:"AI 저녁 카드뉴스", d:["ai"]},
-  {t:"22:00", k:"하루 마감",   d:["ceo"]}
+  {t:"07:00", k:"하루 정리·브리핑",      d:["ceo"]},
+  {t:"08:00", k:"미용실 오픈·예약 확인",  d:["hair"]},
+  {t:"09:00", k:"꿀잠·AI 오전 업로드",   d:["sleep","ai"]},
+  {t:"10:00", k:"카페 동네소식·순위체크",  d:["cafe","hair"]},
+  {t:"11:00", k:"시술 블로그·키워드 점검", d:["hair"]},
+  {t:"12:00", k:"점심·플레이스 소식/리뷰", d:["hair"]},
+  {t:"13:00", k:"듀띠 주문·발주 점검",    d:["store"]},
+  {t:"14:00", k:"스토어 최저가·재고 점검", d:["store"]},
+  {t:"15:00", k:"리뷰 답글·고객 응대",    d:["hair"]},
+  {t:"16:00", k:"숏폼·시술영상 편집",     d:["hair","ai"]},
+  {t:"17:00", k:"오후 순위·광고 점검",    d:["hair"]},
+  {t:"18:00", k:"듀띠 판매·마진 점검",    d:["store"]},
+  {t:"19:00", k:"저녁 예약·내일 준비",    d:["hair","ceo"]},
+  {t:"20:00", k:"꿀잠 저녁 4채널 업로드",  d:["sleep"]},
+  {t:"21:00", k:"@easy_dairy_ 저녁 업로드", d:["ai"]},
+  {t:"22:00", k:"하루 마감·내일 계획",    d:["ceo"]}
 ];
 
 /* =========================================================
@@ -1096,29 +1106,67 @@ const schedList = document.getElementById("schedList");
 const nowLine = document.getElementById("nowLine");
 schedList.innerHTML = SCHED.map((s, i) => {
   const dots = s.d.map(id => `<i style="background:${deptById[id].chip}"></i>`).join("");
-  return `<span class="slot" data-i="${i}"><b>${s.t}</b><span class="dots">${dots}</span>${s.k}</span>`;
+  return `<span class="slot" data-i="${i}" title="${s.t} ${s.k}"><b>${s.t}</b><span class="dots">${dots}</span>${s.k}</span>`;
 }).join("");
+
+function toMin(t){ const [h, m] = t.split(":").map(Number); return h * 60 + m; }
+const schedEndMin = toMin(SCHED[SCHED.length - 1].t) + 60;
+let prevNowIdx = null;
+
+/* 현재 칸이 스크롤 안 가운데로 오게(페이지 스크롤은 건드리지 않음) */
+function followNow(instant){
+  const cur = document.querySelector(".slot.now");
+  if(!cur) return;
+  const max = schedList.scrollWidth - schedList.clientWidth;
+  if(max <= 1) return;
+  const cr = cur.getBoundingClientRect(), lr = schedList.getBoundingClientRect();
+  const target = Math.max(0, Math.min(max, schedList.scrollLeft + (cr.left - lr.left) - (lr.width - cr.width) / 2));
+  if(Math.abs(schedList.scrollLeft - target) < 2) return;
+  if(instant || !schedList.scrollTo) schedList.scrollLeft = target;
+  else schedList.scrollTo({left:target, behavior:"smooth"});
+}
+
+/* 가로 스크롤 가능한 쪽에만 부드러운 페이드 */
+function schedFade(){
+  const max = schedList.scrollWidth - schedList.clientWidth;
+  const x = schedList.scrollLeft;
+  schedList.style.setProperty("--fl", (max > 2 && x > 3) ? "14px" : "0px");
+  schedList.style.setProperty("--fr", (max > 2 && x < max - 3) ? "14px" : "0px");
+}
+schedList.addEventListener("scroll", schedFade, {passive:true});
 
 function paintSched(){
   const d = new Date();
   const mins = d.getHours() * 60 + d.getMinutes();
-  const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
   let nowIdx = -1;
   SCHED.forEach((s, i) => { if(mins >= toMin(s.t)) nowIdx = i; });
+  const closed = nowIdx === SCHED.length - 1 && mins >= schedEndMin;
+  if(closed) nowIdx = SCHED.length;   // 23:00 이후: 전부 지난 칸
   document.querySelectorAll(".slot").forEach(el => {
     const i = Number(el.dataset.i);
+    const isNow = i === nowIdx;
     el.classList.toggle("done", i < nowIdx);
-    el.classList.toggle("now", i === nowIdx);
+    el.classList.toggle("now", isNow);
+    if(isNow) el.setAttribute("aria-current", "time"); else el.removeAttribute("aria-current");
   });
-  const now = SCHED[nowIdx], next = SCHED[nowIdx + 1];
-  nowLine.textContent = now ? `지금 · ${now.k}` : `다음 · ${SCHED[0].k}`;
-  const cur = document.querySelector(".slot.now");
-  if(cur && cur.scrollIntoView && schedList.scrollWidth > schedList.clientWidth){
-    cur.scrollIntoView({block:"nearest", inline:"center"});
+  if(nowIdx >= 0 && nowIdx < SCHED.length){
+    nowLine.textContent = `지금 ${SCHED[nowIdx].t}`;
+  } else if(nowIdx < 0){
+    nowLine.textContent = `다음 ${SCHED[0].t}`;
+  } else {
+    nowLine.textContent = "오늘 마감";
+  }
+  if(prevNowIdx !== nowIdx){
+    const first = prevNowIdx === null;
+    prevNowIdx = nowIdx;
+    followNow(first);
   }
 }
 paintSched();
-setInterval(paintSched, 60000);
+schedFade();
+setInterval(paintSched, 30000);
+window.addEventListener("resize", () => { followNow(true); schedFade(); });
+window.addEventListener("orientationchange", () => setTimeout(() => followNow(true), 250));
 
 /* =========================================================
    모달
