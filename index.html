@@ -93,6 +93,20 @@
   .tab[aria-selected="true"]{background:var(--tc,#6b4b33);border-color:var(--tc,#6b4b33);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.18)}
   .tab .n{font-size:9px;font-weight:900;opacity:.75}
 
+  /* ---------- 채널 바로가기 ---------- */
+  .zlinks{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:-1px 0 6px}
+  .lnk{
+    display:inline-flex;align-items:center;gap:2px;text-decoration:none;white-space:nowrap;
+    font-size:9.5px;font-weight:900;letter-spacing:-.02em;line-height:1;
+    padding:3px 7px 4px;border-radius:999px;
+    background:#fffdf7;border:1.5px solid var(--lc,#dcc0a0);color:#54402e;
+    box-shadow:0 1.5px 0 rgba(190,160,120,.42);
+  }
+  .lnk .ar{font-size:8.5px;font-weight:900;color:var(--lc,#b08a5a);margin-left:1px}
+  .lnk:active{transform:translateY(1.5px);box-shadow:none}
+  .lnk:focus-visible{outline:2.5px solid #6b4b33;outline-offset:2px}
+  @media (hover:hover){ .lnk:hover{background:#fff} }
+
   /* ---------- office ---------- */
   .office{
     position:relative;margin-top:9px;padding:12px;
@@ -114,8 +128,8 @@
   .zone[data-dept="hair"]{grid-column:5/span 5;grid-row:1;--dw:150px}
   .zone[data-dept="sleep"]{grid-column:10/span 3;grid-row:1;--dw:130px}
   .zone[data-dept="store"]{grid-column:1/span 5;grid-row:2;--dw:150px}
-  .zone[data-dept="cafe"]{grid-column:6/span 3;grid-row:2;--dw:130px}
-  .zone[data-dept="ai"]{grid-column:9/span 4;grid-row:2;--dw:176px}
+  .zone[data-dept="ai"]{grid-column:6/span 4;grid-row:2;--dw:176px}
+  .zone[data-dept="cafe"]{grid-column:10/span 3;grid-row:2;--dw:130px}
   .zone{
     position:relative;z-index:1;
     background:linear-gradient(180deg,#fdf3e3 0%,#f8e6c9 100%);
@@ -290,6 +304,8 @@
   .bdept ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}
   .bdept li{font-size:11px;font-weight:700;line-height:1.45;color:#6b5544;display:flex;gap:6px;word-break:keep-all}
   .bdept li::before{content:"·";font-weight:900;color:#c9a97f}
+  .bdept header .bdept-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+  .bdept header .bdept-links .lnk{padding:1px 6px 2px;font-size:9.5px}
   .pickle-note{
     display:flex;gap:9px;align-items:flex-start;margin-top:11px;
     background:#eef8ea;border:2px solid #bfe2b6;border-radius:13px;padding:9px 11px;
@@ -347,6 +363,9 @@
     .tab{font-size:9.5px;padding:3px 7px;border-width:1.5px;box-shadow:0 2px 0 #e3cba9;gap:2px;flex:1 1 auto;justify-content:center}
     .tab .te{display:none}
     .tab .n{font-size:8px}
+    .zlinks{gap:2px;margin-bottom:5px}
+    .lnk{font-size:9px;padding:3px 6px 4px;border-width:1.5px}
+    .lnk .ar{font-size:8.5px}
     .desk .scene{aspect-ratio:200/146;height:auto}
     .office{grid-template-columns:1fr;gap:7px;padding:7px;border-width:2px;
       box-shadow:inset 0 0 0 4px #f6e5c9,0 10px 22px rgba(120,88,56,.13)}
@@ -425,7 +444,7 @@
 
   <main class="office" id="office" data-tab="all" aria-label="AI 미니 캐릭터 사무실"></main>
 
-  <p class="foot"><b id="asOf">12/2 16:20 현황</b> · <b>월급 ₩0</b>이지만 오늘도 <b>14명</b> 전원 출근했어요 · <b>피클</b>이 전체 팀을 조율합니다</p>
+  <p class="foot"><b id="asOf">12/2 16:50 현황</b> · <b>월급 ₩0</b>이지만 오늘도 <b>14명</b> 전원 출근했어요 · <b>피클</b>이 전체 팀을 조율합니다</p>
   <button class="view-all" type="button" id="viewAll" hidden>🏢 사무실 전체 보기</button>
 </div>
 
@@ -447,9 +466,9 @@
 
 <script>
 /* =========================================================
-   데이터 (2026-12-02 16:20 기준)
+   데이터 (2026-12-02 16:50 기준)
    ========================================================= */
-const ASOF = "12/2 16:20";
+const ASOF = "12/2 16:50";
 const DEPTS = [
   {
     id:"ceo", emoji:"👑", name:"대표실", tag:"CEO", meta:"대표 1 · 비서 1",
@@ -478,11 +497,11 @@ const DEPTS = [
     brief:[
       "듀띠 3차(20종)·4차(20종)·5차(14종) 등록 · 최저가 미달 힙색·슬링백 8종 판매중지 완료",
       "현재 판매중 55건 / 판매중지 18건 · 앞으로 인터넷 최저가(배송비 포함) 충족 상품만 등록",
-      "골라골라창고 KMC 본인인증·첫 글 스크린샷 제출 완료 · 2호 발행 · 3호 오후 4시 발행 중"
+      "골라골라창고 KMC 본인인증·첫 글 스크린샷 제출 완료 · 2호·3호 발행 완료(3호 회전 밀대걸레 3종 비교)"
     ]
   },
   {
-    id:"sleep", emoji:"🌙", name:"수면채널팀", tag:"@gguljam_rest", meta:"8곳·4채널 · 20:00",
+    id:"sleep", emoji:"🌙", name:"수면채널팀", tag:"@gguljam_rest", tagHead:"꿀잠꿀잠", meta:"8곳·4채널 · 20:00",
     short:"꿀잠",
     accent:"#545cb0", soft:"#e5e7fb", chip:"#7b82cf",
     brief:[
@@ -512,6 +531,46 @@ const DEPTS = [
     ]
   }
 ];
+
+/* 채널 바로가기 (새 창으로 열림) */
+const CHANNELS = {
+  hair:{ items:[
+    {t:"플레이스",     u:"https://m.place.naver.com/hairshop/1371319227/home", c:"#bd5567"},
+    {t:"매장블로그",   u:"https://blog.naver.com/ltlt8",       c:"#bd5567"},
+    {t:"개인블로그",   u:"https://blog.naver.com/leetan78",     c:"#bd5567"},
+    {t:"리안인스타",   u:"https://www.instagram.com/riahn_hm/", c:"#bd5567"}
+  ]},
+  sleep:{ items:[
+    {t:"유튜브",  u:"https://www.youtube.com/@gguljam_rest",    c:"#545cb0"},
+    {t:"인스타",  u:"https://www.instagram.com/gguljam_rest/",   c:"#545cb0"},
+    {t:"틱톡",    u:"https://www.tiktok.com/@gguljam_rest",       c:"#545cb0"},
+    {t:"클립",    u:"https://clip.naver.com/@leealro",            c:"#545cb0"}
+  ]},
+  store:{ items:[
+    {t:"듀띠",     u:"https://smartstore.naver.com/dewti", c:"#2c8a73"},
+    {t:"골라골라", u:"https://blog.naver.com/ymym_2",       c:"#2c8a73"}
+  ]},
+  ai:{ items:[
+    {t:"@easy_dairy_", u:"https://www.instagram.com/easy_dairy_/", c:"#3a78b0"}
+  ]},
+  cafe:{ items:[
+    {t:"화명동클라스", u:"https://cafe.naver.com/ltclass", c:"#9c5a8a"}
+  ]}
+};
+
+function lnkHTML(c){
+  return `<a class="lnk" href="${c.u}" target="_blank" rel="noopener" style="--lc:${c.c}" aria-label="${c.t} 바로가기, 새 창으로 열림">`
+    + `${c.t}<span class="ar" aria-hidden="true">↗</span></a>`;
+}
+function zoneLinksHTML(d){
+  const ch = CHANNELS[d.id];
+  if(!ch) return "";
+  return `<div class="zlinks">${ch.items.map(lnkHTML).join("")}</div>`;
+}
+
+/* 부서 표시 순서: 대표실 → 헤어 → 수면 → 스토어 → AI → 동네카페(맨 뒤) */
+const DEPT_ORDER = ["ceo","hair","sleep","store","ai","cafe"];
+DEPTS.sort((a, b) => DEPT_ORDER.indexOf(a.id) - DEPT_ORDER.indexOf(b.id));
 
 const STAFF = [
   {
@@ -628,19 +687,19 @@ const STAFF = [
   },
   {
     id:"golra", dept:"store", name:"골라골라 창고지기", title:"파트너스", chip:"#3fa088",
-    bubble:"2호 발행 · 3호 쓰는 중", status:"쿠팡 파트너스 블로그",
+    bubble:"3호 발행 완료! · 16:50", status:"쿠팡 파트너스 블로그",
     look:{skin:"#f6d0ae", hair:"#3f2c24", hairStyle:"long", outfit:"#7b8fd6", mug:"#e8a13c", prop:"screens", blink:1.7},
     now:[
       "KMC 본인인증 완료(팝업 사라짐) · 첫 글 스크린샷 제출 완료",
       "2호 프라이팬 정리대 3종 발행 완료",
-      "3호 오후 4시 회차 발행 진행 중"
+      "3호 회전 밀대걸레 3종 비교 공개 발행 완료"
     ],
     todo:[
-      "3호 발행 결과 확인",
+      "3호 글 공개 상태·파트너스 링크 확인",
       "누적 판매 15만 원 달성 시 자동 승인 대기",
       "매일 2회 발행 유지"
     ],
-    memo:"본인인증과 스크린샷 제출이 끝나서, 이제 누적 판매 15만 원만 넘기면 자동 승인됩니다."
+    memo:"3호 회전 밀대걸레 글까지 올라갔어요(blog.naver.com/ymym_2/224501422295). 이제 누적 판매 15만 원만 넘기면 자동 승인입니다."
   },
   {
     id:"sound", dept:"sleep", name:"사운드 장인", title:"사운드", chip:"#7b82cf",
@@ -1052,9 +1111,10 @@ officeEl.innerHTML = DEPTS.map(d => {
     <header class="zone-head">
       <span class="ze" aria-hidden="true">${d.emoji}</span>
       <b>${d.name}</b>
-      <span class="tag">${d.tag}</span>
+      <span class="tag">${d.tagHead || d.tag}</span>
       <span class="meta">${d.meta}</span>
     </header>
+    ${zoneLinksHTML(d)}
     <div class="desks">${crew.map(cell).join("")}</div>
   </section>`;
 }).join("");
@@ -1211,7 +1271,8 @@ function briefingHTML(){
   <div class="sheet-body">
     ${DEPTS.map(dd => `
       <section class="bdept">
-        <header><span>${dd.emoji}</span><b>${dd.name}</b><small>${dd.tag}</small></header>
+        <header><span>${dd.emoji}</span><b>${dd.name}</b><small>${dd.tag}</small>
+          ${CHANNELS[dd.id] ? `<span class="bdept-links">${CHANNELS[dd.id].items.map(lnkHTML).join("")}</span>` : ""}</header>
         <ul>${dd.brief.map(t => `<li>${t}</li>`).join("")}</ul>
       </section>`).join("")}
     <div class="pickle-note">
