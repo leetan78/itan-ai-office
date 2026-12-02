@@ -94,32 +94,18 @@
   .tab .n{font-size:9px;font-weight:900;opacity:.75}
 
   /* ---------- 채널 바로가기 ---------- */
-  .links{
-    display:flex;align-items:center;gap:4px;margin-top:6px;
-    overflow-x:auto;scrollbar-width:none;padding:1px 0;overscroll-behavior-x:contain;
-  }
-  .links::-webkit-scrollbar{display:none}
-  .links .lbl{flex:none;font-size:9.5px;font-weight:900;color:#a07d58;letter-spacing:-.02em;white-space:nowrap;margin-right:1px}
-  .links .sep{flex:none;width:1px;height:14px;background:#e0c6a2;margin:0 2px}
+  .zlinks{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:-1px 0 6px}
   .lnk{
-    flex:none;display:inline-flex;align-items:center;gap:2px;text-decoration:none;white-space:nowrap;
-    font-size:10px;font-weight:900;letter-spacing:-.02em;line-height:1;
-    padding:3px 7px 4px;border-radius:9px;
-    background:#fffdf7;border:1.5px solid var(--lc,#dcc0a0);color:#5b4230;
-    box-shadow:0 2px 0 rgba(190,160,120,.42);
+    display:inline-flex;align-items:center;gap:2px;text-decoration:none;white-space:nowrap;
+    font-size:9px;font-weight:900;letter-spacing:-.02em;line-height:1;
+    padding:3px 6px 4px;border-radius:999px;
+    background:#fffdf7;border:1.5px solid var(--lc,#dcc0a0);color:#54402e;
+    box-shadow:0 1.5px 0 rgba(190,160,120,.42);
   }
-  .lnk .em{font-size:9.5px;line-height:1}
-  .lnk .ar{font-size:9px;font-weight:900;color:var(--lc,#b08a5a);margin-left:1px}
-  .lnk:active{transform:translateY(2px);box-shadow:none}
+  .lnk .ar{font-size:8.5px;font-weight:900;color:var(--lc,#b08a5a);margin-left:1px}
+  .lnk:active{transform:translateY(1.5px);box-shadow:none}
   .lnk:focus-visible{outline:2.5px solid #6b4b33;outline-offset:2px}
   @media (hover:hover){ .lnk:hover{background:#fff} }
-  .zone-head .lnk{
-    padding:1.5px 6px 2.5px;font-size:9.5px;border-radius:999px;
-    background:var(--accent);border-color:var(--accent);color:#fff;
-    box-shadow:0 1.5px 0 rgba(0,0,0,.16);
-  }
-  .zone-head .lnk .ar{color:#fff;opacity:.85}
-  .zone-head .lnk:active{transform:translateY(1.5px);box-shadow:none}
 
   /* ---------- office ---------- */
   .office{
@@ -142,8 +128,8 @@
   .zone[data-dept="hair"]{grid-column:5/span 5;grid-row:1;--dw:150px}
   .zone[data-dept="sleep"]{grid-column:10/span 3;grid-row:1;--dw:130px}
   .zone[data-dept="store"]{grid-column:1/span 5;grid-row:2;--dw:150px}
-  .zone[data-dept="cafe"]{grid-column:6/span 3;grid-row:2;--dw:130px}
-  .zone[data-dept="ai"]{grid-column:9/span 4;grid-row:2;--dw:176px}
+  .zone[data-dept="ai"]{grid-column:6/span 4;grid-row:2;--dw:176px}
+  .zone[data-dept="cafe"]{grid-column:10/span 3;grid-row:2;--dw:130px}
   .zone{
     position:relative;z-index:1;
     background:linear-gradient(180deg,#fdf3e3 0%,#f8e6c9 100%);
@@ -377,12 +363,9 @@
     .tab{font-size:9.5px;padding:3px 7px;border-width:1.5px;box-shadow:0 2px 0 #e3cba9;gap:2px;flex:1 1 auto;justify-content:center}
     .tab .te{display:none}
     .tab .n{font-size:8px}
-    .links{margin-top:5px;gap:3px}
-    .links .lbl{display:none}
-    .links .sep{height:12px;margin:0 1px}
-    .lnk{font-size:9.5px;padding:3px 6px 4px;border-width:1.5px}
-    .lnk .em{font-size:9px}
-    .zone-head .lnk{padding:1px 5px 2px;font-size:8.5px}
+    .zlinks{gap:2px;margin-bottom:5px}
+    .lnk{font-size:8.5px;padding:2px 5px 3px;border-width:1.5px}
+    .lnk .ar{font-size:8px}
     .desk .scene{aspect-ratio:200/146;height:auto}
     .office{grid-template-columns:1fr;gap:7px;padding:7px;border-width:2px;
       box-shadow:inset 0 0 0 4px #f6e5c9,0 10px 22px rgba(120,88,56,.13)}
@@ -457,12 +440,11 @@
     </div>
 
     <nav class="tabs" id="tabs" role="tablist" aria-label="부서 선택"></nav>
-    <nav class="links" id="links" aria-label="채널 바로가기"></nav>
   </header>
 
   <main class="office" id="office" data-tab="all" aria-label="AI 미니 캐릭터 사무실"></main>
 
-  <p class="foot"><b id="asOf">12/2 16:30 현황</b> · <b>월급 ₩0</b>이지만 오늘도 <b>14명</b> 전원 출근했어요 · <b>피클</b>이 전체 팀을 조율합니다</p>
+  <p class="foot"><b id="asOf">12/2 16:40 현황</b> · <b>월급 ₩0</b>이지만 오늘도 <b>14명</b> 전원 출근했어요 · <b>피클</b>이 전체 팀을 조율합니다</p>
   <button class="view-all" type="button" id="viewAll" hidden>🏢 사무실 전체 보기</button>
 </div>
 
@@ -484,9 +466,9 @@
 
 <script>
 /* =========================================================
-   데이터 (2026-12-02 16:30 기준)
+   데이터 (2026-12-02 16:40 기준)
    ========================================================= */
-const ASOF = "12/2 16:30";
+const ASOF = "12/2 16:40";
 const DEPTS = [
   {
     id:"ceo", emoji:"👑", name:"대표실", tag:"CEO", meta:"대표 1 · 비서 1",
@@ -519,7 +501,7 @@ const DEPTS = [
     ]
   },
   {
-    id:"sleep", emoji:"🌙", name:"수면채널팀", tag:"@gguljam_rest", meta:"8곳·4채널 · 20:00",
+    id:"sleep", emoji:"🌙", name:"수면채널팀", tag:"@gguljam_rest", tagHead:"꿀잠꿀잠", meta:"8곳·4채널 · 20:00",
     short:"꿀잠",
     accent:"#545cb0", soft:"#e5e7fb", chip:"#7b82cf",
     brief:[
@@ -552,27 +534,43 @@ const DEPTS = [
 
 /* 채널 바로가기 (새 창으로 열림) */
 const CHANNELS = {
-  store:{ head:2, items:[
-    {t:"듀띠",      u:"https://smartstore.naver.com/dewti",   c:"#2c8a73", e:"🛒"},
-    {t:"골라골라",  u:"https://blog.naver.com/ymym_2",         c:"#2c8a73", e:"📦"}
+  hair:{ items:[
+    {t:"플레이스",     u:"https://m.place.naver.com/hairshop/1371319227/home", c:"#bd5567"},
+    {t:"매장블로그",   u:"https://blog.naver.com/ltlt8",       c:"#bd5567"},
+    {t:"개인블로그",   u:"https://blog.naver.com/leetan78",     c:"#bd5567"},
+    {t:"리안인스타",   u:"https://www.instagram.com/riahn_hm/", c:"#bd5567"}
   ]},
-  sleep:{ head:1, items:[
-    {t:"꿀잠",      u:"https://www.youtube.com/@gguljam_rest",        c:"#545cb0", e:"🌙"},
-    {t:"인스타",    u:"https://www.instagram.com/gguljam_rest/",      c:"#545cb0"},
-    {t:"틱톡",      u:"https://www.tiktok.com/@gguljam_rest",         c:"#545cb0"},
-    {t:"클립",      u:"https://clip.naver.com/@leealro",              c:"#545cb0"}
+  sleep:{ items:[
+    {t:"유튜브",  u:"https://www.youtube.com/@gguljam_rest",    c:"#545cb0"},
+    {t:"인스타",  u:"https://www.instagram.com/gguljam_rest/",   c:"#545cb0"},
+    {t:"틱톡",    u:"https://www.tiktok.com/@gguljam_rest",       c:"#545cb0"},
+    {t:"클립",    u:"https://clip.naver.com/@leealro",            c:"#545cb0"}
+  ]},
+  store:{ items:[
+    {t:"듀띠",     u:"https://smartstore.naver.com/dewti", c:"#2c8a73"},
+    {t:"골라골라", u:"https://blog.naver.com/ymym_2",       c:"#2c8a73"}
+  ]},
+  ai:{ items:[
+    {t:"@easy_dairy_", u:"https://www.instagram.com/easy_dairy_/", c:"#3a78b0"}
+  ]},
+  cafe:{ items:[
+    {t:"화명동클라스", u:"https://cafe.naver.com/ltclass", c:"#9c5a8a"}
   ]}
 };
 
 function lnkHTML(c){
   return `<a class="lnk" href="${c.u}" target="_blank" rel="noopener" style="--lc:${c.c}" aria-label="${c.t} 바로가기, 새 창으로 열림">`
-    + `${c.e ? `<span class="em" aria-hidden="true">${c.e}</span>` : ""}${c.t}<span class="ar" aria-hidden="true">↗</span></a>`;
+    + `${c.t}<span class="ar" aria-hidden="true">↗</span></a>`;
 }
-function headLinksHTML(d){
+function zoneLinksHTML(d){
   const ch = CHANNELS[d.id];
-  if(!ch) return `<span class="tag">${d.tag}</span>`;
-  return ch.items.slice(0, ch.head).map(lnkHTML).join("");
+  if(!ch) return "";
+  return `<div class="zlinks">${ch.items.map(lnkHTML).join("")}</div>`;
 }
+
+/* 부서 표시 순서: 대표실 → 헤어 → 수면 → 스토어 → AI → 동네카페(맨 뒤) */
+const DEPT_ORDER = ["ceo","hair","sleep","store","ai","cafe"];
+DEPTS.sort((a, b) => DEPT_ORDER.indexOf(a.id) - DEPT_ORDER.indexOf(b.id));
 
 const STAFF = [
   {
@@ -1113,21 +1111,15 @@ officeEl.innerHTML = DEPTS.map(d => {
     <header class="zone-head">
       <span class="ze" aria-hidden="true">${d.emoji}</span>
       <b>${d.name}</b>
-      ${headLinksHTML(d)}
+      <span class="tag">${d.tagHead || d.tag}</span>
       <span class="meta">${d.meta}</span>
     </header>
+    ${zoneLinksHTML(d)}
     <div class="desks">${crew.map(cell).join("")}</div>
   </section>`;
 }).join("");
 
 document.getElementById("statCount").textContent = STAFF.length;
-
-/* ---------- 채널 바로가기 줄 ---------- */
-document.getElementById("links").innerHTML = `<span class="lbl">바로가기</span>`
-  + DEPTS.filter(d => CHANNELS[d.id])
-      .map((d, i) => (i ? `<span class="sep" aria-hidden="true"></span>` : "")
-        + CHANNELS[d.id].items.map(lnkHTML).join(""))
-      .join("");
 
 /* ---------- 탭 ---------- */
 const TABS = [{id:"all", label:"전체", emoji:"🏢", color:"#6b4b33"}].concat(
