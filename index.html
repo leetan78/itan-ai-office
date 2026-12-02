@@ -299,13 +299,12 @@
     padding:8px 10px;margin-bottom:7px;
   }
   .bdept header{display:flex;align-items:center;gap:6px;margin-bottom:4px}
-  .bdept header b{font-size:12px;font-weight:900;color:#4a3728}
+  .bdept header b{font-size:12px;font-weight:900;color:#4a3728;white-space:nowrap}
   .bdept header small{font-size:9.5px;font-weight:800;color:#a8907a;background:#f4e7d3;border-radius:999px;padding:1px 6px}
   .bdept ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}
   .bdept li{font-size:11px;font-weight:700;line-height:1.45;color:#6b5544;display:flex;gap:6px;word-break:keep-all}
   .bdept li::before{content:"·";font-weight:900;color:#c9a97f}
-  .bdept header .bdept-links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-  .bdept header .bdept-links .lnk{padding:1px 6px 2px;font-size:9.5px}
+  .bdept .bdept-links{display:flex;flex-wrap:wrap;gap:4px;margin:-1px 0 6px}
   .pickle-note{
     display:flex;gap:9px;align-items:flex-start;margin-top:11px;
     background:#eef8ea;border:2px solid #bfe2b6;border-radius:13px;padding:9px 11px;
@@ -1272,8 +1271,8 @@ function briefingHTML(){
   <div class="sheet-body">
     ${DEPTS.map(dd => `
       <section class="bdept">
-        <header><span>${dd.emoji}</span><b>${dd.name}</b><small>${dd.tag}</small>
-          ${CHANNELS[dd.id] ? `<span class="bdept-links">${CHANNELS[dd.id].items.map(lnkHTML).join("")}</span>` : ""}</header>
+        <header><span>${dd.emoji}</span><b>${dd.name}</b><small>${dd.tag}</small></header>
+        ${CHANNELS[dd.id] ? `<div class="bdept-links">${CHANNELS[dd.id].items.map(lnkHTML).join("")}</div>` : ""}
         <ul>${dd.brief.map(t => `<li>${t}</li>`).join("")}</ul>
       </section>`).join("")}
     <div class="pickle-note">
