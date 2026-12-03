@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6e7cf">
 <title>이탄 님의 AI 미니 캐릭터 사무실</title>
+<!-- v6.5 · 2026-12-03 13:10 현황 -->
 <style>
   :root{
     --ink:#4a3728;
@@ -127,8 +128,8 @@
   .zone[data-dept="ceo"]{grid-column:1/span 4;grid-row:1;--dw:176px}
   .zone[data-dept="hair"]{grid-column:5/span 5;grid-row:1;--dw:150px}
   .zone[data-dept="sleep"]{grid-column:10/span 3;grid-row:1;--dw:130px}
-  .zone[data-dept="store"]{grid-column:1/span 5;grid-row:2;--dw:150px}
-  .zone[data-dept="ai"]{grid-column:6/span 4;grid-row:2;--dw:176px}
+  .zone[data-dept="store"]{grid-column:1/span 4;grid-row:2;--dw:176px}
+  .zone[data-dept="ai"]{grid-column:5/span 5;grid-row:2;--dw:150px}
   .zone[data-dept="cafe"]{grid-column:10/span 3;grid-row:2;--dw:130px}
   .zone{
     position:relative;z-index:1;
@@ -444,7 +445,7 @@
 
   <main class="office" id="office" data-tab="all" aria-label="AI 미니 캐릭터 사무실"></main>
 
-  <p class="foot"><b id="asOf">12/2 16:55 현황</b> · <b>월급 ₩0</b>이지만 오늘도 <b>14명</b> 전원 출근했어요 · <b>피클</b>이 전체 팀을 조율합니다</p>
+  <p class="foot"><b id="asOf">12/3 13:10 현황</b> · <b>월급 ₩0</b>이지만 오늘도 <b>14명</b> 전원 출근했어요 · <b>피클</b>이 30분마다 듀띠·증권을 감시합니다</p>
   <button class="view-all" type="button" id="viewAll" hidden>🏢 사무실 전체 보기</button>
 </div>
 
@@ -466,48 +467,58 @@
 
 <script>
 /* =========================================================
-   데이터 (2026-12-02 16:55 기준)
+   데이터 (2026-12-03 13:10 기준)
    ========================================================= */
-const ASOF = "12/2 16:55";
+const ASOF = "12/3 13:10";
 const DEPTS = [
   {
-    id:"ceo", emoji:"👑", name:"대표실", tag:"CEO", meta:"대표 1 · 비서 1",
+    id:"ceo", emoji:"👑", name:"대표실", tag:"CEO · 행정·투자", meta:"대표 1 · 비서 1",
     short:"대표실",
     accent:"#b57e18", soft:"#fbeccd", chip:"#d99a2b",
     brief:[
-      "화명동 남자머리 모바일 16위(오가닉 14위) 첫 진입 · 광고 입찰가 280원·1,270원 원복 완료",
-      "듀띠 힙색·슬링백 8종 판매중지 완료(판매중 55종) · 앞으로 인터넷 최저가보다 싼 상품만 등록",
-      "대표님 확인 대기 2건: 플레이스 첫 줄 문구 · 키움증권 63**-**85-10"
+      "플레이스 0원 정비 마무리: 홈페이지 4곳(@riahn_hm·@leetan78·블로그·유튜브) 연결 + (N예약) 남성다운펌 메뉴 추가 완료",
+      "골라골라창고 @gollachanggo 4채널 통합 완료 · 4호 식기건조대 3종 4채널 발행 완료",
+      "카카오페이증권 10종 본전 감시 30분 주기 신규 가동 · leealro 49,773원 환불 인증 전화 대기"
     ]
   },
   {
-    id:"hair", emoji:"✂️", name:"헤어팀", tag:"리안헤어 화명역점", meta:"남자머리 16위 · 17:00 점검",
+    id:"hair", emoji:"✂️", name:"헤어팀", tag:"리안헤어 화명역점", meta:"플레이스 정비 · 17:00 점검",
     short:"헤어",
     accent:"#bd5567", soft:"#fbe3e6", chip:"#d0707f",
     brief:[
-      "화명동 남자머리 모바일 16위·오가닉 14위 진입, 화명동미용실(22위·오가닉 14위) 노출 점검 중",
-      "플레이스 280원·파워링크 1,270원 원복 + 확장검색 30% 상한 + 제외검색어 49개 적용 완료",
-      "매장 인스타 @riahn_hm 전환 완료(로고·소개글) · ltlt8 헤드스파 글 링크카드 2개 수정 · 믹스펌 글 발행 완료"
+      "플레이스 홈페이지 4곳(@riahn_hm · @leetan78 · 블로그 leetan78 · 유튜브 @leetan78) 연결 완료",
+      "(N예약) 남성다운펌 메뉴 추가 완료 — 가격이 '상담'으로 남아 숫자 입력·상세설명 검토 후 반영 대기",
+      "어제 믹스펌 글(leetan78/224501331968) PC '화명동 남자머리' 1페이지 노출 중 · @riahn_hm 헤드스파 릴스 9:16 재게시 완료(DgcU98Bhy9Z)"
     ]
   },
   {
-    id:"store", emoji:"🛒", name:"스마트스토어팀", tag:"#듀띠 · 골라골라", meta:"판매중 55 · 중지 18",
-    short:"스토어",
-    accent:"#2c8a73", soft:"#ddf2e9", chip:"#3fa088",
-    brief:[
-      "듀띠 3차(20종)·4차(20종)·5차(14종) 등록 · 최저가 미달 힙색·슬링백 8종 판매중지 완료",
-      "현재 판매중 55건 / 판매중지 18건 · 앞으로 인터넷 최저가(배송비 포함) 충족 상품만 등록",
-      "골라골라창고 KMC 본인인증·첫 글 스크린샷 제출 완료 · 2호·3호 발행 완료(3호 회전 밀대걸레 3종 비교)"
-    ]
-  },
-  {
-    id:"sleep", emoji:"🌙", name:"수면채널팀", tag:"@gguljam_rest", tagHead:"꿀잠꿀잠", meta:"8곳·4채널 · 20:00",
+    id:"sleep", emoji:"🌙", name:"수면채널팀", tag:"@gguljam_rest", tagHead:"꿀잠꿀잠", meta:"8곳·5채널 · 20:00",
     short:"꿀잠",
     accent:"#545cb0", soft:"#e5e7fb", chip:"#7b82cf",
     brief:[
-      "3D 곰 쇼츠 8곳 · 시냇물 쇼츠 4채널 게시 완료",
-      "오늘 20:00 다음 업로드 예정",
-      "오전 09:00 자동 업로드는 한도 절약으로 일시정지"
+      "시냇물 2시간 본영상(rn7bfPEb0ws) 공개 완료 · 700뷰 시냇물 쇼츠 설명란에 본영상 연결",
+      "밤바다 파도소리 유튜브 본영상·쇼츠 · 틱톡 · 인스타 3채널 완료(네이버 클립 캡차 대기)",
+      "유튜브 빗소리 쇼츠 첫 댓글 확인 대기 · 오늘 20:00 자동 업로드 예정"
+    ]
+  },
+  {
+    id:"store", emoji:"🛒", name:"스마트스토어팀", tag:"#듀띠", meta:"판매중 55 · 중지 18",
+    short:"스토어",
+    accent:"#2c8a73", soft:"#ddf2e9", chip:"#3fa088",
+    brief:[
+      "판매중 55종 / 판매중지 18종 (힙색·슬링백 8종은 최저가 미달로 정리)",
+      "톡톡(talk.naver.com/ct/w9d54ov) 30분마다 신규 주문·문의 감시 중",
+      "남은 일: 간이과세자 전환 대기 · 판매중 55종 최저가 점검 대기"
+    ]
+  },
+  {
+    id:"ai", emoji:"🧺", name:"골라골라창고팀", tag:"@gollachanggo", meta:"4채널 · 16:00 포스팅",
+    short:"골라골라",
+    accent:"#3a78b0", soft:"#e0edfa", chip:"#5a95c9",
+    brief:[
+      "@easy_dairy_ → @gollachanggo 전환 완료(인스타·스레드·유튜브) · 구 AI 자동 업로드는 일시정지",
+      "4호 식기건조대 3종 4채널 발행 완료 — 블로그(ymym_2/224502486892) · 쇼츠(h2LyABx8RRc) · 스레드(DgeCFDiHQYp) · 인스타(DgeCif4kyEi)",
+      "유튜브 채널 1~3단계 인증 완료 · 다음은 16:00 오후 포스팅과 1~3호 SNS 순차 업로드"
     ]
   },
   {
@@ -519,16 +530,6 @@ const DEPTS = [
       "매일 자동 업데이트는 한도 절약으로 일시정지",
       "한도가 회복되면 매일 10:00 루틴부터 재개"
     ]
-  },
-  {
-    id:"ai", emoji:"🤖", name:"AI마케팅팀", tag:"@easy_dairy_", meta:"4호 게시 · 21:00 5호",
-    short:"AI",
-    accent:"#3a78b0", soft:"#e0edfa", chip:"#5a95c9",
-    brief:[
-      "3호 READ FIX · 4호 EMAIL FIX 카드뉴스 게시 완료 (프로필 게시물 4개)",
-      "오늘 21:00 5호 카드뉴스 업로드 예정",
-      "3D 곰 쇼츠는 올릴 채널 선택 대기"
-    ]
   }
 ];
 
@@ -536,9 +537,10 @@ const DEPTS = [
 const CHANNELS = {
   hair:{ items:[
     {t:"플레이스",     u:"https://m.place.naver.com/hairshop/1371319227/home", c:"#bd5567"},
-    {t:"매장블로그",   u:"https://blog.naver.com/ltlt8",       c:"#bd5567"},
+    {t:"리안인스타",   u:"https://www.instagram.com/riahn_hm/", c:"#bd5567"},
     {t:"개인블로그",   u:"https://blog.naver.com/leetan78",     c:"#bd5567"},
-    {t:"리안인스타",   u:"https://www.instagram.com/riahn_hm/", c:"#bd5567"}
+    {t:"매장블로그",   u:"https://blog.naver.com/ltlt8",        c:"#bd5567"},
+    {t:"유튜브",       u:"https://www.youtube.com/@leetan78",   c:"#bd5567"}
   ]},
   sleep:{ items:[
     {t:"유튜브",  u:"https://www.youtube.com/@gguljam_rest",    c:"#545cb0"},
@@ -547,11 +549,14 @@ const CHANNELS = {
     {t:"클립",    u:"https://clip.naver.com/@leealro",            c:"#545cb0"}
   ]},
   store:{ items:[
-    {t:"듀띠",     u:"https://smartstore.naver.com/dewti", c:"#2c8a73"},
-    {t:"골라골라", u:"https://blog.naver.com/ymym_2",       c:"#2c8a73"}
+    {t:"듀띠",     u:"https://smartstore.naver.com/dewti",   c:"#2c8a73"},
+    {t:"톡톡",     u:"https://talk.naver.com/ct/w9d54ov",    c:"#2c8a73"}
   ]},
   ai:{ items:[
-    {t:"@easy_dairy_", u:"https://www.instagram.com/easy_dairy_/", c:"#3a78b0"}
+    {t:"인스타",   u:"https://www.instagram.com/gollachanggo/",              c:"#3a78b0"},
+    {t:"스레드",   u:"https://www.threads.com/@gollachanggo",                c:"#3a78b0"},
+    {t:"유튜브",   u:"https://www.youtube.com/@gollachanggo",                c:"#3a78b0"},
+    {t:"블로그",   u:"https://blog.naver.com/ymym_2",                         c:"#3a78b0"}
   ]},
   cafe:{ items:[
     {t:"화명동클라스", u:"https://cafe.naver.com/ltclass", c:"#9c5a8a"}
@@ -568,169 +573,202 @@ function zoneLinksHTML(d){
   return `<div class="zlinks">${ch.items.map(lnkHTML).join("")}</div>`;
 }
 
-/* 부서 표시 순서: 대표실 → 헤어 → 수면 → 스토어 → AI → 동네카페(맨 뒤) */
+/* 부서 표시 순서: 대표실 → 헤어 → 수면 → 스토어 → 골라골라 → 동네카페(맨 뒤) */
 const DEPT_ORDER = ["ceo","hair","sleep","store","ai","cafe"];
 DEPTS.sort((a, b) => DEPT_ORDER.indexOf(a.id) - DEPT_ORDER.indexOf(b.id));
 
 const STAFF = [
   {
     id:"itan", dept:"ceo", name:"이탄 대표님", title:"대표", chip:"#d99a2b",
-    bubble:"믹스펌 글 발행 완료!", status:"매장·스토어·파트너스 총괄",
+    bubble:"플레이스 정비 완료!", status:"매장·스토어·4채널 총괄",
     look:{skin:"#ffdfc4", hair:"#3a2b26", hairStyle:"short", outfit:"#5c6b8e", mug:"#e8a13c", prop:"scissors", blink:0.4},
     now:[
-      "남자머리 16위 진입·광고 280원/1,270원 원복 확인",
-      "듀띠 판매중 55종·힙색 8종 정리 확인",
-      "골라골라창고 2호·3호 발행·믹스펌 글 발행 확인"
+      "플레이스 홈페이지 4곳 연결 + 남성다운펌 메뉴 추가 완료",
+      "골라골라 4호 식기건조대 3종 4채널 발행 확인",
+      "유튜브 @gollachanggo 채널 1~3단계 인증 확인"
     ],
     todo:[
-      "플레이스 첫 줄 소개 문구 선택",
-      "키움증권 63**-**85-10 계좌 확인"
+      "남성다운펌 가격 숫자로 입력",
+      "플레이스 광고 280원 조정 여부 검토",
+      "leealro 49,773원 환불 인증 전화 받기"
     ],
-    memo:"믹스펌 글 발행까지 끝났어요. 남은 건 플레이스 첫 줄 문구와 키움증권 계좌 확인 두 가지입니다."
+    memo:"오전에 플레이스 정비 4곳과 유튜브 인증까지 끝냈어요. 남은 건 다운펌 가격 숫자, 광고 입찰가 결정, 환불 인증 전화 세 가지입니다."
   },
   {
     id:"pickle", dept:"ceo", name:"피클", title:"총괄 비서", chip:"#4f9e5a",
-    bubble:"17:00·20:00·21:00 준비 끝", status:"팀 조율 · 실시간 감시",
+    bubble:"16:00 준비까지 끝", status:"팀 조율 · 30분 감시",
     look:{kind:"pickle", outfit:"#83ce82", mug:"#8ed08a", prop:"note", blink:1.2},
     now:[
-      "30분마다 듀띠 신규주문 감시 (도매가 3만 원 이하 자동 처리)",
+      "30분마다 듀띠 신규주문·톡톡과 카카오페이증권 10종 본전 감시",
       "매시간 leealro 49,773원 환불 회신 확인",
-      "17:00 광고 점검 → 20:00 꿀잠 → 21:00 5호 순서 준비"
+      "16:00 골라골라 → 17:00 헤어 점검 → 20:00 꿀잠 순서 준비"
     ],
     todo:[
-      "17:00 새 소재만 OFF·수험생 소재 유지 확인",
-      "20:00 꿀잠 업로드 결과 확인",
-      "21:00 @easy_dairy_ 5호 업로드 확인"
+      "16:00 골라골라 오후 포스팅 확인",
+      "17:00 리안헤어 오후 점검 결과 정리",
+      "20:00 꿀잠 4채널 업로드 확인"
     ],
-    memo:"오전에 광고를 280원·1,270원으로 되돌리고 듀띠 힙색 8종을 내렸어요. 남은 건 17:00 점검과 저녁 업로드 두 건입니다."
+    memo:"오전에 골라골라 4채널과 플레이스 정비를 끝냈어요. 오후엔 4시 포스팅·5시 매장 점검·8시 꿀잠만 넘기면 됩니다."
   },
   {
     id:"place", dept:"hair", name:"플레이스 지킴이", title:"플레이스", chip:"#d0707f",
-    bubble:"남자머리 16위 진입!", status:"플레이스·키워드 관리",
+    bubble:"0원 정비 완료!", status:"플레이스·키워드 관리",
     look:{skin:"#ffdfc4", hair:"#6b4432", hairStyle:"bob", outfit:"#e58b9e", mug:"#8fb9e0", prop:"clipboard", blink:0.2},
     now:[
-      "화명동 남자머리 모바일 16위 · 오가닉 14위 첫 진입",
-      "화명동미용실 모바일 22위·오가닉 14위 — 노출 점검 중",
-      "대표키워드 5개 2차 반영(12/8 전후) 순위 추적"
+      "홈페이지 4곳 연결(@riahn_hm · @leetan78 · 블로그 · 유튜브) 완료",
+      "(N예약) 남성다운펌 메뉴 추가 — 가격이 '상담'으로 남아 숫자 입력 대기",
+      "어제 믹스펌 글 PC '화명동 남자머리' 1페이지 노출 중"
     ],
     todo:[
-      "17:00 점검에서 화명동미용실 1페이지 노출 재확인",
-      "플레이스 첫 줄 소개 문구 확정 반영",
-      "12/8 반영 전후 비교표"
+      "남성다운펌 가격 숫자 입력",
+      "상세설명(소개문) 검토 풀리면 반영",
+      "17:00 오후 점검에서 노출 재확인"
     ],
-    memo:"어제 1차 대표키워드가 반영되자마자 남자머리가 53곳 밖에서 16위로 들어왔어요. 다음은 12/8 2차 반영입니다."
+    memo:"인스타 칸은 1개만 들어가서 매장 @riahn_hm을 첫 칸에 두고, 원장님 @leetan78·블로그·유튜브를 일반 칸으로 넣어 정리했어요."
   },
   {
     id:"editor", dept:"hair", name:"블로그·숏폼 에디터", title:"블로그·숏폼", chip:"#d0707f",
-    bubble:"믹스펌 글 발행 완료!", status:"매장 콘텐츠 제작",
+    bubble:"믹스펌 PC 1페이지!", status:"매장 콘텐츠 제작",
     look:{skin:"#f9d8bb", hair:"#2f2a28", hairStyle:"beret", cap:"#b873a4", outfit:"#8f7fc4", mug:"#e58b9e", prop:"camera", blink:1.1},
     now:[
-      "남자아이 쉐도우펌·히피펌 믹스펌 글 발행 완료(사진 9장·21초 영상)",
-      "고화질 사진 1440×1800 교체 완료",
-      "ltlt8 헤드스파 글 플레이스·예약 링크 카드 2개 수정 완료"
+      "믹스펌 글(leetan78/224501331968) PC '화명동 남자머리' 1페이지 노출 중",
+      "@riahn_hm 헤드스파 릴스 9:16 재게시 완료(DgcU98Bhy9Z)",
+      "블로그·릴스 유입 확인 중"
     ],
     todo:[
-      "발행 글 네이버 노출·유입 확인",
-      "레이어드컷 글 초안 준비",
+      "릴스 조회·저장 반응 확인",
+      "레이어드컷 글 초안",
       "쇼츠 2편 편집"
     ],
-    memo:"대표님이 직접 발행 버튼을 눌러 글까지 올라갔어요. 이제 노출·유입만 보면 됩니다."
+    memo:"어제 올린 믹스펌 글이 PC에서 1페이지에 잡혔어요. 모바일 노출은 17:00 점검 때 같이 보면 됩니다."
   },
   {
     id:"sns", dept:"hair", name:"광고·SNS 매니저", title:"광고·SNS", chip:"#d0707f",
-    bubble:"@riahn_hm 전환 완료", status:"광고·SNS 운영",
+    bubble:"헤드스파 릴스 재게시!", status:"광고·SNS 운영",
     look:{skin:"#f7d3b3", hair:"#4b3a2e", hairStyle:"long", outfit:"#6fa8dc", mug:"#7b82cf", prop:"screens", blink:0.7},
     now:[
-      "플레이스 280원·파워링크 1,270원 원복 저장 완료",
-      "확장검색 상한 30% · 제외검색어 49개 유지",
-      "매장 인스타 @riahn_hm 로고·소개글 세팅 완료(링크만 앱에서 변경 대기)"
+      "헤드스파 릴스 9:16 재게시 완료(instagram.com/reel/DgcU98Bhy9Z)",
+      "플레이스 280원·파워링크 1,270원 유지 중",
+      "매장 인스타 @riahn_hm 소개글·링크 유지"
     ],
     todo:[
-      "17:00 새 소재 '첫방문 50%할인 헤드스파' OFF, 수험생 소재 유지",
-      "인스타 링크를 예약 URL로 변경",
+      "17:00 오후 광고·키워드 점검",
+      "플레이스 광고 280원 조정 여부 검토",
       "leealro 환불 회신 확인"
     ],
-    memo:"입찰가는 대표님 말씀대로 280원·1,270원으로 되돌렸고, 비용이 새던 확장검색은 30%로 막아 뒀어요."
+    memo:"280원은 노출이 거의 없어서 500~700원으로 올릴지 대표님 결정만 남았어요."
   },
   {
     id:"sourcing", dept:"store", name:"소싱 요원", title:"소싱", chip:"#3fa088",
-    bubble:"최저가 기준으로 재점검", status:"상품·인증 관리",
+    bubble:"55종 최저가 점검 대기", status:"상품·인증 관리",
     look:{skin:"#f7d3b3", hair:"#4a3630", hairStyle:"visor", cap:"#2f8f78", outfit:"#63b8a0", mug:"#e2795b", prop:"magnify", blink:2.1},
     now:[
-      "힙색·슬링백 8종 최저가 미달 확인 → 판매중지",
-      "물병 힙색(17,800) 최저 5,820원 · 슬링백(11,500) 최저 6,600~7,310원",
-      "5차 인기 14종 등록 완료(마진 1,500원선)"
+      "판매중 55종 / 판매중지 18종 유지",
+      "힙색·슬링백 8종 최저가 미달 정리 완료",
+      "새 상품은 배송비 포함 최저가 확인 후 등록"
     ],
     todo:[
-      "남은 55종도 인터넷 최저가와 비교",
-      "등록 전 최저가 확인 순서 정착",
-      "간이과세자 전환 서류 정리"
+      "판매중 55종 최저가 점검",
+      "간이과세자 전환 서류 정리",
+      "다음 등록 후보 최저가 비교"
     ],
-    memo:"도매꾹 위탁은 공급사 택배비 3,000원이 붙어 기본 잡화를 1만 원 아래로 못 내려요. 그래서 등록 전에 최저가부터 보는 게 맞습니다."
+    memo:"도매꾹은 공급사 택배비 3,000원이 붙어서, 등록 전에 인터넷 최저가부터 보는 순서를 계속 지킵니다."
   },
   {
     id:"manager", dept:"store", name:"스토어 매니저", title:"운영", chip:"#3fa088",
-    bubble:"판매중 55종 · 30분 감시", status:"듀띠 운영",
+    bubble:"55종 판매중 · 30분 감시", status:"듀띠 운영",
     look:{skin:"#ffdcc0", hair:"#5b4133", hairStyle:"bun", outfit:"#e2795b", mug:"#3fa088", prop:"box", blink:0.9},
     now:[
-      "3차 20종·4차 20종·5차 14종 등록 완료",
-      "힙색·슬링백 8종 판매중지 완료 (전체 73건 / 판매중 55건 / 중지 18건)",
-      "30분마다 신규주문 감시 · 도매가 3만 원 이하 자동 처리"
+      "판매중 55건 · 판매중지 18건 (전체 73건)",
+      "톡톡 문의·신규 주문 30분마다 감시 중",
+      "도매가 3만 원 이하 주문은 자동 처리"
     ],
     todo:[
+      "톡톡 문의 답변",
       "신규 주문 출고·재고 차감",
-      "판매중 55종 최저가 재점검",
-      "고객 문의 답변"
+      "55종 최저가 재점검 결과 반영"
     ],
-    memo:"중지한 8건은 전시는 남아 있어도 구매는 안 됩니다. 스토어 공개 목록 반영은 캐시 때문에 조금 늦을 수 있어요."
-  },
-  {
-    id:"golra", dept:"store", name:"골라골라 창고지기", title:"파트너스", chip:"#3fa088",
-    bubble:"3호 발행 완료! · 16:50", status:"쿠팡 파트너스 블로그",
-    look:{skin:"#f6d0ae", hair:"#3f2c24", hairStyle:"long", outfit:"#7b8fd6", mug:"#e8a13c", prop:"screens", blink:1.7},
-    now:[
-      "KMC 본인인증 완료(팝업 사라짐) · 첫 글 스크린샷 제출 완료",
-      "2호 프라이팬 정리대 3종 발행 완료",
-      "3호 회전 밀대걸레 3종 비교 공개 발행 완료"
-    ],
-    todo:[
-      "3호 글 공개 상태·파트너스 링크 확인",
-      "누적 판매 15만 원 달성 시 자동 승인 대기",
-      "매일 2회 발행 유지"
-    ],
-    memo:"3호 회전 밀대걸레 글까지 올라갔어요(blog.naver.com/ymym_2/224501422295). 이제 누적 판매 15만 원만 넘기면 자동 승인입니다."
+    memo:"중지한 18건은 전시만 남고 구매는 안 됩니다. 스토어 공개 목록은 캐시 때문에 조금 늦게 바뀌어요."
   },
   {
     id:"sound", dept:"sleep", name:"사운드 장인", title:"사운드", chip:"#7b82cf",
-    bubble:"시냇물 4채널까지 완료", status:"수면음·영상 제작",
+    bubble:"시냇물 2시간 공개!", status:"수면음·영상 제작",
     look:{skin:"#f3cdae", hair:"#4a3a30", hairStyle:"phones", outfit:"#5b9bd6", mug:"#7b82cf", prop:"notes", blink:1.5},
     now:[
-      "3D 곰 쇼츠 8곳 게시 완료",
-      "시냇물 쇼츠 4채널 게시 완료",
-      "다음 20:00 업로드분 음원 마스터"
+      "시냇물 2시간 본영상 공개 완료(youtu.be/rn7bfPEb0ws)",
+      "700뷰 시냇물 쇼츠 설명란에 본영상 연결",
+      "밤바다 파도소리 음원 마스터"
     ],
     todo:[
-      "20:00 업로드 확인",
-      "다음 수면음(파도) 편집",
-      "음량 -14 LUFS 마스터 유지"
+      "20:00 업로드분 확인",
+      "빗소리 쇼츠 첫 댓글 확인",
+      "다음 수면음 편집"
     ],
-    memo:"오늘 몫은 다 올라갔고, 20:00에 한 편 더 올립니다."
+    memo:"시냇물 2시간 본영상까지 올라갔고, 오늘 20:00에 한 편 더 올립니다."
   },
   {
-    id:"uploader", dept:"sleep", name:"5곳 업로더", title:"업로드", chip:"#7b82cf",
-    bubble:"20:00 업로드 준비", status:"8곳·4채널 배포",
+    id:"uploader", dept:"sleep", name:"채널 업로더", title:"업로드", chip:"#7b82cf",
+    bubble:"밤바다 3채널 완료!", status:"8곳·5채널 배포",
     look:{skin:"#ffd9b8", hair:"#332a26", hairStyle:"short", outfit:"#59b08a", mug:"#5b9bd6", prop:"screens", blink:0.6},
     now:[
-      "3D 곰 쇼츠 8곳·시냇물 쇼츠 4채널 게시 완료",
-      "오전 09:00 자동 업로드는 한도 절약으로 일시정지",
-      "저녁 20:00 업로드 준비"
+      "밤바다 파도소리 유튜브 본영상·쇼츠·틱톡·인스타 완료",
+      "네이버 클립은 캡차 대기",
+      "20:00 자동 업로드 준비"
     ],
     todo:[
-      "20:00 업로드 결과 확인·보고",
-      "댓글·DM 확인",
-      "한도 회복되면 오전 루틴 재개"
+      "클립 캡차 풀리면 게시",
+      "유튜브 빗소리 쇼츠 첫 댓글 확인",
+      "20:00 업로드 결과 보고"
     ],
-    memo:"채널마다 게시 상태를 다 확인했어요. 저녁 20:00 것만 남았습니다."
+    memo:"클립만 캡차에서 막혀 있어요. 나머지 3채널은 다 올라갔습니다."
+  },
+  {
+    id:"golra", dept:"ai", name:"골라골라 창고지기", title:"4채널 총괄", chip:"#5a95c9",
+    bubble:"4호 4채널 발행 완료!", status:"4채널 발행 총괄",
+    look:{skin:"#f6d0ae", hair:"#3f2c24", hairStyle:"long", outfit:"#7b8fd6", mug:"#e8a13c", prop:"screens", blink:1.7},
+    now:[
+      "4호 식기건조대 3종 4채널 발행 완료(블로그·쇼츠·스레드·인스타)",
+      "블로그 글 blog.naver.com/ymym_2/224502486892 발행 확인",
+      "@easy_dairy_ 자동 업로드 일시정지 → @gollachanggo 전환"
+    ],
+    todo:[
+      "16:00 오후 포스팅",
+      "1~3호 SNS 순차 업로드",
+      "블로그 배너·프로필 밝은 톤 통일"
+    ],
+    memo:"1~3호는 어뷰징 안 걸리게 나눠서 채워 올립니다. 오후 4시에 5호를 새로 씁니다."
+  },
+  {
+    id:"designer", dept:"ai", name:"인스타·스레드 매니저", title:"인스타·스레드", chip:"#5a95c9",
+    bubble:"인스타·스레드 완료", status:"@gollachanggo SNS",
+    look:{skin:"#ffdcc0", hair:"#3b2b26", hairStyle:"spiky", outfit:"#6fa8dc", mug:"#f0a6bb", prop:"cards", blink:0.8},
+    now:[
+      "4호 인스타 게시 완료(instagram.com/gollachanggo/p/DgeCif4kyEi/)",
+      "4호 스레드 게시 완료(threads.com/@gollachanggo/post/DgeCFDiHQYp)",
+      "@easy_dairy_ → @gollachanggo 프로필 전환 완료"
+    ],
+    todo:[
+      "1~3호 인스타·스레드 순차 업로드",
+      "16:00 오후 캡션 준비",
+      "프로필 링크·소개 점검"
+    ],
+    memo:"로그인 지연이 있었지만 4호는 인스타·스레드 두 채널 모두 정상 게시됐어요."
+  },
+  {
+    id:"copy", dept:"ai", name:"유튜브 쇼츠 PD", title:"쇼츠", chip:"#5a95c9",
+    bubble:"4호 쇼츠 공개 완료!", status:"@gollachanggo 유튜브",
+    look:{skin:"#f7d3b3", hair:"#4b3a2e", hairStyle:"long", outfit:"#c98fb5", mug:"#7b8fd6", prop:"pen", blink:1.3, glasses:true},
+    now:[
+      "4호 쇼츠 공개(youtube.com/shorts/h2LyABx8RRc)",
+      "채널 인증 1~3단계 완료 — 설명란 링크 클릭 가능",
+      "1~3호 쇼츠 업로드 대기"
+    ],
+    todo:[
+      "1~3호 쇼츠 순차 업로드",
+      "제목·태그·설명란 링크 정리",
+      "16:00 오후 영상 준비"
+    ],
+    memo:"전화·신분 인증까지 다 풀려서 이제 쇼츠 설명란 링크도 눌러서 들어올 수 있어요."
   },
   {
     id:"news", dept:"cafe", name:"북구 소식통", title:"소식", chip:"#b873a4",
@@ -763,38 +801,6 @@ const STAFF = [
       "게시 후 반응 확인"
     ],
     memo:"사진 8장으로 글 반응이 확 달라졌어요. 다음엔 겨울 실내 데이트 코스로 잡아 볼게요."
-  },
-  {
-    id:"designer", dept:"ai", name:"3D 디자이너", title:"디자인", chip:"#5a95c9",
-    bubble:"4호까지 게시 완료!", status:"카드뉴스 제작",
-    look:{skin:"#ffdcc0", hair:"#3b2b26", hairStyle:"spiky", outfit:"#6fa8dc", mug:"#f0a6bb", prop:"cards", blink:0.8},
-    now:[
-      "3호 READ FIX · 4호 EMAIL FIX 카드뉴스 게시 완료",
-      "4호 게시물 instagram.com/p/DgbSxeDEyCd/",
-      "21:00 5호 카드뉴스 준비"
-    ],
-    todo:[
-      "5호 주제 확정 후 21:00 게시",
-      "6호 카드뉴스 소재 고르기",
-      "3D 곰 쇼츠 채널 결정 반영"
-    ],
-    memo:"4호는 인스타가 느려 두 번 실패한 끝에 09:43에 올라갔어요. 5호는 21:00에 올립니다."
-  },
-  {
-    id:"copy", dept:"ai", name:"글로벌 카피라이터", title:"카피", chip:"#5a95c9",
-    bubble:"5호 영문 캡션 준비", status:"영문 카피",
-    look:{skin:"#f7d3b3", hair:"#4b3a2e", hairStyle:"long", outfit:"#c98fb5", mug:"#7b8fd6", prop:"pen", blink:1.3, glasses:true},
-    now:[
-      "3·4호 영문 캡션 반응 점검",
-      "5호 캡션·해시태그 초안",
-      "AI 툴 제휴 문구 후보 정리"
-    ],
-    todo:[
-      "5호 해시태그 세트 갱신",
-      "반응 좋은 표현 메모",
-      "6호 캡션 초안"
-    ],
-    memo:"영문 계정은 짧고 쉽게, AI 티 안 나는 차분한 톤으로 계속 갑니다."
   }
 ];
 
@@ -802,21 +808,22 @@ const STAFF = [
 const SCHED = [
   {t:"07:00", k:"하루 정리·브리핑",       d:["ceo"]},
   {t:"08:00", k:"매장 오픈·예약 확인",     d:["hair"]},
-  {t:"09:30", k:"키워드·순위 비교 점검",   d:["hair"]},
-  {t:"10:00", k:"플레이스·파워링크 점검",  d:["hair"]},
-  {t:"11:00", k:"골라골라 2호 발행",       d:["store"]},
-  {t:"12:00", k:"믹스펌 글 임시저장",      d:["hair"]},
-  {t:"13:00", k:"듀띠 4·5차 상품 등록",    d:["store"]},
-  {t:"14:00", k:"쿠팡 최저가 비교·정리",   d:["store"]},
-  {t:"15:00", k:"힙색·슬링백 판매중지",    d:["store"]},
-  {t:"16:00", k:"골라골라 3호 발행",       d:["store"]},
-  {t:"17:00", k:"오후 광고·키워드 점검",   d:["hair"]},
+  {t:"09:00", k:"듀띠·증권 30분 감시",     d:["store","ceo"]},
+  {t:"10:00", k:"플레이스 0원 정비",       d:["hair"]},
+  {t:"11:00", k:"골라골라 4호 4채널",      d:["ai"]},
+  {t:"12:00", k:"유튜브 인증·블로그 발행", d:["ai"]},
+  {t:"13:00", k:"남성다운펌 가격 반영",    d:["hair"]},
+  {t:"14:00", k:"듀띠 55종 최저가 점검",   d:["store"]},
+  {t:"15:00", k:"1~3호 SNS 순차 업로드",   d:["ai"]},
+  {t:"16:00", k:"골라골라 오후 포스팅",    d:["ai"]},
+  {t:"17:00", k:"리안헤어 오후 점검",      d:["hair"]},
   {t:"18:00", k:"듀띠 신규주문 마감 점검", d:["store"]},
   {t:"19:00", k:"저녁 예약·내일 준비",     d:["hair","ceo"]},
-  {t:"20:00", k:"꿀잠 업로드",             d:["sleep"]},
-  {t:"21:00", k:"@easy_dairy_ 5호 게시",   d:["ai"]},
+  {t:"20:00", k:"꿀잠 4채널 업로드",       d:["sleep"]},
+  {t:"21:00", k:"클립 캡차·댓글 확인",     d:["sleep"]},
   {t:"22:00", k:"하루 마감·내일 계획",     d:["ceo"]}
 ];
+
 
 /* =========================================================
    캐릭터 SVG
@@ -1276,7 +1283,7 @@ function briefingHTML(){
       </section>`).join("")}
     <div class="pickle-note">
       <div class="pn">${scene(pickle,{crop:true})}</div>
-      <p><b>피클의 한마디</b><br><b>믹스펌 글 발행</b>까지 끝났어요! 17:00에 광고 새 소재만 정리하고, 20:00 꿀잠 · 21:00 5호 카드뉴스만 넘기면 오늘 마감입니다!</p>
+      <p><b>피클의 한마디</b><br><b>골라골라 4채널</b>과 <b>플레이스 정비</b>까지 끝났어요! 16:00 오후 포스팅 · 17:00 매장 점검 · 20:00 꿀잠만 넘기면 오늘 마감입니다!</p>
     </div>
   </div>`;
 }
