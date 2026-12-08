@@ -150,9 +150,9 @@
   .zone-head .tag{
     font-size:9.5px;font-weight:800;color:#fff;background:var(--accent,#c98a1f);
     border-radius:999px;padding:1.5px 6px;letter-spacing:-.02em;white-space:nowrap;
-    overflow:hidden;text-overflow:ellipsis;max-width:44%;
+    overflow:hidden;text-overflow:ellipsis;max-width:44%;flex:0 0 auto;
   }
-  .zone-head .meta{font-size:9.5px;font-weight:800;color:#8a6a4e;margin-left:auto;white-space:nowrap;letter-spacing:-.02em}
+  .zone-head .meta{font-size:9.5px;font-weight:800;color:#8a6a4e;margin-left:auto;white-space:nowrap;letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .desks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:flex-start}
 
   .desk{
@@ -537,7 +537,7 @@ const DEPTS = [
     ]
   },
   {
-    id:"review", emoji:"🛍️", name:"쿠팡 리뷰·체험단팀", tag:"체험단 신청", meta:"3,144점 · 43건",
+    id:"review", emoji:"🛍️", name:"쿠팡 리뷰·체험단팀", tag:"체험단 신청", meta:"3,144점",
     short:"리뷰",
     accent:"#9c5a8a", soft:"#f6e4f0", chip:"#b873a4",
     brief:[
