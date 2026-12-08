@@ -870,6 +870,12 @@ const SCHED = [
   {t:"22:00", k:"하루 마감·내일 준비",       d:["ceo"]}
 ];
 
+/* 시간 고정이 아닌 반복 업무 (현재 시각 하이라이트 대상 아님) */
+const RECUR = [
+  {t:"10분마다", k:"피클 데스크", d:["ceo"]},
+  {t:"30분마다", k:"듀띠·증권",   d:["store","ceo"]}
+];
+
 
 /* =========================================================
    캐릭터 SVG
@@ -1256,10 +1262,13 @@ setInterval(clock, 20000);
 /* ---------- 스케줄 ---------- */
 const schedList = document.getElementById("schedList");
 const nowLine = document.getElementById("nowLine");
-schedList.innerHTML = SCHED.map((s, i) => {
+function slotHTML(s, i){
   const dots = s.d.map(id => `<i style="background:${deptById[id].chip}"></i>`).join("");
-  return `<span class="slot" data-i="${i}" title="${s.t} ${s.k}"><b>${s.t}</b><span class="dots">${dots}</span>${s.k}</span>`;
-}).join("");
+  const attr = (i === undefined) ? "" : ` data-i="${i}"`;
+  return `<span class="slot${i === undefined ? " recur" : ""}"${attr} title="${s.t} ${s.k}"><b>${s.t}</b><span class="dots">${dots}</span>${s.k}</span>`;
+}
+schedList.innerHTML = SCHED.map(slotHTML).join("")
+  + (typeof RECUR !== "undefined" ? RECUR.map(s => slotHTML(s)).join("") : "");
 
 function toMin(t){ const [h, m] = t.split(":").map(Number); return h * 60 + m; }
 const schedEndMin = toMin(SCHED[SCHED.length - 1].t) + 60;
@@ -1294,7 +1303,7 @@ function paintSched(){
   SCHED.forEach((s, i) => { if(mins >= toMin(s.t)) nowIdx = i; });
   const closed = nowIdx === SCHED.length - 1 && mins >= schedEndMin;
   if(closed) nowIdx = SCHED.length;   // 23:00 이후: 전부 지난 칸
-  document.querySelectorAll(".slot").forEach(el => {
+  document.querySelectorAll(".slot[data-i]").forEach(el => {
     const i = Number(el.dataset.i);
     const isNow = i === nowIdx;
     el.classList.toggle("done", i < nowIdx);
