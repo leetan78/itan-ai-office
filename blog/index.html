@@ -181,10 +181,10 @@
 
   <div class="steps">
     <span class="s"><b>1</b> 제목 복사</span><span class="arrow">›</span>
-    <span class="s"><b>2</b> 본문 복사</span><span class="arrow">›</span>
+    <span class="s"><b>2</b> 본문 + 태그 복사</span><span class="arrow">›</span>
     <span class="s"><b>3</b> 사진 저장</span><span class="arrow">›</span>
     <span class="s"><b>4</b> 동영상 + 정보</span><span class="arrow">›</span>
-    <span class="s"><b>5</b> 태그 복사</span>
+    <span class="s"><b>5</b> 태그 확인</span>
   </div>
 
   <section class="card">
@@ -198,12 +198,11 @@
   <section class="card">
     <div class="card-head">
       <h2><span class="num">2</span> 본문</h2>
-      <button class="copy" data-copy="body">📋 본문 전체 복사</button>
+      <button class="copy" data-copy="bodyTags">📋 본문 + 태그(#) 한 번에 복사</button>
     </div>
     <p class="hint">네이버 글쓰기에 붙여넣고 <kbd>Ctrl</kbd>+<kbd>A</kbd> 누른 다음 <b>가운데 정렬</b>만 눌러주세요. 사진은 <b>[사진 N 삽입]</b> 자리에, 영상은 <b>[동영상 삽입]</b> 자리에 넣으시면 돼용.</p>
     <div class="box body-box" id="bodyBox"></div>
-    <button class="big ghost small" data-copy="bodyTags">📋 본문 + 태그(#)까지 한 번에 복사</button>
-    <div class="note">본문 끝에 해시태그 줄까지 붙여서 복사해요. 네이버가 글 아래 해시태그를 자동으로 태그로 잡아줘서 <b>태그 칸에 따로 안 넣어도 돼요.</b></div>
+    <div class="note">위 <b>본문 + 태그(#) 한 번에 복사</b> 버튼 하나만 누르면 본문 끝에 #태그 줄까지 같이 들어가요. 네이버가 글 아래 해시태그를 알아서 태그로 잡아줘서 <b>태그 칸에는 따로 안 넣어도 돼용.</b></div>
   </section>
 
   <section class="card">
@@ -245,14 +244,12 @@
   <section class="card">
     <div class="card-head">
       <h2><span class="num">5</span> 태그</h2>
-      <button class="copy" data-copy="tags">📋 태그(#) 복사</button>
     </div>
-    <div class="box tags-box" id="tagsBox"></div>
-    <button class="big ghost small" data-copy="bodyTags">📋 본문 + 태그(#)까지 한 번에 복사</button>
+    <div class="tags-box" id="tagsBox" style="font-size:12.5px;color:#8a8279;line-height:1.7;word-break:keep-all"></div>
 
     <div class="note">
-      <b>제일 쉬운 방법</b>은 본문 맨 아래에 이 <b>#태그 줄</b>을 붙여넣는 거예요. 네이버가 알아서 태그 10개로 잡아줘요.<br>
-      따로 넣고 싶으면 아래 <b>태그를 하나씩 눌러서 복사</b>한 뒤, 태그 칸에 붙이고 <kbd>Enter</kbd> 하시면 돼요. (쉼표로 한꺼번에 붙이면 한 개로 붙어서 잘려요)
+      태그는 <b>2번 버튼</b>으로 본문과 같이 복사되니까 여기서 따로 안 하셔도 돼요.<br>
+      혹시 태그가 안 잡혔을 때만 아래 <b>태그를 하나씩 눌러서 복사</b>한 뒤, 태그 칸에 붙이고 <kbd>Enter</kbd> 하시면 돼용.
     </div>
     <div class="chips" id="tagChips"></div>
 
@@ -361,18 +358,14 @@
 
   var payloads = {
     title: function(){ return D.title; },
-    body: function(){ return D.body; },
-    tags: function(){ return hashLine; },
     bodyTags: function(){ return D.body.replace(/\s+$/, '') + '\n\n' + hashLine; },
     videoInfo: function(){ return D.videoInfo || ''; }
   };
   var labels = {
-    title:'📋 제목 복사', body:'📋 본문 전체 복사', tags:'📋 태그(#) 복사',
-    bodyTags:'📋 본문 + 태그(#)까지 한 번에 복사', videoInfo:'📋 동영상 정보 복사'
+    title:'📋 제목 복사', bodyTags:'📋 본문 + 태그(#) 한 번에 복사', videoInfo:'📋 동영상 정보 복사'
   };
   var toasts = {
-    title:'✅ 제목 복사됨!', body:'✅ 본문 복사됨!', tags:'✅ #태그 줄 복사됨! 본문 맨 아래에 붙여넣으세요',
-    bodyTags:'✅ 본문 + 태그 복사됨!', videoInfo:'✅ 동영상 정보 복사됨!'
+    title:'✅ 제목 복사됨!', bodyTags:'✅ 본문 + 태그(#) 복사됨!', videoInfo:'✅ 동영상 정보 복사됨!'
   };
 
   document.querySelectorAll('[data-copy]').forEach(function(btn){
