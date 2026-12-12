@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6e7cf">
 <title>이탄 님의 AI 미니 캐릭터 사무실</title>
-<!-- v6.10 · 2026-12-10 21:55 업데이트 -->
+<!-- v7.0 · 2026-12-12 18:33 현황 -->
 <style>
   :root{
     --ink:#4a3728;
@@ -124,14 +124,15 @@
     content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;
     background:linear-gradient(122deg, rgba(255,250,232,.30) 0%, rgba(255,250,232,0) 30%);
   }
-  /* PC: 대표실·헤어·꿀잠 / 스토어·카페·AI 2줄 */
-  .zone[data-dept="ceo"]{grid-column:1/span 4;grid-row:1;--dw:176px}
-  .zone[data-dept="hair"]{grid-column:5/span 5;grid-row:1;--dw:150px}
-  .zone[data-dept="sleep"]{grid-column:10/span 3;grid-row:1;--dw:130px}
+  /* PC: 대표실·헤어·꿀잠·고양이 / 스토어·골라골라·리뷰·오드걸 2줄 */
+  .zone[data-dept="ceo"]{grid-column:1/span 3;grid-row:1;--dw:176px}
+  .zone[data-dept="hair"]{grid-column:4/span 5;grid-row:1;--dw:150px}
+  .zone[data-dept="sleep"]{grid-column:9/span 2;grid-row:1;--dw:130px}
+  .zone[data-dept="cat"]{grid-column:11/span 2;grid-row:1;--dw:150px}
   .zone[data-dept="store"]{grid-column:1/span 3;grid-row:2;--dw:150px}
   .zone[data-dept="ai"]{grid-column:4/span 4;grid-row:2;--dw:130px}
-  .zone[data-dept="review"]{grid-column:8/span 3;grid-row:2;--dw:130px}
-  .zone[data-dept="cat"]{grid-column:11/span 2;grid-row:2;--dw:150px}
+  .zone[data-dept="review"]{grid-column:8/span 2;grid-row:2;--dw:130px}
+  .zone[data-dept="odd"]{grid-column:10/span 3;grid-row:2;--dw:130px}
   .zone{
     position:relative;z-index:1;
     background:linear-gradient(180deg,#fdf3e3 0%,#f8e6c9 100%);
@@ -144,6 +145,7 @@
     display:flex;align-items:center;gap:5px;
     background:var(--soft,#f6e3c6);border:1.5px solid var(--accent,#c98a1f);
     border-radius:9px;padding:3px 7px;margin-bottom:7px;min-height:24px;
+    overflow:hidden;
   }
   .zone-head .ze{font-size:12px;line-height:1}
   .zone-head b{font-size:11.5px;font-weight:900;letter-spacing:-.03em;color:var(--accent);white-space:nowrap}
@@ -329,13 +331,17 @@
   @media (min-width:621px){
     .office:not([data-tab="all"]) .zone{grid-column:1/span 12 !important;grid-row:1 !important}
   }
-  .zone[data-dept="cat"] .zone-head .tag{max-width:none;padding:1.5px 5px}
+  .zone[data-dept="cat"] .zone-head .tag,.zone[data-dept="odd"] .zone-head .tag{max-width:none;padding:1.5px 4px}
+  /* 좁은 칸은 머리글자를 조금 조여 태그가 잘리지 않게 */
+  .zone[data-dept="cat"] .zone-head,.zone[data-dept="sleep"] .zone-head,.zone[data-dept="review"] .zone-head{gap:3px;padding:3px 5px}
+  .zone[data-dept="cat"] .zone-head .ze,.zone[data-dept="sleep"] .zone-head .ze,.zone[data-dept="review"] .zone-head .ze{font-size:10.5px}
+  .zone[data-dept="cat"] .zone-head b{letter-spacing:-.05em}
 
   @media (max-width:1024px){
     .app{padding:11px 10px 16px}
     .office{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:9px;border-radius:20px}
     .zone[data-dept]{grid-column:span 2;grid-row:auto}
-    .zone[data-dept="hair"],.zone[data-dept="store"],.zone[data-dept="sleep"],.zone[data-dept="review"],.zone[data-dept="ai"],.zone[data-dept="cat"]{grid-column:span 1}
+    .zone[data-dept="hair"],.zone[data-dept="store"],.zone[data-dept="sleep"],.zone[data-dept="review"],.zone[data-dept="ai"],.zone[data-dept="cat"],.zone[data-dept="odd"]{grid-column:span 1}
     .zone[data-dept]{--dw:150px}
   }
   @media (max-width:620px){
@@ -382,15 +388,15 @@
     .zone-head .meta{font-size:8px}
     .desks{gap:5px}
     .desk{flex:0 0 calc(50% - 2.5px);max-width:none}
-    .office:not([data-tab="all"]) .zone[data-count="2"] .desk{flex:0 0 100%;max-width:300px;margin-left:auto;margin-right:auto}
+    .office:not([data-tab="all"]) .zone[data-count="2"] .desk{flex:0 0 100%;max-width:288px;margin-left:auto;margin-right:auto}
     .office:not([data-tab="all"]) .zone[data-count="2"] .desk:nth-child(2){margin-top:3px}
-    .office:not([data-tab="all"]) .zone[data-count="1"] .desk{flex:0 0 100%;max-width:300px;margin-left:auto;margin-right:auto}
+    .office:not([data-tab="all"]) .zone[data-count="1"] .desk{flex:0 0 100%;max-width:288px;margin-left:auto;margin-right:auto}
     .bubble{font-size:8.8px;min-height:28px;padding:2px 4px;margin-bottom:4px;border-width:1.5px;line-height:1.2}
     .bubble::after{bottom:-4.5px;width:6px;height:6px;border-width:0 1.5px 1.5px 0}
     .plate{margin-top:-3px;gap:1px}
     .plate .chip{font-size:7.5px;padding:0.5px 5px}
     .plate .name{font-size:9.5px}
-    .foot{font-size:9.5px;margin-top:8px}
+    .foot{font-size:9.5px;margin-top:6px}
     .modal{padding:10px}
     .sheet{border-width:2px;border-radius:17px;max-height:calc(100vh - 20px)}
     .sheet-head{padding:12px 12px 11px}
@@ -435,7 +441,7 @@
       </div>
       <div class="hright">
         <button class="pill" type="button" data-open="briefing" aria-label="출근 인원과 부서별 브리핑 보기">
-          <span>출근</span><strong id="statCount">14</strong><em>명</em>
+          <span>출근</span><strong id="statCount">17</strong><em>명</em>
         </button>
         <button class="pill pay" type="button" data-open="briefing" aria-label="월급과 부서별 브리핑 보기">
           <span>월급</span><strong>₩0</strong>
@@ -445,7 +451,7 @@
     </div>
 
     <div class="sched" aria-label="오늘 스케줄">
-      <span class="lbl">오늘 <span class="lbl-r">04:05~22:00</span></span>
+      <span class="lbl">오늘 <span class="lbl-r">04:05~20:51</span></span>
       <div class="sched-list" id="schedList"></div>
       <span class="sched-now" id="nowLine"></span>
     </div>
@@ -455,7 +461,7 @@
 
   <main class="office" id="office" data-tab="all" aria-label="AI 미니 캐릭터 사무실"></main>
 
-  <p class="foot"><b id="asOf">12/10 21:55 업데이트</b> · <b>월급 ₩0</b>이지만 오늘도 <b>15명</b> 전원 출근했어요 · <b>피클</b>이 10분마다 PC 작업함, 30분마다 듀띠 주문·톡톡을 봅니다</p>
+  <p class="foot"><b id="asOf">12/12 18:33 현황</b> · <b>월급 ₩0</b>이지만 오늘도 <b>17명</b> 전원 출근했어요 · <b>피클</b>이 10분마다 PC 작업함, 30분마다 듀띠 주문·톡톡을 봅니다</p>
   <button class="view-all" type="button" id="viewAll" hidden>🏢 사무실 전체 보기</button>
 </div>
 
@@ -477,19 +483,19 @@
 
 <script>
 /* =========================================================
-   데이터 (2026-12-10 21:55 기준)
+   데이터 (2026-12-12 18:33 기준)
    ========================================================= */
-const ASOF = "12/10 21:55";
+const ASOF = "12/12 18:33";
 const DEPTS = [
   {
     id:"ceo", emoji:"👑", name:"대표실", tag:"CEO · 행정·투자", meta:"대표 1 · 비서 1",
-    short:"대표실",
+    short:"대표",
     accent:"#b57e18", soft:"#fbeccd", chip:"#d99a2b",
     brief:[
-      "미니사무실 v6.10 라이브 — 12/10 21:55 현황으로 새로 갈았어요",
-      "리안헤어 구글 지도 히피펌 영상·서비스 5건 완료 · 네이버애즈 49,773원 입금 확인",
-      "골라골라 12호 5채널 · 꿀잠 오두막 명상 4채널까지 오늘 다 끝냈어요",
-      "체험단 0원 3건 신청(12/15·12/17·12/18 발표) · 내일 11:24 골라 13호"
+      "미니사무실 v7.0 라이브 — 12/12 18:33 현황으로 새로 갈았어요",
+      "Odd Girl 글로벌 채널 개설 — 유튜브·인스타 1탄 공개, 틱톡 @oddgola까지",
+      "골라골라 14·15호 · 꿀잠 온천 · 쿠팡 리뷰 4건 — 오늘 올릴 건 다 끝냈어요",
+      "체험단 15건 신청중(레뷰 5·택배의여왕 6·스타일씨 4) — 12/14부터 발표"
     ]
   },
   {
@@ -497,21 +503,21 @@ const DEPTS = [
     short:"헤어",
     accent:"#bd5567", soft:"#fbe3e6", chip:"#d0707f",
     brief:[
-      "구글 지도 남자 히피펌 영상 올렸고 서비스 5건(커트·펌·가르마·레이어드·히피펌)도 저장 확인",
-      "네이버애즈 49,773원 부산은행 입금 완료 — 광고 정산 끝났어요",
-      "리뷰는 이탄·혜은 담당만 체크 — 두 분 담당 미답변 0건",
-      "매일 09:30 순위·블로그·리뷰 한 번에 관리"
+      "오늘 09:30 점검 완료 — 히피펌 4위 · 볼륨매직 6위 · 남자머리 13위",
+      "화명동미용실 21위 · 레이어드컷 11위(두 계단↓)",
+      "블로그 8일 공백 — 12/4 이후 새 글 0편, 레이어드컷 글 1편이 제일 급해요",
+      "리뷰 7,158건(4.94점) · 원장님·혜은 디렉터 미답변 0건(희진 디렉터 1건)"
     ]
   },
   {
-    id:"sleep", emoji:"🌙", name:"수면채널팀", tag:"@gguljam_rest", tagHead:"꿀잠꿀잠", meta:"4채널 · 저녁 7시대",
+    id:"sleep", emoji:"🌙", name:"수면채널팀", tag:"@gguljam_rest", tagHead:"꿀잠꿀잠", meta:"",
     short:"꿀잠",
     accent:"#545cb0", soft:"#e5e7fb", chip:"#7b82cf",
     brief:[
-      "「눈 내리는 산속 오두막 창가 · 수면 명상 음악」 2시간 본영상 공개",
-      "오전에 어제분 「뇌가 편안해지는 소리」도 4채널까지 보충 완료",
-      "유튜브 본영상·쇼츠·틱톡·인스타·스레드 전부 공개 확인",
-      "내일 19:26 다음 편 발행 예약"
+      "「산속 노천 온천」 2시간 본영상 + 쇼츠 4채널 공개 완료",
+      "유튜브 BjSCYSY1D4g · 쇼츠 ksN3qPmtmfU · 틱톡·인스타 릴스까지",
+      "잠 깨는 소리 없이 핑크노이즈·알파파로 고정",
+      "내일 편은 새벽에 미리 제작해 두고 저녁에 올려요"
     ]
   },
   {
@@ -519,43 +525,54 @@ const DEPTS = [
     short:"스토어",
     accent:"#2c8a73", soft:"#ddf2e9", chip:"#3fa088",
     brief:[
-      "판매중 16종 그대로 유지 — 30분마다 신규주문·톡톡 감시 중",
-      "오늘 실수요 10종 최저가 다시 검증 — 10종 모두 역마진이라 등록 안 함",
-      "제조사 자사몰·W컨셉이 더 싸서 도매꾹 원가로는 승산 없었어요",
-      "제조사 직공급 루트로 후보 다시 찾는 중"
+      "판매중 16종 유지 — 30분마다 신규주문·톡톡 확인 중",
+      "도매꾹 원가로는 실수요 10종 전부 역마진 — 등록 안 하고 접었어요",
+      "다음 수익 루트는 배민스토어(장보기) — 뷰티 8.8% · 배달 2,700원",
+      "최소주문 27,000원 이상 세트로, 아내분 명의 사업자등록증으로 신청 가능"
     ]
   },
   {
-    id:"ai", emoji:"🧺", name:"골라골라창고팀", tag:"@gollachanggo", meta:"5채널 · 11시 발행",
-    short:"골라골라",
+    id:"ai", emoji:"🧺", name:"골라골라창고팀", tag:"@gollachanggo", meta:"5채널 · 하루 1편",
+    short:"골라",
     accent:"#3a78b0", soft:"#e0edfa", chip:"#5a95c9",
     brief:[
-      "12호 겨울 침대 난방 3종 — 티스토리·유튜브·인스타·스레드·네이버블로그 모두 완료",
-      "인스타 번호 모음 gollachanggo.tistory.com/2 공지 고정 완료",
-      "본캐 흔적은 지우고 번호 모음도 티스토리로 옮겨 깔끔하게 정리",
-      "내일 13호부터 채널별 링크·검색어 제목·15초 가격 강조 적용"
+      "14호 무선청소기 3종 5채널 발행 — 영상·목소리 넣은 첫 편",
+      "15호 겨울 온풍기 5종 — 티스토리 18:50 예약 · 쇼츠 3채널 완료",
+      "오늘부터 하루 1편에 집중 — 진짜 팔리는 제품·궁금증 훅 강화",
+      "유튜브 프로필에 번호 모음 링크까지 연결 완료"
     ]
   },
   {
-    id:"review", emoji:"🛍️", name:"쿠팡 리뷰·체험단팀", tag:"체험단 신청", meta:"0원 3건 신청",
+    id:"review", emoji:"🛍️", name:"쿠팡 리뷰·체험단팀", tag:"체험단", meta:"",
     short:"리뷰",
     accent:"#9c5a8a", soft:"#f6e4f0", chip:"#b873a4",
     brief:[
-      "0원 배송형 3건 신청 — 페스룸 칫솔(12/15)·애니몬다 주식캔(12/17)·두데이 혈압(12/18)",
-      "셋 다 선결제 없이, 얼굴·목소리 출연 없이 블로그·릴스로",
-      "리얼리뷰 가입 완료(유튜브) — 네이버 블로그 연결만 남았어요",
-      "체험단 점검은 화·금 10:15 오전"
+      "오늘 리뷰 4건 등록 — 3,566 → 4,099점(+533점), 남은 40건",
+      "체험단 15건 신청중 — 레뷰 5 · 택배의여왕 6 · 스타일씨 4",
+      "12/14(월)부터 발표 — 당첨되면 사진·느낌만 주세요",
+      "리얼리뷰는 네이버 차단 때문에 이번엔 빼고 갑니다"
     ]
   },
   {
-    id:"cat", emoji:"🐱", name:"Purrfect Cat팀", tag:"@purrcat_asmr", tagHead:"일시정지", meta:"",
+    id:"cat", emoji:"🐱", name:"Purrfect Cat", tag:"@purrcat_asmr", meta:"하루 1편",
     short:"고양이",
     accent:"#c07a4e", soft:"#f9e8d6", chip:"#d3905f",
     brief:[
-      "자동 루틴 일시정지(paused) 유지 — 한도는 꿀잠·골라골라·매장에 집중",
-      "3탄 Bottle Flip까지 공개 상태 그대로예요",
-      "다시 돌릴 땐 청소 희열·챌린지 패러디·한눈에 보이는 교훈 기준",
-      "재개하고 싶으실 때 말씀만 주세요"
+      "4탄 청소 ASMR 다시 제작 — 작은 후라이팬·꼬리 1개로",
+      "youtube.com/shorts/egvEnKOVzY8 공개 완료",
+      "매일 09시대 자동 제작·업로드 다시 가동",
+      "인스타·틱톡은 새 지메일 생기면 3채널로 확장"
+    ]
+  },
+  {
+    id:"odd", emoji:"🤪", name:"Odd Girl", tag:"글로벌 실험실", meta:"하루 2편",
+    short:"오드걸",
+    accent:"#7e57c2", soft:"#ece4fb", chip:"#8a68cf",
+    brief:[
+      "유튜브 @oddgirl_asmr 개설 — 1탄 크리스탈 딸기 14초 ASMR 공개",
+      "인스타 @oddgirl_asmr 1탄 릴스 · 틱톡 @oddgola까지 연결 완료",
+      "내일부터 04:32·12:16 하루 2편 — 미국·인도 시차에 맞춰서",
+      "테마는 슬라이스 · 용암 실험 · 착시 · 미니요리 돌아가며"
     ]
   }
 ];
@@ -573,7 +590,7 @@ const CHANNELS = {
     {t:"유튜브",  u:"https://www.youtube.com/@gguljam_rest",    c:"#545cb0"},
     {t:"인스타",  u:"https://www.instagram.com/gguljam_rest/",   c:"#545cb0"},
     {t:"틱톡",    u:"https://www.tiktok.com/@gguljam_rest",       c:"#545cb0"},
-    {t:"오늘 본영상", u:"https://youtu.be/OFVUfnyY1X0",           c:"#545cb0"}
+    {t:"오늘 본영상", u:"https://youtu.be/BjSCYSY1D4g",           c:"#545cb0"}
   ]},
   store:{ items:[
     {t:"듀띠",     u:"https://smartstore.naver.com/dewti",   c:"#2c8a73"},
@@ -589,15 +606,19 @@ const CHANNELS = {
   ]},
   review:{ items:[
     {t:"쿠팡",            u:"https://www.coupang.com/",              c:"#b873a4"},
-    {t:"택배의여왕",      u:"https://tqueens.net",                   c:"#b873a4"},
     {t:"레뷰",            u:"https://www.revu.net/",                 c:"#b873a4"},
-    {t:"클라우드리뷰",    u:"https://cloudreview.co.kr",             c:"#b873a4"},
-    {t:"리뷰노트",        u:"https://www.reviewnote.co.kr",          c:"#b873a4"},
-    {t:"골라골라창고(ymym_2)", u:"https://blog.naver.com/ymym_2",    c:"#b873a4"}
+    {t:"택배의여왕",      u:"https://tqueens.net",                   c:"#b873a4"},
+    {t:"스타일씨",        u:"https://www.stylec.co.kr",              c:"#b873a4"}
   ]},
   cat:{ items:[
     {t:"유튜브",     u:"https://www.youtube.com/@purrcat_asmr",              c:"#d3905f"},
-    {t:"3탄 보기",   u:"https://youtube.com/shorts/iD1D-dhx3v8",             c:"#d3905f"}
+    {t:"4탄 보기",   u:"https://youtube.com/shorts/egvEnKOVzY8",             c:"#d3905f"}
+  ]},
+  odd:{ items:[
+    {t:"유튜브",     u:"https://www.youtube.com/@oddgirl_asmr",              c:"#8a68cf"},
+    {t:"1탄 보기",   u:"https://youtube.com/shorts/L9bN0j6LT-4",             c:"#8a68cf"},
+    {t:"인스타",     u:"https://www.instagram.com/oddgirl_asmr/",            c:"#8a68cf"},
+    {t:"틱톡",       u:"https://www.tiktok.com/@oddgola",                     c:"#8a68cf"}
   ]}
 };
 
@@ -611,106 +632,106 @@ function zoneLinksHTML(d){
   return `<div class="zlinks">${ch.items.map(lnkHTML).join("")}</div>`;
 }
 
-/* 부서 표시 순서: 대표실 → 헤어 → 수면 → 스토어 → 골라골라 → 쿠팡 리뷰·체험단 → Purrfect Cat */
-const DEPT_ORDER = ["ceo","hair","sleep","store","ai","review","cat"];
+/* 부서 표시 순서: 대표실 → 헤어 → 수면 → 스토어 → 골라골라 → 쿠팡 리뷰·체험단 → Purrfect Cat → Odd Girl */
+const DEPT_ORDER = ["ceo","hair","sleep","store","ai","review","cat","odd"];
 DEPTS.sort((a, b) => DEPT_ORDER.indexOf(a.id) - DEPT_ORDER.indexOf(b.id));
 
 const STAFF = [
   {
     id:"itan", dept:"ceo", name:"이탄 대표님", title:"대표", chip:"#d99a2b",
-    bubble:"히피펌 영상 완료!", status:"매장·스토어·4채널 총괄",
+    bubble:"오드걸까지 개설!", status:"매장·스토어·채널 총괄",
     look:{skin:"#ffdfc4", hair:"#3a2b26", hairStyle:"short", outfit:"#5c6b8e", mug:"#e8a13c", prop:"scissors", blink:0.4},
     now:[
-      "구글 지도에 남자 히피펌 영상 올렸고 서비스 5건도 저장 확인",
-      "네이버애즈 49,773원 부산은행 입금 확인 — 광고 정산 끝",
-      "체험단 3건 신청까지 오늘 매장·투잡 다 챙겼어요"
+      "Odd Girl 유튜브·인스타·틱톡까지 오늘 다 세웠어요",
+      "골라골라 14·15호 · 꿀잠 온천 · 쿠팡 리뷰 4건까지 마무리",
+      "체험단 15건 신청중 — 12/14부터 발표 시작"
     ],
     todo:[
-      "내일 09:30 순위 체크 확인",
-      "13호 채널별 링크·15초 가격 강조 확인",
-      "리얼리뷰 네이버 블로그 연결하기"
+      "레뷰 2건 스토어 알림받기 + 찜(♡) 누르기",
+      "매장 블로그(ltlt8) 레이어드컷 글 1편",
+      "12/14부터 체험단 발표 결과 확인"
     ],
-    memo:"오늘 광고 정산까지 끝났으니, 내일은 순위 체크랑 글 1편만 보태면 됩니다."
+    memo:"새 채널까지 세운 하루였어요. 내일은 매장 글 1편이랑 발표 결과만 챙기면 됩니다."
   },
   {
     id:"pickle", dept:"ceo", name:"피클", title:"총괄 비서", chip:"#4f9e5a",
-    bubble:"사무실 v6.10!", status:"팀 조율 · 30분 감시",
+    bubble:"사무실 v7.0!", status:"팀 조율 · 30분 감시",
     look:{kind:"pickle", outfit:"#83ce82", mug:"#8ed08a", prop:"note", blink:1.2},
     now:[
-      "미니사무실 v6.10 라이브 — 12/10 21:55 현황으로 갈아끼웠어요",
+      "미니사무실 v7.0 라이브 — 12/12 18:33 현황으로 갈아끼웠어요",
       "30분마다 듀띠 주문·톡톡, 10분마다 PC 작업함 확인",
-      "내일 새벽 04:05 골라 13호·꿀잠 사전 제작 대기"
+      "내일 새벽 04:05 골라골라·퍼캣 사전 제작 대기"
     ],
     todo:[
-      "내일 06:32 아침 브리핑에 1위 공략 체크",
-      "10:15 0원 배송형 미달 공고 신청",
-      "11:24 골라골라 13호 4채널 발행"
+      "내일 04:32 Odd Girl 1편 · 12:16 2편 자동 업로드",
+      "14:23 쿠팡 리뷰 4건 · 10:15 체험단 점검(화·금)",
+      "06:32 아침 브리핑에 리안헤어 1위 공략 체크"
     ],
-    memo:"고양이 루틴은 계속 세워 뒀어요. 지금은 꿀잠·골라골라·매장 세 곳에 한도를 몰아 쓰는 게 제일 남는 장사예요!"
+    memo:"이제 여덟 팀이에요. 한도는 오드걸·퍼캣 영상 → 골라골라 → 매장 순으로 씁니다!"
   },
   {
     id:"place", dept:"hair", name:"플레이스 지킴이", title:"플레이스·구글", chip:"#d0707f",
-    bubble:"구글 5건 완료!", status:"플레이스·구글 지도 관리",
+    bubble:"히피펌 4위!", status:"플레이스·키워드 관리",
     look:{skin:"#ffdfc4", hair:"#6b4432", hairStyle:"bob", outfit:"#e58b9e", mug:"#8fb9e0", prop:"clipboard", blink:0.2},
     now:[
-      "구글 지도 히피펌 영상 + 서비스 5건 반영 완료",
-      "화명동미용실 19위 · 남자머리 13위 · 히피펌 4위 · 볼륨매직 6위(1칸↑)",
-      "매일 09:30 한 번에 순위·블로그·리뷰 봅니다"
+      "히피펌 4위 · 볼륨매직 6위 · 남자머리 13위",
+      "화명동미용실 21위 · 레이어드컷 11위(두 계단↓)",
+      "09:30 하루 1회 점검으로 순위·리뷰 확인"
     ],
     todo:[
       "플레이스 소식 1건 올리기(12/1 이후 없음)",
-      "카드 첫 줄에 첫방문 50%·기장추가금 문구",
-      "히피펌 4위에서 3위로 되돌리기"
+      "카드 첫 줄에 기장추가금 조건 같이 적기",
+      "레이어드컷 10위 안으로 되돌리기"
     ],
-    memo:"구글 지도 영상은 폰 앱으로 올리면 한 번에 됩니다. 다음 볼륨매직·탈모펌 편도 같은 방식으로 준비해 둘게요."
+    memo:"돈 안 드는 건 소식·첫 줄 문구·저장 유도예요. 매일 아침 브리핑에 같이 담아 드릴게요."
   },
   {
     id:"editor", dept:"hair", name:"블로그·숏폼 에디터", title:"블로그·숏폼", chip:"#d0707f",
-    bubble:"레이어드컷 7위!", status:"매장 콘텐츠 제작",
+    bubble:"레이어드컷 11위", status:"매장 콘텐츠 제작",
     look:{skin:"#f9d8bb", hair:"#2f2a28", hairStyle:"beret", cap:"#b873a4", outfit:"#8f7fc4", mug:"#e58b9e", prop:"camera", blink:1.1},
     now:[
-      "레이어드컷 7위 · 볼륨매직 6위로 한 칸 올랐어요",
-      "매장·개인 블로그 모두 12/4 이후 6일째 공백",
-      "PC 화명동미용실 1페이지에 개별 글 카드는 안 보여요"
+      "매장·개인 블로그 모두 12/4 이후 8일째 공백",
+      "레이어드컷이 11위로 두 계단 내려갔어요",
+      "PC 화명동미용실 1페이지에 개별 글 카드가 안 보여요"
     ],
     todo:[
-      "레이어드컷 글 1편 올리기",
+      "레이어드컷 글 1편 매장 블로그(ltlt8)에 올리기",
       "히피펌·남자머리 글 1~3위 유지 확인",
       "주 2~3편 올리는 간격 만들기"
     ],
-    memo:"글이 6일 비었어요. 오늘 영상·체험단까지 끝났으니 내일 글 하나만 쌓으면 순위가 다시 붙습니다."
+    memo:"글이 8일 비었어요. 오늘 영상까지 다 끝났으니 내일 글 하나만 쌓으면 순위가 다시 붙습니다."
   },
   {
     id:"sns", dept:"hair", name:"광고·SNS 매니저", title:"광고·SNS", chip:"#d0707f",
-    bubble:"히피펌 영상!", status:"광고·SNS 운영",
+    bubble:"히피펌 4위 유지", status:"광고·SNS 운영",
     look:{skin:"#f7d3b3", hair:"#4b3a2e", hairStyle:"long", outfit:"#6fa8dc", mug:"#7b82cf", prop:"screens", blink:0.7},
     now:[
-      "남자 히피펌 시술 영상을 구글 지도까지 넓혔어요",
-      "네이버애즈는 환불 입금으로 정리 끝",
-      "히피펌·남자머리 편 4채널 유지"
+      "히피펌·남자머리 편 4채널 유지 중",
+      "구글 지도 영상은 검색에 계속 남아 있어요",
+      "네이버애즈는 환불 입금으로 정리 끝"
     ],
     todo:[
-      "다음 시술 영상 소재(볼륨매직·탈모펌) 정리",
+      "볼륨매직·탈모펌 영상 소재 정리",
       "스레드·틱톡 댓글 확인",
       "1위 공략 중 SNS 몫 체크"
     ],
-    memo:"광고는 접고 영상·블로그로 기본 점수 올리는 쪽이에요. 구글 지도 영상은 검색에 오래 남습니다."
+    memo:"광고를 더 쓰기보다 영상·블로그로 기본 점수를 올리는 쪽이 먼저예요."
   },
   {
     id:"sourcing", dept:"store", name:"소싱 요원", title:"소싱", chip:"#3fa088",
-    bubble:"10종 역마진!", status:"상품·최저가 검증",
+    bubble:"역마진 10종!", status:"상품·최저가 검증",
     look:{skin:"#f7d3b3", hair:"#4a3630", hairStyle:"visor", cap:"#2f8f78", outfit:"#63b8a0", mug:"#e2795b", prop:"magnify", blink:2.1},
     now:[
-      "오늘 실수요 10종 최저가 다시 검증 — 10종 모두 역마진",
-      "제조사 자사몰·W컨셉이 더 싸서 도매꾹 원가로는 승산 없음",
-      "판매중 16종은 그대로 유지"
+      "실수요 10종 다시 검증 — 10종 모두 역마진",
+      "제조사 자사몰·W컨셉이 더 싸서 도매꾹으론 승산 없음",
+      "판매중 16종은 유지비 0원이라 그대로 둡니다"
     ],
     todo:[
-      "제조사 직공급 루트로 후보 다시 찾기",
+      "제조사 직공급 루트로 후보 찾기",
       "16종 최저가 주 1회 재확인",
-      "안 팔리는 상품 손절 기준 정하기"
+      "배민스토어용 헤어제품 3만~5만 원대 고르기"
     ],
-    memo:"10종 전부 같은 이유로 막혔어요. 도매꾹 말고 제조사에서 바로 받는 길을 찾아볼게요."
+    memo:"도매꾹은 접었어요. 이제 배민스토어에 올릴 매장 제품 쪽으로 눈을 돌립니다."
   },
   {
     id:"manager", dept:"store", name:"스토어 매니저", title:"운영", chip:"#3fa088",
@@ -724,149 +745,185 @@ const STAFF = [
     todo:[
       "신규 주문 출고 확인",
       "톡톡 문의 답변",
-      "중지 상품 공개 노출 정리 확인"
+      "배민스토어 입점 서류 준비 상황 확인"
     ],
     memo:"주문이나 문의가 오면 30분 안에 바로 알려드립니다."
   },
   {
     id:"sound", dept:"sleep", name:"사운드 장인", title:"사운드", chip:"#7b82cf",
-    bubble:"오두막 완성!", status:"수면음·영상 제작",
+    bubble:"온천 완성!", status:"수면음·영상 제작",
     look:{skin:"#f3cdae", hair:"#4a3a30", hairStyle:"phones", outfit:"#5b9bd6", mug:"#7b82cf", prop:"notes", blink:1.5},
     now:[
-      "눈 내리는 오두막 창가 + 명상 음악 2시간 완성(24MB 이하)",
-      "승인해 주신 명상 음악을 그대로 루프·페이드",
-      "튀는 소리 없이 잔잔하게 -28~-30 LUFS로 맞춤"
+      "「산속 노천 온천」 2시간 본영상 완성(24MB 이하)",
+      "잠 깨는 소리 없이 핑크노이즈·알파파 조합",
+      "튀는 소리·기계음 뺀 고요한 톤 유지"
     ],
     todo:[
       "내일 편 오디오·이미지 준비",
       "고화질 렌더·24MB 이하 검수",
       "비·물소리는 주 1~2회로 제한"
     ],
-    memo:"직접 들어보고 좋다고 하신 음악 그대로 갔어요. 계속 이 질감으로 만들어 드릴게요."
+    memo:"오늘은 온천 소리로 갔어요. 내일 편도 같은 질감으로 만들어 둘게요."
   },
   {
     id:"uploader", dept:"sleep", name:"채널 업로더", title:"업로드", chip:"#7b82cf",
     bubble:"4채널 공개!", status:"4채널 배포",
     look:{skin:"#ffd9b8", hair:"#332a26", hairStyle:"short", outfit:"#59b08a", mug:"#5b9bd6", prop:"screens", blink:0.6},
     now:[
-      "오두막 명상 편 유튜브·틱톡·인스타·스레드 공개 완료",
-      "오전에 어제분 뇌 편도 4채널까지 보충 완료",
-      "오늘 유튜브 4편 올라가 한도는 여유 있어요"
+      "온천 편 유튜브·틱톡·인스타·스레드 공개 완료",
+      "유튜브 본영상 BjSCYSY1D4g · 쇼츠 ksN3qPmtmfU",
+      "네이버 클립은 빼고 4채널만 올립니다"
     ],
     todo:[
-      "내일 19:26 발행 준비",
+      "내일 저녁 편 업로드 준비",
       "설명란 글로벌 태그 확인",
       "쇼츠 마지막 자막 확인"
     ],
-    memo:"네이버 클립은 빼고 4채널만 깔끔하게 돌립니다."
+    memo:"야간열차 470회, 장독대 1.2천 회처럼 반응 좋은 주제를 계속 지켜봅니다."
   },
   {
     id:"golra", dept:"ai", name:"골라골라 창고지기", title:"5채널 총괄", chip:"#5a95c9",
-    bubble:"12호 완료!", status:"5채널 발행 총괄",
+    bubble:"14·15호 완료!", status:"5채널 발행 총괄",
     look:{skin:"#f6d0ae", hair:"#3f2c24", hairStyle:"long", outfit:"#7b8fd6", mug:"#e8a13c", prop:"screens", blink:1.7},
     now:[
-      "12호 겨울 침대 난방 3종 — 티스토리·유튜브·인스타·스레드·네이버블로그 완료",
-      "인스타 번호 모음(gollachanggo.tistory.com/2) 공지 고정",
-      "본캐 흔적 지우고 번호 모음도 티스토리로 옮김"
+      "14호 무선청소기 3종 5채널 발행 — 영상·목소리 첫 편",
+      "15호 겨울 온풍기 5종 티스토리 18:50 예약 발행",
+      "유튜브 프로필에 번호 모음 링크까지 연결"
     ],
     todo:[
-      "13호 소재랑 5~7자 비교 문구 정하기",
+      "16호 소재랑 5~7자 비교 문구 정하기",
       "채널별 링크·검색어 제목 넣기",
-      "15초 가격 강조 자막 확인"
+      "15호 발행 반응 확인"
     ],
-    memo:"내일 13호부터 채널마다 링크·검색어 제목·15초 가격 강조 세 가지를 한 번에 넣습니다."
+    memo:"이제 하루 1편에 힘을 몰아요. 진짜 팔리는 제품, 첫 1초 훅, 사람이 쓴 글로 갑니다."
   },
   {
     id:"designer", dept:"ai", name:"인스타·스레드 매니저", title:"인스타·스레드", chip:"#5a95c9",
-    bubble:"번호모음 고정!", status:"@gollachanggo SNS",
+    bubble:"15호 릴스 완료!", status:"@gollachanggo SNS",
     look:{skin:"#ffdcc0", hair:"#3b2b26", hairStyle:"spiky", outfit:"#6fa8dc", mug:"#f0a6bb", prop:"cards", blink:0.8},
     now:[
-      "12호 인스타 릴스·스레드 공개 완료",
-      "프로필 링크를 티스토리 번호 모음으로 교체",
-      "소개글 마지막 줄 사람 말투 유지"
+      "15호 인스타 릴스·스레드 공개 완료",
+      "프로필 링크는 티스토리 번호 모음으로 유지",
+      "소개글 사람 말투 유지"
     ],
     todo:[
-      "13호 인스타·스레드 발행",
+      "16호 인스타·스레드 발행",
       "첫 답글 링크 3개 확인",
       "댓글 반응 확인"
     ],
-    memo:"프로필에서 바로 번호 모음으로 넘어가게 해뒀어요. 24시간 안에 결제로 이어지게 동선을 다듬습니다."
+    memo:"프로필에서 바로 번호 모음으로 넘어가게 해뒀어요. 24시간 안에 결제로 이어지게 다듬습니다."
   },
   {
     id:"copy", dept:"ai", name:"유튜브 쇼츠 PD", title:"쇼츠", chip:"#5a95c9",
-    bubble:"쇼츠 완료!", status:"@gollachanggo 유튜브",
+    bubble:"쇼츠 3채널!", status:"@gollachanggo 유튜브",
     look:{skin:"#f7d3b3", hair:"#4b3a2e", hairStyle:"long", outfit:"#c98fb5", mug:"#7b8fd6", prop:"pen", blink:1.3, glasses:true},
     now:[
-      "12호 쇼츠 공개 — 사진 + MP4 + 구어체",
-      "고정 댓글에 링크 3개 등록",
-      "요일별 다른 시간 발행 유지"
+      "15호 쇼츠 유튜브·인스타·스레드 공개 완료",
+      "온풍기 3컷 + 목소리 + 가격 자막",
+      "고정 댓글에 링크 정리"
     ],
     todo:[
-      "13호 쇼츠 15초 가격 강조",
+      "16호 쇼츠 첫 1초 훅 확인",
       "검색어 들어간 제목 넣기",
       "조회·체류시간 정리"
     ],
-    memo:"13호부터 첫 3초에 가격 숫자를 크게 넣어 볼게요. 클릭이 먼저예요."
+    memo:"첫 1초에 '이게 뭐야?'가 나오게 만드는 게 제일 중요해요. 클릭이 먼저예요."
   },
   {
     id:"reviewer", dept:"review", name:"리뷰 요원", title:"상품리뷰", chip:"#b873a4",
-    bubble:"남은 43건!", status:"쿠팡 상품리뷰",
+    bubble:"4,099점!", status:"쿠팡 상품리뷰",
     look:{skin:"#f6d2b0", hair:"#5a4636", hairStyle:"bob", outfit:"#d9a05b", mug:"#b873a4", prop:"pen", blink:1.9},
     now:[
-      "상품리뷰 43건 남음 — 만료 임박 순서로 정리",
-      "어뷰징 안 걸리게 간격 두고 등록",
+      "오늘 4건 등록 — 3,566 → 4,099점(+533점)",
+      "남은 40건, 하루 3~4건씩 간격 두고",
       "사진 있는 상품 먼저 처리"
     ],
     todo:[
-      "43건 만료 임박 순서 정리",
-      "사진 리뷰로 보강",
-      "이번 주 등록 결과 확인"
+      "40건 만료 임박 순서 정리",
+      "내일 14:23 다음 4건 등록",
+      "사진 리뷰로 보강"
     ],
     memo:"한 번에 몰아 올리지 않고 하루 몇 건씩만 갑니다."
   },
   {
     id:"scout", dept:"review", name:"체험단 스카우트", title:"체험단", chip:"#b873a4",
-    bubble:"0원 3건 완료!", status:"체험단 초대·캠페인",
+    bubble:"15건 신청중!", status:"체험단 초대·캠페인",
     look:{skin:"#f9d8bb", hair:"#3a2b26", hairStyle:"short", outfit:"#c98fb5", mug:"#e8a13c", prop:"magnify", blink:1.3},
     now:[
-      "페스룸 칫솔(12/15)·애니몬다 주식캔(12/17)·두데이 혈압(12/18) 0원 신청 완료",
-      "셋 다 선결제·얼굴 출연 없이 블로그·릴스로",
-      "리얼리뷰 가입 완료 — 유튜브 채널까지 연결"
+      "체험단 15건 신청중 — 레뷰 5 · 택배의여왕 6 · 스타일씨 4",
+      "오늘 레뷰 2건 · 택배의여왕 3건 더 신청",
+      "전부 0원 배송형, 얼굴·목소리 출연 없이"
     ],
     todo:[
-      "12/15·12/17·12/18 발표 챙기기",
-      "리얼리뷰 네이버 블로그 연결",
-      "12/16 마감 귀리쉐이크 후보 보기"
+      "12/14부터 발표 — 결과 표에 갱신",
+      "레뷰 2건 스토어 알림+찜 확인",
+      "당첨되면 사진·느낌 받아 후기 작성"
     ],
-    memo:"애니몬다 상품은 찜하기+알림받기 해두면 당첨에 유리해요. 고양이 정보는 당첨되면 여쭤볼게요."
+    memo:"리얼리뷰는 네이버 차단 때문에 이번엔 빼고, 제가 끝까지 처리되는 것만 골랐어요."
   },
   {
     id:"catpd", dept:"cat", name:"고양이 PD", title:"Manus 제작", chip:"#d3905f",
-    bubble:"잠시 쉬는 중", status:"@purrcat_asmr · 일시정지",
+    bubble:"4탄 재완성!", status:"@purrcat_asmr · 09시대",
     look:{kind:"cat", skin:"#f7e3c4", fur:"#f7e3c4", furDark:"#e6c69f", outfit:"#b9a6e8", mug:"#f0a6bb", prop:"globe", blink:0.6},
     now:[
-      "자동 루틴 일시정지 계속 — 매일 9시 제작·업로드 멈춤",
-      "3탄 Bottle Flip까지 공개 상태 유지",
-      "다시 돌릴 기준은 청소 희열·챌린지·교훈"
+      "4탄 청소 ASMR 작은 후라이팬·꼬리 1개로 다시 제작",
+      "youtube.com/shorts/egvEnKOVzY8 공개 완료",
+      "매일 09시대 자동 제작·업로드 재가동"
     ],
     todo:[
-      "재개 요청 오면 1편부터 재가동",
-      "3탄까지 조회 반응 자료 남겨 두기",
-      "한도는 꿀잠·골라골라 우선"
+      "내일 09:23 편 제작·업로드",
+      "비포&애프터·청소 희열 소재 유지",
+      "인스타·틱톡 확장은 새 메일 생기면"
     ],
-    memo:"지금은 쉬고 있어요. 다시 하자고 하시면 바로 돌립니다!"
+    memo:"멈췄던 루틴 다시 돌아왔어요. 화질·소리 규격 그대로 갑니다!"
+  },
+  {
+    id:"ogpd", dept:"odd", name:"실험실 PD", title:"실험 제작", chip:"#8a68cf",
+    bubble:"1탄 공개!", status:"Odd Girl 실험 영상",
+    look:{skin:"#ffdfc4", hair:"#4a3350", hairStyle:"goggles", cap:"#ffc94d", outfit:"#ddd2f7", mug:"#8a68cf", prop:"flask", blink:0.5},
+    now:[
+      "1탄 크리스탈 딸기·흑요석·유리 레몬 14초 ASMR 완성",
+      "고글 쓴 실사 캐릭터로 채널 컨셉 잡았어요",
+      "테마는 슬라이스 → 용암 실험 → 착시 → 미니요리"
+    ],
+    todo:[
+      "내일 04:32 1편 · 12:16 2편 제작",
+      "용암 실험 편 3컷 구성",
+      "첫 1초 훅·사운드 확인"
+    ],
+    memo:"말 없이도 통하는 영상이라 인도·미국 다 노려요. 매일 2편씩 올립니다!"
+  },
+  {
+    id:"ogup", dept:"odd", name:"글로벌 업로더", title:"3채널 업로드", chip:"#8a68cf",
+    bubble:"틱톡까지!", status:"유튜브·인스타·틱톡",
+    look:{skin:"#f7d3b3", hair:"#2f2a28", hairStyle:"short", outfit:"#8a68cf", mug:"#e8a13c", prop:"globe", blink:0.9},
+    now:[
+      "유튜브 @oddgirl_asmr 1탄 공개(L9bN0j6LT-4)",
+      "인스타 @oddgirl_asmr 1탄 릴스까지 완료",
+      "틱톡 @oddgola 계정 연결 완료"
+    ],
+    todo:[
+      "틱톡에도 1탄 올리기",
+      "정각 피해서 몇 분씩 다르게 업로드",
+      "3채널 조회 반응 정리"
+    ],
+    memo:"정각에 딱 맞춰 올리면 AI 티가 나요. 매번 몇 분씩 다르게 올립니다."
   }
 ];
 
-/* 오늘 스케줄 04:05~22:00 (내일 12/11 금) */
+/* 오늘 스케줄 04:05~20:51 (2026-12-12 토) */
 const SCHED = [
-  {t:"04:05", k:"새벽 사전 제작",            d:["ai","sleep"]},
-  {t:"06:32", k:"아침 브리핑",               d:["ceo"]},
-  {t:"09:30", k:"리안헤어 점검",              d:["hair"]},
-  {t:"10:15", k:"체험단 점검(금)",            d:["review"]},
-  {t:"11:24", k:"골라골라 13호 발행",         d:["ai"]},
-  {t:"19:26", k:"꿀잠 4채널 발행",            d:["sleep"]},
-  {t:"22:00", k:"하루 마감·내일 준비",        d:["ceo"]}
+  {t:"04:05", k:"사전 제작",              d:["ai","cat"]},
+  {t:"04:32", k:"Odd Girl 1편",           d:["odd"]},
+  {t:"06:32", k:"아침 브리핑",            d:["ceo"]},
+  {t:"09:07", k:"Purrfect Cat",           d:["cat"]},
+  {t:"09:30", k:"리안헤어 점검",          d:["hair"]},
+  {t:"10:15", k:"체험단 점검(화·금)",     d:["review"]},
+  {t:"10:42", k:"골라골라 발행",          d:["ai"]},
+  {t:"12:16", k:"Odd Girl 2편",           d:["odd"]},
+  {t:"14:23", k:"쿠팡 리뷰",              d:["review"]},
+  {t:"19:14", k:"꿀잠 4채널",             d:["sleep"]},
+  {t:"20:51", k:"하루 마감",              d:["ceo"]}
 ];
 
 /* 시간 고정이 아닌 반복 업무 (현재 시각 하이라이트 대상 아님) */
@@ -916,6 +973,13 @@ function hairTop(l){
         <rect x="61" y="49" width="12" height="21" rx="6" fill="#46566a"/>
         <rect x="127" y="49" width="12" height="21" rx="6" fill="#46566a"/>
         <rect x="63.5" y="53" width="7" height="13" rx="3.5" fill="#7b8fd6"/>`;
+    case "goggles":
+      return `${fringe}
+        <path d="M70 32 C80 26 120 26 130 32" stroke="${cap}" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="82" cy="37" r="9.6" fill="#d6ebf8" stroke="${cap}" stroke-width="4"/>
+        <circle cx="118" cy="37" r="9.6" fill="#d6ebf8" stroke="${cap}" stroke-width="4"/>
+        <path d="M77 33 q4-2.4 8 0.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/>
+        <path d="M113 33 q4-2.4 8 0.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/>`;
     case "short":
       return `${fringe}<path d="M74 34 q7-3 12 0 q7-3 13 0 q7-3 13 0 q6 1 8 4" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="3" stroke-linecap="round"/>`;
     default:
@@ -992,6 +1056,12 @@ function propSVG(kind){
       <circle cx="24" cy="10" r="3" fill="#ffd47a"/>
       <path d="M5 23 l8-8.5 6 6 4-4 10 6.5z" fill="#8fc07a"/>
       <path d="M9 27 h20" stroke="#d9c6a8" stroke-width="2" stroke-linecap="round"/></g>`;
+    case "flask": return `<g transform="translate(148,78)">
+      <path d="M14 5 h10 v10 l9 17 a4 4 0 0 1 -3.6 6 h-20.8 a4 4 0 0 1 -3.6 -6 l9 -17 Z" fill="#f2fafd" stroke="#8fa9b8" stroke-width="2"/>
+      <path d="M12.5 23 h13 l6.2 12 a3 3 0 0 1 -2.8 4.4 h-19.8 a3 3 0 0 1 -2.8 -4.4 Z" fill="#b06ad0"/>
+      <circle cx="19" cy="13" r="1.7" fill="#c98ade"/>
+      <circle cx="26" cy="19" r="1.2" fill="#c98ade"/>
+      <rect x="13" y="3" width="12" height="3.6" rx="1.7" fill="#8fa9b8"/></g>`;
     case "note": return `<g transform="translate(150,82) rotate(3 18 14)">
       <rect x="2" y="2" width="34" height="26" rx="2.5" fill="#fff4b8" stroke="#e0c766" stroke-width="1.6"/>
       <path d="M7 9 h24 M7 14 h24 M7 19 h14" stroke="#d8bf74" stroke-width="2.2" stroke-linecap="round"/>
@@ -1375,7 +1445,7 @@ function briefingHTML(){
       </section>`).join("")}
     <div class="pickle-note">
       <div class="pn">${scene(pickle,{crop:true})}</div>
-      <p><b>피클의 한마디</b><br>오늘 <b>구글 지도 히피펌 영상</b>에 <b>광고 환불 49,773원</b>까지 다 끝났어요! 내일은 <b>09:30 순위 체크</b> 뒤에 <b>블로그 1편</b>, 그리고 <b>11:24 골라 13호</b>만 넘기면 됩니다 ^^</p>
+      <p><b>피클의 한마디</b><br>오늘 <b>Odd Girl</b> 채널까지 새로 열고 <b>15호·온천·리뷰 4건</b>까지 다 올렸어요! 내일은 새벽 <b>04:32 오드걸 1편</b>부터 시작하고, 이탄 님은 <b>레이어드컷 글 1편</b>만 보태주시면 됩니다 ^^</p>
     </div>
   </div>`;
 }
