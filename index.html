@@ -237,6 +237,15 @@
   .memo-saved{color:var(--green);font-size:13px;font-weight:700;opacity:0;transition:opacity .2s}
   .memo-saved.show{opacity:1}
 
+  .dept-links{display:flex;flex-wrap:wrap;gap:8px}
+  .dept-link{
+    display:inline-flex;align-items:center;gap:4px;text-decoration:none;
+    border:1.5px solid var(--lc,#e7d8c3);color:var(--lc,#9a3412);background:#fff;
+    font-size:13px;font-weight:800;padding:8px 13px;border-radius:999px;transition:all .15s;
+  }
+  .dept-link:hover{background:var(--lc,#9a3412);color:#fff}
+  .dept-link .ar{font-size:11px;opacity:.75}
+
   @media (max-width:640px){
     body{padding:14px 10px 32px}
     .grid{grid-template-columns:1fr}
@@ -383,6 +392,196 @@ var DEPARTMENTS = [
     ]}
 ];
 
+/* 부서별 외부 링크 (원본 v7.2 CHANNELS에서 복원, 새 창으로 열림) */
+var DEPT_LINKS = {
+  "hair": [
+    {
+      "t": "플레이스",
+      "u": "https://m.place.naver.com/hairshop/1371319227/home",
+      "c": "#bd5567"
+    },
+    {
+      "t": "구글지도",
+      "u": "https://www.google.com/maps/search/?api=1&query=%EB%A6%AC%EC%95%88%ED%97%A4%EC%96%B4+%ED%99%94%EB%AA%85%EC%97%AD%EC%A0%90",
+      "c": "#bd5567"
+    },
+    {
+      "t": "리안인스타",
+      "u": "https://www.instagram.com/riahn_hm/",
+      "c": "#bd5567"
+    },
+    {
+      "t": "매장블로그",
+      "u": "https://blog.naver.com/ltlt8",
+      "c": "#bd5567"
+    },
+    {
+      "t": "개인블로그",
+      "u": "https://blog.naver.com/leetan78",
+      "c": "#bd5567"
+    }
+  ],
+  "golla": [
+    {
+      "t": "인스타",
+      "u": "https://www.instagram.com/gollachanggo/",
+      "c": "#3a78b0"
+    },
+    {
+      "t": "스레드",
+      "u": "https://www.threads.com/@gollachanggo",
+      "c": "#3a78b0"
+    },
+    {
+      "t": "유튜브",
+      "u": "https://www.youtube.com/@gollachanggo",
+      "c": "#3a78b0"
+    },
+    {
+      "t": "티스토리",
+      "u": "https://gollachanggo.tistory.com",
+      "c": "#3a78b0"
+    },
+    {
+      "t": "번호모음",
+      "u": "https://gollachanggo.tistory.com/2",
+      "c": "#3a78b0"
+    },
+    {
+      "t": "네이버블로그",
+      "u": "https://blog.naver.com/ymym_2",
+      "c": "#3a78b0"
+    },
+    {
+      "t": "PC도우미",
+      "u": "https://leetan78.github.io/itan-ai-office/blog/",
+      "c": "#3a78b0"
+    }
+  ],
+  "coupang": [
+    {
+      "t": "쿠팡",
+      "u": "https://www.coupang.com/",
+      "c": "#b873a4"
+    },
+    {
+      "t": "레뷰",
+      "u": "https://www.revu.net/",
+      "c": "#b873a4"
+    },
+    {
+      "t": "택배의여왕",
+      "u": "https://tqueens.net",
+      "c": "#b873a4"
+    },
+    {
+      "t": "스타일씨",
+      "u": "https://www.stylec.co.kr",
+      "c": "#b873a4"
+    }
+  ],
+  "dewti": [
+    {
+      "t": "듀띠",
+      "u": "https://smartstore.naver.com/dewti",
+      "c": "#2c8a73"
+    },
+    {
+      "t": "톡톡",
+      "u": "https://talk.naver.com/ct/w9d54ov",
+      "c": "#2c8a73"
+    }
+  ],
+  "sleep": [
+    {
+      "t": "유튜브",
+      "u": "https://www.youtube.com/@gguljam_rest",
+      "c": "#545cb0"
+    },
+    {
+      "t": "인스타",
+      "u": "https://www.instagram.com/gguljam_rest/",
+      "c": "#545cb0"
+    },
+    {
+      "t": "스레드",
+      "u": "https://www.threads.com/@gguljam_rest",
+      "c": "#545cb0"
+    },
+    {
+      "t": "틱톡",
+      "u": "https://www.tiktok.com/@gguljam_rest",
+      "c": "#545cb0"
+    },
+    {
+      "t": "오늘 본영상",
+      "u": "https://youtu.be/D72lokCF2UY",
+      "c": "#545cb0"
+    }
+  ],
+  "tantan": [
+    {
+      "t": "유튜브",
+      "u": "https://www.youtube.com/@tantansong",
+      "c": "#6fae4a"
+    },
+    {
+      "t": "인스타",
+      "u": "https://www.instagram.com/tantansong_official/",
+      "c": "#6fae4a"
+    },
+    {
+      "t": "틱톡",
+      "u": "https://www.tiktok.com/@tantansong_official",
+      "c": "#6fae4a"
+    },
+    {
+      "t": "핀터레스트",
+      "u": "https://www.pinterest.com/tantansong_official/",
+      "c": "#6fae4a"
+    },
+    {
+      "t": "1탄 보기",
+      "u": "https://youtu.be/tBxHKoREZPI",
+      "c": "#6fae4a"
+    }
+  ],
+  "oddgirl": [
+    {
+      "t": "유튜브",
+      "u": "https://www.youtube.com/@oddgirl_asmr",
+      "c": "#8a68cf"
+    },
+    {
+      "t": "인스타",
+      "u": "https://www.instagram.com/oddgirl_asmr/",
+      "c": "#8a68cf"
+    },
+    {
+      "t": "2탄 보기",
+      "u": "https://youtube.com/shorts/cxsV3m0Xy78",
+      "c": "#8a68cf"
+    },
+    {
+      "t": "틱톡",
+      "u": "https://www.tiktok.com/@oddgola",
+      "c": "#8a68cf"
+    }
+  ],
+  "purcat": [
+    {
+      "t": "유튜브",
+      "u": "https://www.youtube.com/@purrcat_asmr",
+      "c": "#d3905f"
+    },
+    {
+      "t": "4탄 보기",
+      "u": "https://youtube.com/shorts/egvEnKOVzY8",
+      "c": "#d3905f"
+    }
+  ]
+};
+
 var STATUS = {
   working:{label:"작업 중", icon:"⌨️"},
   alert:{label:"알림 확인", icon:"🔔"},
@@ -516,6 +715,20 @@ function renderDrawerCrew(){
   if (dept && el) el.innerHTML = crewHTML(dept);
 }
 
+
+function deptLinksHTML(dept){
+  var items = DEPT_LINKS[dept.id] || [];
+  if (!items.length) return "";
+  return "<h3>🔗 바로가기 (" + items.length + "개)</h3>" +
+    '<div class="dept-links">' +
+    items.map(function(c){
+      return '<a class="dept-link" href="' + esc(c.u) + '" target="_blank" rel="noopener" ' +
+        'style="--lc:' + esc(c.c) + '" aria-label="' + esc(c.t) + ' 바로가기, 새 창으로 열림">' +
+        esc(c.t) + '<span class="ar" aria-hidden="true">↗</span></a>';
+    }).join("") +
+    "</div>";
+}
+
 function openDrawer(deptId){
   var dept = findDept(deptId);
   if (!dept) return;
@@ -532,6 +745,7 @@ function openDrawer(deptId){
     '<div id="drawerCrew">' + crewHTML(dept) + "</div>" +
     "<h3>📰 최근 로그</h3>" +
     '<div class="log">' + esc(dept.briefing) + "</div>" +
+    deptLinksHTML(dept) +
     "<h3>📝 지시 메모</h3>" +
     '<div class="memo-box">' +
     '<textarea id="memoText" placeholder="' + esc(dept.name) +
