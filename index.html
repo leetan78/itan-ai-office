@@ -420,6 +420,34 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   }
+
+  /* ===== 팀별 단순 레이아웃: 캐릭터 위 큰 링크 ===== */
+  .wrap{max-width:1080px}
+  .team-nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:9px}
+  .team-nav a{flex:1 1 104px;min-height:52px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;font-weight:900;color:#fff;border-radius:16px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 22px -10px var(--c2)}
+  .grid{grid-template-columns:1fr;gap:26px}
+  .dept{cursor:default;padding:0 22px 24px;scroll-margin-top:18px}
+  .dept:hover{transform:none}
+  .dept-head h2{font-size:34px}
+  .dept-head .where{font-size:15px}
+  .dept .concept{font-size:16px;margin:12px 0 18px}
+  .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;padding:18px}
+  .members::after{display:none}
+  .member{width:auto;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.95);border-radius:22px;padding:16px 14px 18px;box-shadow:var(--shadow-sm)}
+  .member:hover{transform:translateY(-3px)}
+  .char-links{width:100%;display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+  .char-link{min-height:52px;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:17px;font-weight:900;color:#fff;border-radius:15px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 12px 24px -12px var(--c2),inset 0 1px 0 rgba(255,255,255,.5);padding:10px 12px}
+  .char-link:active{transform:scale(.98)}
+  .no-link{min-height:52px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:var(--ink-soft);background:var(--tint);border-radius:15px;margin-bottom:16px;width:100%}
+  .avatar{width:92px;height:92px;font-size:46px}
+  .mini-body{width:74px;height:42px;margin-top:-8px;border-radius:34px 34px 14px 14px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:inset 0 8px 14px rgba(255,255,255,.35),0 8px 16px -10px var(--c2);position:relative;z-index:-0}
+  .mini-desk{width:150px;max-width:90%;height:14px;margin-top:5px;border-radius:99px;background:linear-gradient(180deg,#dcb98f,#b98d5f);box-shadow:0 7px 12px -6px rgba(101,62,24,.55)}
+  .member .name{font-size:19px;margin-top:13px}
+  .member .role{font-size:14px}
+  .bubble{font-size:14px;padding:8px 12px}
+  .status-badge{font-size:12.5px;padding:6px 12px}
+  .dept-detail-btn{width:100%;min-height:52px;margin-top:16px;border:none;cursor:pointer;border-radius:15px;font-size:16px;font-weight:900;color:var(--c2);background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c2) 35%,transparent)}
+  @media(max-width:640px){.dept{padding:0 14px 18px}.dept-head h2{font-size:29px}.members{grid-template-columns:1fr;padding:13px}.team-nav a{flex-basis:31%}}
 </style>
 </head>
 <body>
@@ -429,7 +457,7 @@
     <div class="title-box">
       <span class="eyebrow">ITAN AI OFFICE</span>
       <h1>🏢 이탄 님의 AI 미니사무실</h1>
-      <div class="sub">8개 부서 · 19명 출근 완료 — 부서나 캐릭터를 누르면 상세가 열려요</div>
+      <div class="sub">8개 부서 · 19명 출근 완료 — 캐릭터 위 버튼을 누르면 바로 이동해요</div>
     </div>
     <div class="live-box">
       <span class="pill"><span class="live-dot"></span>LIVE</span>
@@ -440,10 +468,7 @@
 
   <div class="schedule" id="schedule"></div>
 
-  <div class="controls">
-    <button class="overview-btn" id="overviewBtn" aria-pressed="false">🗺️ 사무실 전체 보기</button>
-    <nav class="chips" id="chips" aria-label="부서 필터"></nav>
-  </div>
+  <nav class="team-nav" id="teamNav" aria-label="팀 바로가기"></nav>
 
   <main class="grid" id="grid"></main>
 
@@ -744,6 +769,35 @@ var DEPT_LINKS = {
   ]
 };
 
+
+var MEMBER_LINKS = {
+  "hair:플레이스":["플레이스","구글지도"],
+  "hair:블로그":["매장블로그","개인블로그"],
+  "hair:SNS":["리안인스타"],
+  "golla:창고지기":["티스토리","번호모음","PC도우미"],
+  "golla:인스타·스레드":["인스타","스레드","네이버블로그"],
+  "golla:쇼츠 PD":["유튜브"],
+  "coupang:리뷰 요원":["쿠팡","스타일씨"],
+  "coupang:체험단":["레뷰","택배의여왕"],
+  "dewti:소싱":["듀띠"],
+  "dewti:스토어 운영":["톡톡"],
+  "sleep:사운드":["유튜브","오늘 본영상"],
+  "sleep:업로더":["인스타","스레드","틱톡"],
+  "tantan:탄탄 송 PD":["유튜브","1탄 보기"],
+  "tantan:업로더":["인스타","틱톡","핀터레스트"],
+  "oddgirl:실험 PD":["유튜브","2탄 보기"],
+  "oddgirl:글로벌 업로더":["인스타","틱톡"],
+  "purcat:고양이 PD":["유튜브","4탄 보기"]
+};
+function linksForMember(dept, member){
+  var titles = MEMBER_LINKS[dept.id + ":" + member.name] || [];
+  var all = DEPT_LINKS[dept.id] || [];
+  return titles.map(function(t){
+    for(var i=0;i<all.length;i++) if(all[i].t===t) return all[i];
+    return null;
+  }).filter(Boolean);
+}
+
 var STATUS = {
   working:{label:"작업 중", icon:"⌨️"},
   alert:{label:"알림 확인", icon:"🔔"},
@@ -802,41 +856,44 @@ function renderClock(){
 var activeFilter = "all";
 
 function renderChips(){
-  var chips = [{id:"all", name:"전체"}].concat(DEPARTMENTS);
-  document.getElementById("chips").innerHTML = chips.map(function(c){
-    return '<button class="chip' + (activeFilter === c.id ? " active" : "") +
-      '" data-filter="' + esc(c.id) + '" data-dept="' + esc(c.id) + '">' + esc(c.name) + "</button>";
+  document.getElementById("teamNav").innerHTML = DEPARTMENTS.map(function(c){
+    return '<a href="#team-' + esc(c.id) + '" data-dept="' + esc(c.id) + '">' + esc(c.name) + "</a>";
   }).join("");
 }
-
 function memberHTML(dept, member){
   var st = getStatus(dept, member);
-  return '<div class="member ' + st + '" data-dept="' + esc(dept.id) +
-    '" title="' + esc(member.name) + ' · ' + STATUS[st].label + '">' +
+  var links = linksForMember(dept, member);
+  var linkHTML = links.length ?
+    '<div class="char-links">' + links.map(function(c){
+      return '<a class="char-link" href="' + esc(c.u) + '" target="_blank" rel="noopener" aria-label="' +
+        esc(dept.name + " " + c.t) + ' 바로가기, 새 창으로 열림">' + esc(c.t) + ' 바로가기 ↗</a>';
+    }).join("") + "</div>" :
+    '<div class="no-link">👑 총괄 담당</div>';
+  return '<div class="member ' + st + '" data-dept="' + esc(dept.id) + '">' +
+    linkHTML +
     '<div class="avatar-wrap"><div class="avatar">' + member.emoji + "</div>" +
     '<span class="status-dot ' + st + '"></span></div>' +
+    '<div class="mini-body" aria-hidden="true"></div><div class="mini-desk" aria-hidden="true"></div>' +
     '<div class="name">' + esc(member.name) + "</div>" +
     '<div class="role">' + esc(member.role) + "</div>" +
     '<div class="bubble">' + esc(member.say) + "</div>" +
     '<span class="status-badge ' + st + '">' + STATUS[st].icon + " " + STATUS[st].label + "</span>" +
     "</div>";
 }
-
 function renderGrid(){
   document.getElementById("grid").innerHTML = DEPARTMENTS.map(function(dept){
-    var hidden = (activeFilter !== "all" && activeFilter !== dept.id) ? " hidden" : "";
-    return '<section class="dept' + hidden + '" data-dept="' + esc(dept.id) +
-      '" tabindex="0" role="button" aria-label="' + esc(dept.name) + ' 상세 보기">' +
+    return '<section class="dept" id="team-' + esc(dept.id) + '" data-dept="' + esc(dept.id) + '">' +
       '<div class="dept-head"><div><h2>' + esc(dept.name) + "</h2>" +
       '<div class="where">' + esc(dept.where) + "</div></div>" +
       '<span class="dept-badge">' + esc(dept.badge) + "</span></div>" +
       '<p class="concept">' + esc(dept.concept) + "</p>" +
       '<div class="members">' +
       dept.members.map(function(m){ return memberHTML(dept, m); }).join("") +
-      "</div></section>";
+      "</div>" +
+      '<button class="dept-detail-btn" data-detail="' + esc(dept.id) + '">' + esc(dept.name) + ' 루틴·메모 보기</button>' +
+      "</section>";
   }).join("");
 }
-
 /* ================= 드로어 ================= */
 var openDeptId = null;
 
@@ -944,14 +1001,8 @@ function closeDrawer(){
 
 /* ================= 이벤트 ================= */
 document.getElementById("grid").addEventListener("click", function(e){
-  var card = e.target.closest(".dept");
-  if (card) openDrawer(card.getAttribute("data-dept"));
-});
-document.getElementById("grid").addEventListener("keydown", function(e){
-  if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("dept")){
-    e.preventDefault();
-    openDrawer(e.target.getAttribute("data-dept"));
-  }
+  var btn = e.target.closest("[data-detail]");
+  if (btn) openDrawer(btn.getAttribute("data-detail"));
 });
 document.getElementById("drawerBody").addEventListener("click", function(e){
   var btn = e.target.closest(".status-btn");
@@ -964,21 +1015,6 @@ document.getElementById("drawerClose").addEventListener("click", closeDrawer);
 document.getElementById("backdrop").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape") closeDrawer();
-});
-
-document.getElementById("chips").addEventListener("click", function(e){
-  var chip = e.target.closest(".chip");
-  if (!chip) return;
-  activeFilter = chip.getAttribute("data-filter");
-  renderChips();
-  renderGrid();
-});
-
-var overviewBtn = document.getElementById("overviewBtn");
-overviewBtn.addEventListener("click", function(){
-  var on = document.body.classList.toggle("overview");
-  overviewBtn.setAttribute("aria-pressed", on ? "true" : "false");
-  overviewBtn.textContent = on ? "▦ 기본 그리드 보기" : "🗺️ 사무실 전체 보기";
 });
 
 /* ================= 시작 ================= */
