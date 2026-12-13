@@ -448,6 +448,51 @@
   .status-badge{font-size:12.5px;padding:6px 12px}
   .dept-detail-btn{width:100%;min-height:52px;margin-top:16px;border:none;cursor:pointer;border-radius:15px;font-size:16px;font-weight:900;color:var(--c2);background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c2) 35%,transparent)}
   @media(max-width:640px){.dept{padding:0 14px 18px}.dept-head h2{font-size:29px}.members{grid-template-columns:1fr;padding:13px}.team-nav a{flex-basis:31%}}
+
+  /* ===== 진짜 미니 캐릭터 (SVG) ===== */
+  .character{position:relative;width:176px;max-width:82%;line-height:0;filter:drop-shadow(0 14px 16px rgba(101,62,24,.28))}
+  .character svg{width:100%;height:auto;display:block;overflow:visible}
+  .member.working .character{animation:typing-bounce .9s ease-in-out infinite}
+  .member.alert .character{animation:alert-shake .55s ease-in-out infinite}
+  .member.idle .character{animation:idle-float 3.4s ease-in-out infinite;filter:saturate(.55) drop-shadow(0 10px 12px rgba(101,62,24,.2));opacity:.9}
+  .character .status-dot{right:6px;bottom:34px;width:18px;height:18px}
+  .crew-row .character{width:92px;flex:none}
+  .crew-row .character .status-dot{right:0;bottom:18px;width:14px;height:14px}
+  @media(max-width:640px){.character{width:190px}}
+
+  /* ===== 2D 고퀄리티 일러스트 확정: 팀별 한눈에 ===== */
+  .members{grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:16px;align-items:stretch}
+  .member{
+    background:
+      radial-gradient(circle at 50% 30%,rgba(255,255,255,.96) 0 34%,rgba(255,255,255,0) 62%),
+      linear-gradient(180deg,var(--tint) 0%,rgba(255,255,255,.92) 58%,#fff7ea 100%);
+    border:2px solid rgba(255,255,255,.95);
+    box-shadow:0 18px 34px -20px var(--c2),inset 0 1px 0 #fff;
+    padding:14px 12px 16px;
+  }
+  .char-links{margin-bottom:10px;gap:8px}
+  .char-link{min-height:50px;font-size:16px}
+  .character{width:164px}
+  .member .name{
+    margin-top:10px;padding:5px 16px;border-radius:999px;color:#fff;font-size:18px;
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+    box-shadow:0 9px 18px -9px var(--c2),inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .member .role{margin-top:7px}
+  @media(max-width:640px){
+    .members{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:11px}
+    .member{padding:11px 8px 13px;border-radius:19px}
+    .member:only-child{grid-column:1/-1;max-width:300px;justify-self:center;width:100%}
+    .char-link{min-height:48px;font-size:14.5px;padding:8px 6px;border-radius:13px}
+    .no-link{min-height:48px;font-size:14px}
+    .character{width:124px;max-width:96%}
+    .member .name{font-size:16px;padding:4px 12px}
+    .member .role{font-size:12.5px}
+    .bubble{font-size:12.5px;padding:7px 9px}
+    .status-badge{font-size:11.5px}
+    .dept-head h2{font-size:27px}
+    .dept .concept{font-size:14.5px}
+  }
 </style>
 </head>
 <body>
@@ -798,6 +843,90 @@ function linksForMember(dept, member){
   }).filter(Boolean);
 }
 
+
+/* 캐릭터 외형: 머리카락/피부/옷/소품 */
+var LOOKS = {
+  "ceo:이탄 대표님":{hair:"#2b2118",style:"short",skin:"#ffd9b3",clothes:"#f59e0b",prop:"crown"},
+  "ceo:피클":{hair:"#3f7a2e",style:"spiky",skin:"#e8f7c8",clothes:"#65a30d",prop:"leaf"},
+  "hair:플레이스":{hair:"#7c2d3e",style:"bob",skin:"#ffe0c7",clothes:"#e11d63",prop:"pin"},
+  "hair:블로그":{hair:"#4a2c14",style:"long",skin:"#ffd9b3",clothes:"#f472b6",prop:"pen"},
+  "hair:SNS":{hair:"#111827",style:"bun",skin:"#f2c79b",clothes:"#db2777",prop:"mega"},
+  "golla:창고지기":{hair:"#1f2937",style:"cap",skin:"#ffd9b3",clothes:"#2563eb",prop:"box"},
+  "golla:인스타·스레드":{hair:"#9333ea",style:"long",skin:"#ffe0c7",clothes:"#7c3aed",prop:"camera"},
+  "golla:쇼츠 PD":{hair:"#0f766e",style:"spiky",skin:"#f2c79b",clothes:"#0ea5e9",prop:"clap"},
+  "coupang:리뷰 요원":{hair:"#92400e",style:"short",skin:"#ffd9b3",clothes:"#d97706",prop:"star"},
+  "coupang:체험단":{hair:"#be185d",style:"bob",skin:"#ffe0c7",clothes:"#ec4899",prop:"gift"},
+  "dewti:소싱":{hair:"#134e4a",style:"bun",skin:"#f2c79b",clothes:"#0d9488",prop:"search"},
+  "dewti:스토어 운영":{hair:"#312e81",style:"short",skin:"#ffd9b3",clothes:"#059669",prop:"cart"},
+  "sleep:사운드":{hair:"#1e3a8a",style:"long",skin:"#ffe0c7",clothes:"#6366f1",prop:"rain"},
+  "sleep:업로더":{hair:"#581c87",style:"bob",skin:"#ffd9b3",clothes:"#4338ca",prop:"moon"},
+  "tantan:탄탄 송 PD":{hair:"#166534",style:"spiky",skin:"#ffe0c7",clothes:"#22c55e",prop:"music"},
+  "tantan:업로더":{hair:"#9a3412",style:"cap",skin:"#f2c79b",clothes:"#65a30d",prop:"rocket"},
+  "oddgirl:실험 PD":{hair:"#7e22ce",style:"long",skin:"#ffd9b3",clothes:"#a855f7",prop:"flask"},
+  "oddgirl:글로벌 업로더":{hair:"#0c4a6e",style:"bun",skin:"#f2c79b",clothes:"#0284c7",prop:"globe"},
+  "purcat:고양이 PD":{hair:"#f5e6c8",style:"cat",skin:"#fff3d6",clothes:"#f59e0b",prop:"cat"}
+};
+function hairSVG(l){
+  var h=l.hair;
+  if(l.style==="long") return '<path d="M52 58 Q50 18 90 16 Q130 18 128 58 L134 108 Q120 116 114 104 L114 62 Q90 44 66 62 L66 104 Q60 116 46 108 Z" fill="'+h+'"/>';
+  if(l.style==="bob") return '<path d="M50 66 Q46 16 90 14 Q134 16 130 66 L126 92 Q112 98 112 78 L112 56 Q90 40 68 56 L68 78 Q68 98 54 92 Z" fill="'+h+'"/>';
+  if(l.style==="bun") return '<circle cx="90" cy="14" r="14" fill="'+h+'"/><path d="M54 54 Q56 18 90 16 Q124 18 126 54 Q108 36 90 38 Q72 36 54 54Z" fill="'+h+'"/>';
+  if(l.style==="spiky") return '<path d="M54 52 L60 24 L72 38 L82 14 L94 34 L106 16 L112 38 L124 26 L126 52 Q108 36 90 38 Q72 36 54 52Z" fill="'+h+'"/>';
+  if(l.style==="cap") return '<path d="M52 48 Q56 16 90 15 Q124 16 128 48 L140 54 Q141 62 128 60 L52 60 Q39 62 40 54Z" fill="'+h+'"/><rect x="52" y="44" width="76" height="10" rx="5" fill="rgba(0,0,0,.18)"/>';
+  if(l.style==="cat") return '<path d="M58 34 L50 8 L76 22Z" fill="'+h+'" stroke="#e7c98f" stroke-width="3"/><path d="M122 34 L130 8 L104 22Z" fill="'+h+'" stroke="#e7c98f" stroke-width="3"/><path d="M54 52 Q58 18 90 17 Q122 18 126 52 Q108 36 90 38 Q72 36 54 52Z" fill="'+h+'"/>';
+  return '<path d="M53 54 Q55 17 90 15 Q125 17 127 54 Q112 34 88 37 Q66 39 53 54Z" fill="'+h+'"/>';
+}
+function propSVG(l){
+  var p=l.prop;
+  if(p==="crown") return '<path d="M68 18 L76 2 L86 14 L90 0 L95 14 L104 2 L112 18 L108 28 L72 28Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/><circle cx="90" cy="20" r="3.5" fill="#e11d63"/>';
+  if(p==="leaf") return '<path d="M96 16 Q118 2 124 8 Q120 28 98 26Z" fill="#84cc16"/><path d="M98 24 Q112 14 122 9" stroke="#3f6212" stroke-width="2.5" fill="none"/>';
+  if(p==="pin") return '<g transform="translate(126,26)"><circle r="11" fill="#ef4444"/><circle cx="-3" cy="-3" r="3.5" fill="#fecaca"/><path d="M0 9 L-4 24 L5 24Z" fill="#9ca3af"/></g>';
+  if(p==="pen") return '<g transform="translate(128,34) rotate(24)"><rect x="-4" y="-16" width="8" height="24" rx="3" fill="#f59e0b"/><path d="M-4 8 L0 18 L4 8Z" fill="#374151"/></g>';
+  if(p==="mega") return '<g transform="translate(130,38)"><path d="M-12 -6 L10 -14 L10 12 L-12 5Z" fill="#f43f5e"/><rect x="-16" y="-5" width="6" height="12" rx="2" fill="#881337"/></g>';
+  if(p==="box") return '<g transform="translate(128,40)"><rect x="-13" y="-10" width="26" height="22" rx="3" fill="#d97706"/><path d="M-13 -3 H13 M0 -10 V12" stroke="#92400e" stroke-width="2.5"/></g>';
+  if(p==="camera") return '<g transform="translate(129,40)"><rect x="-14" y="-9" width="28" height="19" rx="4" fill="#374151"/><circle r="6" fill="#93c5fd"/><circle r="2.6" fill="#1e3a8a"/></g>';
+  if(p==="clap") return '<g transform="translate(129,38) rotate(-8)"><rect x="-14" y="-4" width="28" height="16" rx="3" fill="#111827"/><path d="M-14 -12 L14 -16 L14 -6 L-14 -2Z" fill="#f8fafc" stroke="#111827" stroke-width="2"/></g>';
+  if(p==="star") return '<path d="M130 22 l4.5 9 10 1.4 -7.2 7 1.7 9.9 -9 -4.7 -9 4.7 1.7-9.9 -7.2-7 10-1.4Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>';
+  if(p==="gift") return '<g transform="translate(129,38)"><rect x="-12" y="-6" width="24" height="18" rx="3" fill="#ec4899"/><rect x="-14" y="-13" width="28" height="8" rx="3" fill="#be185d"/><path d="M0 -13 V12" stroke="#fde68a" stroke-width="4"/></g>';
+  if(p==="search") return '<g transform="translate(129,36)"><circle r="11" fill="rgba(186,230,253,.75)" stroke="#0f766e" stroke-width="4"/><path d="M8 8 L17 17" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/></g>';
+  if(p==="cart") return '<g transform="translate(128,38)" stroke="#047857" stroke-width="3.4" fill="none"><path d="M-15 -10 H-10 L-6 7 H12 L15 -6 H-8"/><circle cx="-4" cy="13" r="3" fill="#047857"/><circle cx="10" cy="13" r="3" fill="#047857"/></g>';
+  if(p==="rain") return '<g transform="translate(129,30)"><ellipse cx="0" cy="0" rx="16" ry="10" fill="#93c5fd"/><path d="M-9 13 l-3 7 M0 14 l-3 7 M9 13 l-3 7" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/></g>';
+  if(p==="moon") return '<path d="M138 20 Q120 30 128 48 Q112 44 110 28 Q112 12 130 10 Q122 16 138 20Z" fill="#fde68a"/>';
+  if(p==="music") return '<g transform="translate(128,34)" fill="#16a34a"><ellipse cx="-6" cy="12" rx="6" ry="4.5"/><ellipse cx="12" cy="8" rx="6" ry="4.5"/><path d="M0 12 V-12 L18 -16 V8 L12 8 V-8 L0 -5Z"/></g>';
+  if(p==="rocket") return '<g transform="translate(130,32) rotate(28)"><path d="M0 -18 Q10 -6 8 8 L-8 8 Q-10 -6 0 -18Z" fill="#e5e7eb"/><circle cy="-4" r="4" fill="#38bdf8"/><path d="M-8 8 L-14 16 L-4 13 M8 8 L14 16 L4 13" fill="#ef4444"/></g>';
+  if(p==="flask") return '<g transform="translate(129,36)"><path d="M-4 -16 H4 L4 -6 L13 12 Q14 17 8 17 H-8 Q-14 17 -13 12 L-4 -6Z" fill="rgba(216,180,254,.8)" stroke="#7e22ce" stroke-width="2.5"/><path d="M-9 7 H9 L13 14 H-13Z" fill="#a855f7"/></g>';
+  if(p==="globe") return '<g transform="translate(129,36)"><circle r="14" fill="#7dd3fc"/><path d="M-14 0 H14 M0 -14 Q8 0 0 14 Q-8 0 0 -14" stroke="#0369a1" stroke-width="2.2" fill="none"/></g>';
+  if(p==="cat") return '<path d="M48 58 Q48 20 90 18 Q132 20 132 58" fill="none" stroke="#8b5cf6" stroke-width="7"/><rect x="40" y="50" width="15" height="26" rx="7" fill="#8b5cf6"/><rect x="125" y="50" width="15" height="26" rx="7" fill="#8b5cf6"/><g transform="translate(90,8)"><ellipse rx="15" ry="6" fill="#fff" stroke="#e5e7eb"/><circle r="5" fill="#fbbf24"/></g>';
+  return "";
+}
+function characterSVG(dept, member){
+  var l = LOOKS[dept.id + ":" + member.name] || {hair:"#4a2c14",style:"short",skin:"#ffd9b3",clothes:"#f59e0b",prop:""};
+  return '<svg viewBox="0 0 180 172" role="img" aria-label="' + esc(member.name) + ' 캐릭터">' +
+    '<ellipse cx="90" cy="164" rx="62" ry="7" fill="rgba(101,62,24,.18)"/>' +
+    '<rect x="38" y="66" width="104" height="76" rx="24" fill="rgba(0,0,0,.14)"/>' +
+    '<path d="M52 142 Q54 102 90 100 Q126 102 128 142 L132 152 L48 152Z" fill="' + l.clothes + '"/>' +
+    '<path d="M78 104 L90 118 L102 104 L102 152 L78 152Z" fill="rgba(255,255,255,.88)"/>' +
+    '<path d="M56 116 Q38 128 44 142" stroke="' + l.clothes + '" stroke-width="15" fill="none" stroke-linecap="round"/>' +
+    '<path d="M124 116 Q142 128 136 142" stroke="' + l.clothes + '" stroke-width="15" fill="none" stroke-linecap="round"/>' +
+    '<circle cx="45" cy="143" r="8" fill="' + l.skin + '"/><circle cx="135" cy="143" r="8" fill="' + l.skin + '"/>' +
+    '<rect x="78" y="88" width="24" height="20" rx="8" fill="' + l.skin + '"/>' +
+    '<circle cx="52" cy="62" r="9" fill="' + l.skin + '"/><circle cx="128" cy="62" r="9" fill="' + l.skin + '"/>' +
+    '<ellipse cx="90" cy="60" rx="39" ry="42" fill="' + l.skin + '"/>' +
+    hairSVG(l) + propSVG(l) +
+    '<ellipse cx="75" cy="64" rx="5" ry="7" fill="#2b2118"/><ellipse cx="105" cy="64" rx="5" ry="7" fill="#2b2118"/>' +
+    '<circle cx="77" cy="61" r="1.8" fill="#fff"/><circle cx="107" cy="61" r="1.8" fill="#fff"/>' +
+    '<path d="M68 52 Q75 48 82 52 M98 52 Q105 48 112 52" stroke="#6b4a2f" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<ellipse cx="64" cy="78" rx="8" ry="5" fill="rgba(244,114,182,.55)"/><ellipse cx="116" cy="78" rx="8" ry="5" fill="rgba(244,114,182,.55)"/>' +
+    '<path d="M82 82 Q90 89 98 82" stroke="#9a3412" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+    '<rect x="58" y="118" width="64" height="42" rx="7" fill="#263238"/>' +
+    '<rect x="64" y="124" width="52" height="30" rx="4" fill="#bfe9ff"/>' +
+    '<path d="M68 146 L84 132 L96 140 L108 128 L114 146Z" fill="rgba(37,99,235,.45)"/>' +
+    '<rect x="84" y="160" width="12" height="7" fill="#374151"/>' +
+    '<rect x="18" y="150" width="144" height="13" rx="6.5" fill="#c99a67"/>' +
+    '<rect x="18" y="150" width="144" height="5" rx="2.5" fill="#e8c491"/>' +
+    '</svg>';
+}
+
 var STATUS = {
   working:{label:"작업 중", icon:"⌨️"},
   alert:{label:"알림 확인", icon:"🔔"},
@@ -871,9 +1000,8 @@ function memberHTML(dept, member){
     '<div class="no-link">👑 총괄 담당</div>';
   return '<div class="member ' + st + '" data-dept="' + esc(dept.id) + '">' +
     linkHTML +
-    '<div class="avatar-wrap"><div class="avatar">' + member.emoji + "</div>" +
+    '<div class="character">' + characterSVG(dept, member) +
     '<span class="status-dot ' + st + '"></span></div>' +
-    '<div class="mini-body" aria-hidden="true"></div><div class="mini-desk" aria-hidden="true"></div>' +
     '<div class="name">' + esc(member.name) + "</div>" +
     '<div class="role">' + esc(member.role) + "</div>" +
     '<div class="bubble">' + esc(member.say) + "</div>" +
@@ -914,7 +1042,7 @@ function crewHTML(dept){
     }).join("");
     return '<div class="crew-row">' +
       '<div class="member ' + st + '" style="width:auto;cursor:default">' +
-      '<div class="avatar-wrap"><div class="avatar">' + member.emoji + "</div>" +
+      '<div class="character">' + characterSVG(dept, member) +
       '<span class="status-dot ' + st + '"></span></div></div>' +
       '<div class="crew-info">' +
       '<span class="name">' + esc(member.name) + '</span>' +
