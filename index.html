@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6e7cf">
 <title>이탄 님의 AI 미니 캐릭터 사무실 · 8개 부서</title>
-<!-- v7.1 · 2026-12-13 19:15 현황 -->
+<!-- v7.2 · 2026-12-13 20:05 현황 -->
 <style>
   :root{
     --ink:#4a3728;
@@ -96,6 +96,9 @@
 
   /* ---------- 채널 바로가기 ---------- */
   .zlinks{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin:-1px 0 5px}
+  /* 수면·탄탄 존(2~3칸 폭)은 칩 5개가 PC에서 두 줄에 들어가도록 살짝 조인다 */
+  .zone[data-dept="sleep"] .zlinks,.zone[data-dept="tantan"] .zlinks{gap:2px}
+  .zone[data-dept="sleep"] .zlinks .lnk,.zone[data-dept="tantan"] .zlinks .lnk{padding-left:5px;padding-right:5px}
   .lnk{
     display:inline-flex;align-items:center;gap:2px;text-decoration:none;white-space:nowrap;
     font-size:9.5px;font-weight:900;letter-spacing:-.02em;line-height:1;
@@ -514,7 +517,7 @@
 
   <main class="office" id="office" data-tab="all" aria-label="AI 미니 캐릭터 사무실"></main>
 
-  <p class="foot"><b id="asOf">12/13 19:15 현황</b> · <b>8개 부서</b>·19명이 <b>월급 ₩0</b>으로 오늘도 출근했어요 · <b>피클</b>이 10분마다 PC 작업함, 30분마다 듀띠 주문·톡톡을 봅니다</p>
+  <p class="foot"><b id="asOf">12/13 20:05 현황</b> · <b>8개 부서</b>·19명이 <b>월급 ₩0</b>으로 오늘도 출근했어요 · <b>피클</b>이 10분마다 PC 작업함, 30분마다 듀띠 주문·톡톡을 봅니다</p>
   <button class="view-all" type="button" id="viewAll" hidden>🏢 사무실 전체 보기</button>
 </div>
 
@@ -538,7 +541,7 @@
 /* =========================================================
    데이터 (2026-12-12 18:33 기준)
    ========================================================= */
-const ASOF = "12/13 19:15";
+const ASOF = "12/13 20:05";
 const DEPTS = [
   {
     id:"ceo", emoji:"👑", name:"대표실", tag:"CEO · 행정·투자", meta:"대표 1 · 비서 1",
@@ -546,7 +549,7 @@ const DEPTS = [
     concept:"매장·스토어·채널 총괄 · 행정",
     accent:"#b57e18", soft:"#fbeccd", chip:"#d99a2b",
     brief:[
-      "미니사무실 v7.1 라이브 — 12/13 19:15 현황, 8개 부서 컨셉까지 한눈에",
+      "미니사무실 v7.2 라이브 — 수면 스레드·탄탄 틱톡 버튼까지 5개씩",
       "오늘 올릴 건 다 끝 — 남은 건 원장님 손 3가지뿐이에요",
       "탄탄팀 신설 · 새벽 04:05 사전 제작에 골라·꿀잠·탄탄 함께",
       "일요일 19시 첫 주간 결산 — 꿀잠 5.6천 · 골라 1.4천 · 오드걸 189회"
@@ -620,8 +623,8 @@ const DEPTS = [
     brief:[
       "오늘 개설 — 1탄 아기 거북이송 본영상·쇼츠 공개",
       "전화번호 인증 완료 — 맞춤 썸네일·쇼츠 연결·고정댓글",
-      "인스타 @tantansong_official · 핀터레스트까지 1탄 업로드",
-      "틱톡만 폰에서 계정 만들면 자동 업로드 연결 완료"
+      "인스타 @tantansong_official · 틱톡 · 핀터레스트 1탄 업로드",
+      "틱톡 @tantansong_official 개설 — 1탄 거북이송 공개 완료"
     ]
   },
   {
@@ -681,12 +684,14 @@ const CHANNELS = {
   sleep:{ items:[
     {t:"유튜브",  u:"https://www.youtube.com/@gguljam_rest",    c:"#545cb0"},
     {t:"인스타",  u:"https://www.instagram.com/gguljam_rest/",   c:"#545cb0"},
+    {t:"스레드",  u:"https://www.threads.com/@gguljam_rest",      c:"#545cb0"},
     {t:"틱톡",    u:"https://www.tiktok.com/@gguljam_rest",       c:"#545cb0"},
     {t:"오늘 본영상", u:"https://youtu.be/D72lokCF2UY",           c:"#545cb0"}
   ]},
   tantan:{ items:[
     {t:"유튜브",     u:"https://www.youtube.com/@tantansong",                       c:"#6fae4a"},
     {t:"인스타",     u:"https://www.instagram.com/tantansong_official/",           c:"#6fae4a"},
+    {t:"틱톡",       u:"https://www.tiktok.com/@tantansong_official",              c:"#6fae4a"},
     {t:"핀터레스트", u:"https://www.pinterest.com/tantansong_official/",           c:"#6fae4a"},
     {t:"1탄 보기",   u:"https://youtu.be/tBxHKoREZPI",                             c:"#6fae4a"}
   ]},
@@ -722,7 +727,7 @@ const STAFF = [
     bubble:"8개 부서 완성!", status:"매장·스토어·채널 총괄",
     look:{skin:"#ffdfc4", hair:"#3a2b26", hairStyle:"short", outfit:"#5c6b8e", mug:"#e8a13c", prop:"scissors", blink:0.4},
     now:[
-      "미니사무실 v7.1 — 8개 부서 컨셉까지 한눈에",
+      "미니사무실 v7.2 — 8개 부서 컨셉까지 한눈에",
       "골라 16호 · 꿀잠 · 오드걸 2탄 · 탄탄 1탄 · 리뷰 4건 완료",
       "체험단 15건 신청중 + 스타일씨 5건 추가"
     ],
@@ -735,10 +740,10 @@ const STAFF = [
   },
   {
     id:"pickle", dept:"ceo", name:"피클", title:"총괄 비서", chip:"#4f9e5a",
-    bubble:"사무실 v7.1!", status:"팀 조율 · 30분 감시",
+    bubble:"사무실 v7.2!", status:"팀 조율 · 30분 감시",
     look:{kind:"pickle", outfit:"#83ce82", mug:"#8ed08a", prop:"note", blink:1.2},
     now:[
-      "미니사무실 v7.1 라이브 — 12/13 19:15 현황",
+      "미니사무실 v7.2 라이브 — 12/13 20:05 현황",
       "10분마다 PC 작업함, 30분마다 듀띠 주문·톡톡",
       "일요일 19시 주간 결산 자동 보고"
     ],
@@ -958,20 +963,20 @@ const STAFF = [
     memo:"과일·채소·동물·바다생물·디저트를 돌아가며 만듭니다. 댓글 요청이 오면 그게 1순위예요."
   },
   {
-    id:"tanup", dept:"tantan", name:"업로더", title:"3채널 업로드", chip:"#6fae4a",
-    bubble:"SNS 업로드!", status:"유튜브·인스타·핀터레스트",
+    id:"tanup", dept:"tantan", name:"업로더", title:"4채널 업로드", chip:"#6fae4a",
+    bubble:"SNS 업로드!", status:"유튜브·인스타·틱톡·핀터",
     look:{skin:"#f7d3b3", hair:"#2f2a28", hairStyle:"short", outfit:"#6fae4a", mug:"#e8a13c", prop:"globe", blink:1.4},
     now:[
       "유튜브 @tantansong 본영상·쇼츠 공개",
       "인스타 @tantansong_official 릴스 업로드",
-      "핀터레스트 tantansong_official 핀 업로드"
+      "틱톡 @tantansong_official 1탄 공개 · 핀터레스트 핀 업로드"
     ],
     todo:[
-      "틱톡 계정 생기면 자동 업로드 연결",
+      "내일부터 틱톡 자동 업로드 확인",
       "정각 피해서 몇 분씩 다르게 업로드",
-      "3채널 조회 반응 정리"
+      "4채널 조회 반응 정리"
     ],
-    memo:"스레드는 골라 계정과 엮일까 봐 일단 보류했어요. 유튜브·인스타·핀터레스트로 갑니다."
+    memo:"틱톡까지 4채널이 됐어요. 스레드는 골라 계정과 엮일까 봐 계속 보류합니다."
   },
   {
     id:"ogpd", dept:"odd", name:"실험 PD", title:"실험 제작", chip:"#8a68cf",
