@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>이탄 블로그 발행 도우미</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1ec;color:#222;font-family:-apple-system,"Malgun Gothic",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.tabs{display:flex;gap:10px;margin:10px 0 22px}.tab{flex:1;padding:16px 8px;border:1px solid #ddd;border-radius:14px;background:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.tab.on{border-color:#c33;color:#b33;background:#fff7f4}
+.brand{letter-spacing:2px;color:#a66;font-size:13px}h1{font-size:32px;margin:6px 0}.meta{color:#777}
+.steps{background:#fff;border-radius:12px;padding:14px;font-size:16px}.steps b{color:#b33}
+.card{background:#fff;border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 1px 6px #0001}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h2 span{color:#b33;margin-right:8px}
+.red{background:#c0392b;color:#fff;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.outline{background:#fff;color:#b33;border:1px solid #d9a;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
+.wide{display:block;width:100%;margin-top:12px}
+.box{background:#fafafa;border:1px solid #eee;border-radius:12px;padding:16px;font-size:17px;line-height:1.7}
+.body{white-space:pre-wrap;text-align:center;font-family:inherit}
+.note{color:#555;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+figure{margin:0}figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}figcaption{text-align:center;font-weight:700;margin:6px}
+.dl{display:block;text-align:center;border:1px solid #d9a;color:#b33;border-radius:10px;padding:10px;text-decoration:none;font-weight:700}
+.video-row{display:flex;gap:18px;flex-wrap:wrap}video{width:220px;max-width:60vw;aspect-ratio:9/16;background:#000;border-radius:14px}
+.vside{flex:1;min-width:220px}.vname{font-weight:800;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #ccc;background:#fff;border-radius:999px;padding:10px 16px;font-size:15px;cursor:pointer}
+.issue{display:none}.issue.on{display:block}
+.rule{color:#777;font-size:14px;line-height:1.7;margin-top:24px}
+@media(max-width:560px){h1{font-size:25px}.tab{font-size:15px}}
+</style></head><body><div class="wrap">
+<div class="tabs"><button class="tab on" onclick="showIssue('i1',this)">● 1호 히피펌 (지금 발행용)</button><button class="tab" onclick="showIssue('i2',this)">● 2호 숏컷 (다음 발행용)</button></div>
+
+<section class="issue" id="i1">
+ <p class="brand">LEETAN BLOG</p><h1>이탄 블로그 1호 — 남자 히피펌</h1><p class="meta">1호 · 2026-12-14 · 본문 가운데 정렬 · 사진 8장 · 영상 1개</p>
+ <p class="steps"><b>1</b> 제목 복사 &gt; <b>2</b> 본문 + 태그 복사 &gt; <b>3</b> 사진 저장 &gt; <b>4</b> 동영상 + 정보 &gt; <b>5</b> 태그 확인</p>
+ <div class="card"><div class="row"><h2><span>1</span> 제목</h2><button class="red" onclick="copyFrom(this,'i1-title')">제목 복사</button></div>
+  <p class="box" id="i1-title">화명동미용실 남자 히피펌, 말리기만 해도 결이 살아나는 스타일</p></div>
+ <div class="card"><div class="row"><h2><span>2</span> 본문</h2><button class="red" onclick="copyFrom(this,'i1-body')">본문 + 태그(#) 한 번에 복사</button></div>
+  <p class="note">네이버 글쓰기에 붙여넣고 Ctrl+A 누른 다음 가운데 정렬만 눌러주세요. 사진은 [사진 N 삽입] 자리에, 영상은 [동영상 삽입] 자리에 넣어주세요.</p>
+  <pre class="box body" id="i1-body">히피펌은 컬을 세게 거는 것보다
+결이 자연스럽게 흐르게 만드는 게 더 중요해요.
+이번 스타일은 윗머리는 볼륨이 죽지 않게 살리고
+옆머리와 뒷머리는 답답해 보이지 않게 정리했어요.
+앞머리는 이마를 살짝 덮으면서
+끝이 가볍게 떨어지도록 잡았습니다.
+
+[사진 1 삽입]
+
+머리숱이 많아서 부해 보일까 걱정되는 분,
+반대로 숱이 적어서 볼륨이 없어 보이는 분도
+상담할 때 평소 손질 습관부터 먼저 여쭤봐요.
+아침에 드라이를 하는지, 그냥 말리고 나가는지에 따라
+컬의 굵기와 남겨야 하는 길이가 달라지거든요.
+
+[사진 2 삽입]
+
+[동영상 삽입]
+
+손질은 어렵지 않아요.
+샴푸 후 수건으로 물기만 가볍게 눌러주고
+두피 쪽부터 말리면서 손으로 결을 잡아주세요.
+컬 크림이나 에센스는 콩알만큼만
+끝부분 위주로 발라주면 됩니다.
+많이 바르면 오히려 무겁고 지저분해 보여요.
+
+[사진 3 삽입]
+
+이전에 펌이나 염색을 했던 머리는
+모발 상태에 따라 컬이 나오는 정도가 달라질 수 있어요.
+예약 전에 지금 머리 사진으로 먼저 상담하셔도 괜찮아요.
+
+[사진 4 삽입]
+
+리안헤어 화명역점은 화명역 2번 출구에서 도보 1분,
+부산 북구 금곡대로 302, 2층에 있어요.
+남자머리, 여자머리 모두 상담하고 있고
+이탄, 혜은, 지현, 희진 디렉터가 함께 근무합니다.
+
+[사진 5 삽입]
+
+원하시는 날짜와 시간이 있으면
+아래 예약 링크에서 편한 시간으로 잡아주세요.
+상담만 먼저 하고 싶으시면 예약 메모에
+히피펌 상담이라고 적어주시면 됩니다.
+
+[사진 6 삽입]
+
+[사진 7 삽입]
+
+[사진 8 삽입]
+
+
+
+리안헤어 화명역점
+
+부산 북구 금곡대로 302, 2층
+
+화명역 2번 출구 도보 1분
+
+네이버 플레이스 / 예약:
+
+https://m.place.naver.com/hairshop/1371319227/home
+
+
+
+#화명동미용실 #화명역미용실 #부산화명동미용실 #남자히피펌 #히피펌 #화명동남자머리 #화명동히피펌 #남자펌 #리안헤어화명역점 #헤어디자이너이탄</pre></div>
+ <div class="card"><div class="row"><h2><span>3</span> 사진</h2><button class="red" onclick="saveAll(this,'i1')">사진 전부 한 번에 저장</button></div>
+  <div class="grid" id="i1-photos"><figure><img data-asset="hippie-1" alt="사진 1"><figcaption>사진 1</figcaption>
+      <a class="dl" href="#" download="hippie-01.jpg" onclick="return savePhoto(this)">사진 1 저장</a></figure><figure><img data-asset="hippie-2" alt="사진 2"><figcaption>사진 2</figcaption>
+      <a class="dl" href="#" download="hippie-02.jpg" onclick="return savePhoto(this)">사진 2 저장</a></figure><figure><img data-asset="hippie-3" alt="사진 3"><figcaption>사진 3</figcaption>
+      <a class="dl" href="#" download="hippie-03.jpg" onclick="return savePhoto(this)">사진 3 저장</a></figure><figure><img data-asset="hippie-4" alt="사진 4"><figcaption>사진 4</figcaption>
+      <a class="dl" href="#" download="hippie-04.jpg" onclick="return savePhoto(this)">사진 4 저장</a></figure><figure><img data-asset="hippie-5" alt="사진 5"><figcaption>사진 5</figcaption>
+      <a class="dl" href="#" download="hippie-05.jpg" onclick="return savePhoto(this)">사진 5 저장</a></figure><figure><img data-asset="hippie-6" alt="사진 6"><figcaption>사진 6</figcaption>
+      <a class="dl" href="#" download="hippie-06.jpg" onclick="return savePhoto(this)">사진 6 저장</a></figure><figure><img data-asset="hippie-7" alt="사진 7"><figcaption>사진 7</figcaption>
+      <a class="dl" href="#" download="hippie-07.jpg" onclick="return savePhoto(this)">사진 7 저장</a></figure><figure><img data-asset="hippie-8" alt="사진 8"><figcaption>사진 8</figcaption>
+      <a class="dl" href="#" download="hippie-08.jpg" onclick="return savePhoto(this)">사진 8 저장</a></figure></div></div>
+ <div class="card"><h2><span>4</span> 동영상</h2>
+  <div class="video-row"><video controls playsinline preload="metadata" data-asset="hippie-video"></video>
+   <div class="vside"><p class="vname">hippie_9x16.mp4</p><p class="note">세로 9:16 · 18초 · 1.8MB</p>
+   <a class="red wide" href="#" download="hippie_9x16.mp4" onclick="return saveVideo(this)">동영상(MP4) 저장</a></div></div>
+  <p class="note">동영상 정보 (1줄)</p><p class="box" id="i1-vinfo">화명동미용실 남자 히피펌, 말리기만 해도 결이 살아나는 스타일</p>
+  <button class="outline wide" onclick="copyFrom(this,'i1-vinfo')">동영상 정보 복사</button>
+  <p class="note">영상을 올릴 때 동영상 정보 칸에 이 한 줄만 붙여넣으세요. 본문 전체를 넣으면 너무 길어요.</p>
+  <p class="note">영상은 [동영상 삽입] 줄 자리에 넣어주세요. 안 들어가면 그 줄만 지우셔도 글이랑 사진은 그대로 나와요.</p></div>
+ <div class="card"><h2><span>5</span> 태그</h2><p class="box">#화명동미용실 #화명역미용실 #부산화명동미용실 #남자히피펌 #히피펌 #화명동남자머리 #화명동히피펌 #남자펌 #리안헤어화명역점 #헤어디자이너이탄</p>
+  <p class="note">태그는 2번 버튼으로 본문과 같이 복사되니까 여기서 따로 안 하셔도 돼요. 혹시 태그가 안 잡혔을 때만 아래 태그를 하나씩 눌러서 복사한 뒤, 태그 칸에 붙이고 Enter 하시면 돼요.</p>
+  <div class="chips"><button class="chip" onclick="copyText(this,'화명동미용실')">화명동미용실</button><button class="chip" onclick="copyText(this,'화명역미용실')">화명역미용실</button><button class="chip" onclick="copyText(this,'부산화명동미용실')">부산화명동미용실</button><button class="chip" onclick="copyText(this,'남자히피펌')">남자히피펌</button><button class="chip" onclick="copyText(this,'히피펌')">히피펌</button><button class="chip" onclick="copyText(this,'화명동남자머리')">화명동남자머리</button><button class="chip" onclick="copyText(this,'화명동히피펌')">화명동히피펌</button><button class="chip" onclick="copyText(this,'남자펌')">남자펌</button><button class="chip" onclick="copyText(this,'리안헤어화명역점')">리안헤어화명역점</button><button class="chip" onclick="copyText(this,'헤어디자이너이탄')">헤어디자이너이탄</button></div>
+  <p class="note">카테고리는 미용·헤어, 공개는 <b>전체공개</b>로 올려주세요.</p>
+  <p class="note">지도/예약: 리안헤어 화명역점 · 부산 북구 금곡대로 302, 2층 · 화명역 2번 출구 도보 1분<br>
+  블로그 글쓰기에서 "리안헤어 화명역점"으로 검색해 지도를 본문 맨 아래에 넣어주세요.<br>
+  <a href="https://m.place.naver.com/hairshop/1371319227/home" target="_blank" rel="noopener">네이버 플레이스 / 예약 열기</a></p></div>
+</section>
+<section class="issue" id="i2">
+ <p class="brand">LEETAN BLOG</p><h1>이탄 블로그 2호 — 여자 숏컷</h1><p class="meta">2호 · 2026-12-14 · 본문 가운데 정렬 · 사진 6장 · 영상 1개</p>
+ <p class="steps"><b>1</b> 제목 복사 &gt; <b>2</b> 본문 + 태그 복사 &gt; <b>3</b> 사진 저장 &gt; <b>4</b> 동영상 + 정보 &gt; <b>5</b> 태그 확인</p>
+ <div class="card"><div class="row"><h2><span>1</span> 제목</h2><button class="red" onclick="copyFrom(this,'i2-title')">제목 복사</button></div>
+  <p class="box" id="i2-title">화명동미용실 여자 숏컷, 목선 가볍게 정리한 리프컷 스타일</p></div>
+ <div class="card"><div class="row"><h2><span>2</span> 본문</h2><button class="red" onclick="copyFrom(this,'i2-body')">본문 + 태그(#) 한 번에 복사</button></div>
+  <p class="note">네이버 글쓰기에 붙여넣고 Ctrl+A 누른 다음 가운데 정렬만 눌러주세요. 사진은 [사진 N 삽입] 자리에, 영상은 [동영상 삽입] 자리에 넣어주세요.</p>
+  <pre class="box body" id="i2-body">숏컷은 짧게 자르는 것보다
+어디를 남기고 어디를 비우는지가 더 중요해요.
+이번 스타일은 앞머리는 가볍게 떨어뜨리고
+옆머리는 귀 라인이 답답해 보이지 않게 정리했어요.
+뒤쪽은 목선이 길어 보이도록
+끝부분만 살짝 가볍게 뺐습니다.
+
+[사진 1 삽입]
+
+머리숱이 많아서 숏컷이 부해 보일까 걱정되는 분,
+반대로 머리숱이 적어서 볼륨이 없어 보일까 걱정되는 분도
+상담할 때 평소 손질 습관부터 먼저 여쭤봐요.
+아침에 드라이를 하는지, 그냥 말리고 나가는지에 따라
+남겨야 하는 길이가 달라지거든요.
+
+[사진 2 삽입]
+
+[동영상 삽입]
+
+손질은 어렵지 않아요.
+뿌리 방향만 반대로 말려주고
+끝머리는 손으로 가볍게 털어주면 됩니다.
+왁스나 에센스는 많이 바르면 오히려 무거워 보여서
+콩알만큼만 손바닥에 펴서 끝부분 위주로 발라주세요.
+
+[사진 3 삽입]
+
+밝은 컬러랑 같이 하면 결이 더 잘 보이고
+어두운 컬러로 하면 차분한 느낌이 강해져요.
+지금 머리 상태, 이전 염색이나 펌 이력에 따라
+가능한 컬러가 달라질 수 있어서
+예약 전에 사진으로 먼저 상담하셔도 괜찮아요.
+
+[사진 4 삽입]
+
+리안헤어 화명역점은 화명역 2번 출구에서 도보 1분,
+부산 북구 금곡대로 302, 2층에 있어요.
+남자머리, 여자머리 모두 상담하고 있고
+이탄, 혜은, 지현, 희진 디렉터가 함께 근무합니다.
+
+[사진 5 삽입]
+
+원하시는 날짜와 시간이 있으면
+아래 예약 링크에서 편한 시간으로 잡아주세요.
+상담만 먼저 하고 싶으시면 예약 메모에
+숏컷 상담이라고 적어주시면 됩니다.
+
+[사진 6 삽입]
+
+
+
+리안헤어 화명역점
+
+부산 북구 금곡대로 302, 2층
+
+화명역 2번 출구 도보 1분
+
+네이버 플레이스 / 예약:
+
+https://m.place.naver.com/hairshop/1371319227/home
+
+
+
+#화명동미용실 #화명역미용실 #부산화명동미용실 #여자숏컷 #숏컷 #리프컷 #화명동여자머리 #화명동숏컷 #리안헤어화명역점 #헤어디자이너이탄</pre></div>
+ <div class="card"><div class="row"><h2><span>3</span> 사진</h2><button class="red" onclick="saveAll(this,'i2')">사진 전부 한 번에 저장</button></div>
+  <div class="grid" id="i2-photos"><figure><img data-asset="short-1" alt="사진 1"><figcaption>사진 1</figcaption>
+      <a class="dl" href="#" download="shortcut-01.jpg" onclick="return savePhoto(this)">사진 1 저장</a></figure><figure><img data-asset="short-2" alt="사진 2"><figcaption>사진 2</figcaption>
+      <a class="dl" href="#" download="shortcut-02.jpg" onclick="return savePhoto(this)">사진 2 저장</a></figure><figure><img data-asset="short-3" alt="사진 3"><figcaption>사진 3</figcaption>
+      <a class="dl" href="#" download="shortcut-03.jpg" onclick="return savePhoto(this)">사진 3 저장</a></figure><figure><img data-asset="short-4" alt="사진 4"><figcaption>사진 4</figcaption>
+      <a class="dl" href="#" download="shortcut-04.jpg" onclick="return savePhoto(this)">사진 4 저장</a></figure><figure><img data-asset="short-5" alt="사진 5"><figcaption>사진 5</figcaption>
+      <a class="dl" href="#" download="shortcut-05.jpg" onclick="return savePhoto(this)">사진 5 저장</a></figure><figure><img data-asset="short-6" alt="사진 6"><figcaption>사진 6</figcaption>
+      <a class="dl" href="#" download="shortcut-06.jpg" onclick="return savePhoto(this)">사진 6 저장</a></figure></div></div>
+ <div class="card"><h2><span>4</span> 동영상</h2>
+  <div class="video-row"><video controls playsinline preload="metadata" data-asset="short-video"></video>
+   <div class="vside"><p class="vname">shortcut_9x16.mp4</p><p class="note">세로 9:16 · 10초 · 0.7MB</p>
+   <a class="red wide" href="#" download="shortcut_9x16.mp4" onclick="return saveVideo(this)">동영상(MP4) 저장</a></div></div>
+  <p class="note">동영상 정보 (1줄)</p><p class="box" id="i2-vinfo">화명동미용실 여자 숏컷, 목선 가볍게 정리한 리프컷 스타일</p>
+  <button class="outline wide" onclick="copyFrom(this,'i2-vinfo')">동영상 정보 복사</button>
+  <p class="note">영상을 올릴 때 동영상 정보 칸에 이 한 줄만 붙여넣으세요. 본문 전체를 넣으면 너무 길어요.</p>
+  <p class="note">영상은 [동영상 삽입] 줄 자리에 넣어주세요. 안 들어가면 그 줄만 지우셔도 글이랑 사진은 그대로 나와요.</p></div>
+ <div class="card"><h2><span>5</span> 태그</h2><p class="box">#화명동미용실 #화명역미용실 #부산화명동미용실 #여자숏컷 #숏컷 #리프컷 #화명동여자머리 #화명동숏컷 #리안헤어화명역점 #헤어디자이너이탄</p>
+  <p class="note">태그는 2번 버튼으로 본문과 같이 복사되니까 여기서 따로 안 하셔도 돼요. 혹시 태그가 안 잡혔을 때만 아래 태그를 하나씩 눌러서 복사한 뒤, 태그 칸에 붙이고 Enter 하시면 돼요.</p>
+  <div class="chips"><button class="chip" onclick="copyText(this,'화명동미용실')">화명동미용실</button><button class="chip" onclick="copyText(this,'화명역미용실')">화명역미용실</button><button class="chip" onclick="copyText(this,'부산화명동미용실')">부산화명동미용실</button><button class="chip" onclick="copyText(this,'여자숏컷')">여자숏컷</button><button class="chip" onclick="copyText(this,'숏컷')">숏컷</button><button class="chip" onclick="copyText(this,'리프컷')">리프컷</button><button class="chip" onclick="copyText(this,'화명동여자머리')">화명동여자머리</button><button class="chip" onclick="copyText(this,'화명동숏컷')">화명동숏컷</button><button class="chip" onclick="copyText(this,'리안헤어화명역점')">리안헤어화명역점</button><button class="chip" onclick="copyText(this,'헤어디자이너이탄')">헤어디자이너이탄</button></div>
+  <p class="note">카테고리는 미용·헤어, 공개는 <b>전체공개</b>로 올려주세요.</p>
+  <p class="note">지도/예약: 리안헤어 화명역점 · 부산 북구 금곡대로 302, 2층 · 화명역 2번 출구 도보 1분<br>
+  블로그 글쓰기에서 "리안헤어 화명역점"으로 검색해 지도를 본문 맨 아래에 넣어주세요.<br>
+  <a href="https://m.place.naver.com/hairshop/1371319227/home" target="_blank" rel="noopener">네이버 플레이스 / 예약 열기</a></p></div>
+</section>
+<p class="rule">발행 운영: 이탄님이 "발행했어"라고 하시면 그 회차는 지난 회차로 넘기고, 다음 회차를 지금 발행용으로 올린 뒤 새 작업 하나를 다음 회차 자리에 덮어씁니다. 한 번에 하나씩만 덮어씁니다.</p>
+</div><script>
+document.getElementById('i1').classList.add('on');
+function showIssue(id,btn){document.querySelectorAll('.issue').forEach(e=>e.classList.toggle('on',e.id===id));
+ document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));btn.classList.add('on');window.scrollTo(0,0);}
+async function copyText(btn,text){try{await navigator.clipboard.writeText(text);}catch(e){
+ const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}
+ const old=btn.textContent;btn.textContent='복사됐어요 ✓';setTimeout(()=>btn.textContent=old,1600);}
+function copyFrom(btn,id){copyText(btn,document.getElementById(id).innerText.trim());}
+function savePhoto(a){a.href=a.closest('figure').querySelector('img').src;return true;}
+function saveVideo(a){a.href=a.closest('.card').querySelector('video').src;return true;}
+function saveAll(btn,id){const links=document.querySelectorAll('#'+id+'-photos a.dl');
+ links.forEach((a,i)=>setTimeout(()=>a.click(),i*450));
+ const old=btn.textContent;btn.textContent='사진 저장 중이에요 ✓';setTimeout(()=>btn.textContent=old,links.length*450+800);}
+</script><script src="hippie-photos.js"></script><script src="hippie-video.js"></script><script src="short-photos.js"></script><script src="short-video.js"></script><script>document.querySelectorAll('[data-asset]').forEach(e=>e.src=window.A[e.dataset.asset]);</script></body></html>
