@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18호 본문 조합</title>
+<style>
+body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;padding:16px;background:#f7f8fa;color:#222}
+h1{font-size:18px;margin:0 0 8px}
+p.help{font-size:13px;color:#555;margin:0 0 12px;line-height:1.5}
+textarea{width:100%;box-sizing:border-box;height:150px;font-family:monospace;font-size:12px;padding:8px;border:1px solid #ccc;border-radius:6px;background:#fff}
+#out{height:170px}
+button{font-size:16px;padding:14px 20px;margin:10px 8px 10px 0;border:0;border-radius:8px;background:#1a73e8;color:#fff;font-weight:700;cursor:pointer}
+button.gray{background:#5f6368}
+#msg{font-size:15px;font-weight:700;color:#0b8043;min-height:22px;margin-top:6px}
+</style></head><body>
+<h1>18호 티스토리 본문 조합</h1>
+<p class="help">① 티스토리 HTML 모드에서 이미지 5장 토큰을 복사해 아래 칸에 붙여넣기<br>② [본문 조합하고 복사] 누르기 → ③ 티스토리 HTML 모드에서 Ctrl+A → Ctrl+V</p>
+<textarea id="tokens" placeholder="여기에 이미지 토큰 5개를 붙여넣으세요"></textarea>
+<button id="go">본문 조합하고 복사</button>
+<button id="raw" class="gray">템플릿만 복사</button>
+<textarea id="out" readonly></textarea>
+<div id="msg"></div>
+<script type="text/plain" id="tpl"><p>12월이 되면 손등부터 하얗게 일어납니다. 그러다 갈라져서 밴드 붙이고 다니게 되고, 밴드는 손 씻을 때마다 젖어서 떨어집니다.</p>
+<p>크림을 안 발라서 그런 게 아니었습니다. 욕실에도, 가방에도, 책상에도 하나씩 뒀는데 손은 그대로 갈라졌습니다.</p>
+<p>이유는 간단했습니다. 손 씻을 때마다 크림이 지워지니까, 발라놓은 게 계속 남아 있지 않았던 겁니다.</p>
+<p>[[IMG1]]</p>
+<h2>1. 겨울 손이 트는 건 바람 때문만이 아닙니다</h2>
+<p>손등 피부는 다른 곳보다 얇습니다. 그 위에 겨울에는 손 씻는 일이 늘어납니다. 설거지, 빨래, 아이 손 씻기기까지 붙습니다.</p>
+<p>물에 씻기면 피부 표면의 기름기가 같이 쓸려 나갑니다. 그 자리에 찬바람이 닿으면 하얗게 일어나고, 그다음에 갈라집니다.</p>
+<p>그래서 크림은 한 번 듬뿍 바르는 것보다 자주 손이 가는 자리에 두는 편이 낫습니다. 이번 겨울에는 다섯 개를 자리별로 나눠놓고 지냈습니다.</p>
+<h2>2. 다섯 개를 이렇게 골랐습니다</h2>
+<p>기준은 세 가지였습니다. 손 씻는 자리마다 하나씩 놓을 수 있는 것, 한 겨울을 버티는 양, 다 합쳐도 4만원이 안 되는 것.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;">
+<tr><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">쓰는 자리</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">제품</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">가격</th></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">욕실, 주방, 가방</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">핸드크림 100ml 3개</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">7,740원</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">가방, 책상, 차</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">립밤 4.8g 4개</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">7,760원</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">침실, 욕실</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">풋크림 110g 2개</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">9,190원</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">욕실</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">바디로션 450ml</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">4,800원</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">2주에 한 번</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">발 각질 필링 스프레이 240ml</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">5,000원</td></tr>
+</table>
+<p>다섯 개를 다 합치면 34,490원입니다. 하나씩 따로 사면 배송비가 붙어서 이 가격이 안 나옵니다.</p>
+<h2>3. 하나씩, 써보고 남은 것</h2>
+<p>[[IMG2]]</p>
+<p><strong>카밀 핸드 앤 네일 크림 클래식 100ml 3개 7,740원</strong> 21,600원에서 64퍼센트 내려간 가격입니다. 한 개로 치면 2,580원입니다. 씨게 쓰고 금방 마르는 크림이라 자리마다 하나씩 두고 씻을 때마다 바로 바릅니다.</p>
+<p>아쉬운 건 양입니다. 100ml는 한 달이면 하나가 나갑니다. 손등이 이미 벌어진 상태라면 이것만으로는 부족합니다.</p>
+<p>[[IMG3]]</p>
+<p><strong>바세린 립테라피 스틱 오리지널 4.8g 4개 7,760원</strong> 한 개에 1,940원입니다. 성분이 단순한 편이라 자극이 덜합니다. 잘 때 두껍게 바르고 자면 아침에 입술이 벗겨지지 않습니다.</p>
+<p>스틱이라 여름에 두면 물러지고, 얇게 발려서 심하게 튼 입술에는 한 번에 안 됩니다.</p>
+<p>[[IMG4]]</p>
+<p><strong>고운발 명품 풋크림 110g 2개 9,190원</strong> 발에 바르고 면양말 신고 자는 용도로 씁니다. 아침에 뒤꿈치가 매끈해집니다. 팔꿈치나 무릎에도 그냥 씁니다.</p>
+<p>냄새가 살짝 있고, 바른 직후에는 미끄럽습니다. 각질이 두껍게 굳은 발에는 이것만으로 부족합니다.</p>
+<p>[[IMG5]]</p>
+<p><strong>애경바세린 데일리 모이스처 바디로션 450ml 4,800원</strong> 7,700원에서 37퍼센트 내려갔습니다. 이 크기에 이 가격이면 반값입니다. 샤워하고 물기가 살짝 남았을 때 바르면 잘 퍼집니다.</p>
+<p>펌프가 아니라서 마지막에 남은 것은 털어서 써야 합니다. 건조가 심한 사람에게는 조금 가볍게 느껴집니다.</p>
+<p><strong>온더바디 코튼풋 발 각질벗자 풋필링 스프레이 240ml 5,000원</strong> 11,900원에서 57퍼센트 내려갔습니다. 크림이 아니라 뿌리는 타입입니다. 발에 뿌리고 몇 분 두면 각질이 풀리고, 사흘에서 닷새 뒤에 벗겨집니다.</p>
+<p>바로 벗겨지지 않는다는 게 단점입니다. 벗겨지는 동안 발이 지저분해 보입니다. 피부가 예민하면 따끔할 수 있으니 팔뚝에 먼저 테스트하세요.</p>
+<h2>4. 결제 전에 확인할 것</h2>
+<p>가격은 하루에도 몇 번씩 바뀝니다. 아래 링크에서 결제 직전 가격을 한 번 더 보세요.</p>
+<p><a href="https://link.coupang.com/a/jt2ODhtCQS?subid=tistory" target="_blank" rel="noopener">핸드크림 3개 쿠팡에서 보러 가기 →</a></p>
+<p><a href="https://link.coupang.com/a/jt2PB0BTae?subid=tistory" target="_blank" rel="noopener">립밤 4개 쿠팡에서 보러 가기 →</a></p>
+<p><a href="https://link.coupang.com/a/jt2QwC9Fh6?subid=tistory" target="_blank" rel="noopener">풋크림 2개 쿠팡에서 보러 가기 →</a></p>
+<p><a href="https://link.coupang.com/a/jt2RAZBjHg?subid=tistory" target="_blank" rel="noopener">바디로션 450ml 쿠팡에서 보러 가기 →</a></p>
+<p><a href="https://link.coupang.com/a/jt2SsSPDMG?subid=tistory" target="_blank" rel="noopener">발 각질 필링 스프레이 쿠팡에서 보러 가기 →</a></p>
+<p>이미 갈라진 손등을 뜨거운 물에 담그면 더 벌어집니다. 각질도 손으로 뜯지 마세요. 뜯은 자리가 더 깊어집니다.</p>
+<p>본문 사진은 분위기용으로 준비한 이미지라 실제 제품과 다를 수 있습니다. 실물 사진과 후기는 링크에 있어요.</p>
+<p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></script>
+<script>
+function copyText(t, okMsg){
+  var out = document.getElementById('out');
+  out.value = t;
+  var msg = document.getElementById('msg');
+  function done(){ msg.textContent = okMsg + ' (' + t.length + '자)'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done).catch(function(){
+      out.focus(); out.select(); document.execCommand('copy'); done();
+    });
+  } else {
+    out.focus(); out.select(); document.execCommand('copy'); done();
+  }
+}
+document.getElementById('go').onclick = function(){
+  var raw = document.getElementById('tokens').value;
+  var tokens = [];
+  var re = /\[##_Image\|[\s\S]*?_##\]/g, m;
+  while ((m = re.exec(raw)) !== null) tokens.push(m[0]);
+  var body = document.getElementById('tpl').textContent;
+  for (var i = 1; i <= 5; i++) {
+    var t = tokens[i-1];
+    if (!t) { document.getElementById('msg').textContent = '이미지 토큰이 ' + tokens.length + '개뿐입니다. 5개를 복사해 주세요.'; return; }
+    if (body.indexOf('<p>[[IMG'+i+']]</p>') >= 0) body = body.replace('<p>[[IMG'+i+']]</p>', t);
+    else body = body.replace('[[IMG'+i+']]', t);
+  }
+  copyText(body, '조합 완료 · 클립보드에 복사됨');
+};
+document.getElementById('raw').onclick = function(){
+  copyText(document.getElementById('tpl').textContent, '템플릿 복사됨');
+};
+</script>
+</body></html>
