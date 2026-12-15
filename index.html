@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>이탄 님의 AI 미니 캐릭터 사무실 · 8개 부서</title>
+<title>이탄 님의 AI 미니 캐릭터 사무실 · 대표실 + 9개 부서</title>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
@@ -502,6 +502,99 @@
   @media(max-width:640px){
     .member[data-dept="purcat"] .character{width:220px;max-width:96%}
   }
+
+  /* ===== v7.3 한눈에 보기 개편 ===== */
+  .wrap{max-width:1360px}
+
+  .top-banners{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+  .banner-muse,.banner-blog{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:58px;padding:12px 14px;border-radius:18px;
+    font-weight:900;font-size:clamp(14px,1.6vw,19px);letter-spacing:-.02em;
+  }
+  .banner-muse{background:linear-gradient(135deg,#3b2a1a,#6b4423);color:#fff7e8;box-shadow:0 14px 34px -12px rgba(80,46,14,.45)}
+  .banner-blog{background:linear-gradient(135deg,#e86a2c,#f4a259);color:#fff;text-decoration:none;box-shadow:0 14px 30px -14px rgba(232,106,44,.85);transition:transform .16s}
+  .banner-blog:hover{transform:translateY(-2px)}
+
+  .view-bar{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .view-switch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(146,104,64,.18);box-shadow:var(--shadow-sm)}
+  .view-btn{border:none;cursor:pointer;background:transparent;color:var(--ink-soft);font-weight:900;font-size:14px;padding:10px 18px;border-radius:999px;transition:color .16s,background .16s,box-shadow .16s}
+  .view-btn:hover{color:#c85a18}
+  .view-btn[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,#f08a3c,#e05e1b);box-shadow:0 10px 20px -10px rgba(224,94,27,.9)}
+  .view-hint{color:var(--muted);font-size:12.5px;font-weight:700}
+
+  /* 팀 네비: 5×2 균형 배치 */
+  .team-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .team-nav a{min-height:46px;font-size:15px;border-radius:14px}
+
+  /* 부서 카드 안 부서별 바로가기 칩 */
+  .dept-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;position:relative;z-index:1}
+  .dept-chip{
+    display:inline-flex;align-items:center;gap:4px;text-decoration:none;line-height:1;
+    font-size:12px;font-weight:900;padding:7px 10px;border-radius:999px;
+    color:var(--lc,#9a3412);background:rgba(255,255,255,.92);
+    border:1.5px solid color-mix(in srgb,var(--lc,#9a3412) 40%,transparent);
+    box-shadow:0 3px 8px -5px rgba(101,62,24,.5);transition:transform .14s,background .14s,color .14s;
+  }
+  .dept-chip:hover{background:var(--lc,#9a3412);color:#fff;transform:translateY(-1px)}
+  .dept-chip .ar{opacity:.7;font-size:10px}
+
+  /* --- 한눈에 보기 (기본) --- */
+  body.view-compact .grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+  body.view-compact .dept{padding:0 15px 15px;border-radius:22px}
+  body.view-compact .dept-head{padding-top:17px}
+  body.view-compact .dept-head h2{font-size:20px}
+  body.view-compact .dept-head .where{font-size:12px;margin-top:3px}
+  body.view-compact .dept-badge{font-size:11px;padding:5px 11px}
+  body.view-compact .dept .concept{font-size:12.5px;margin:8px 0 11px;line-height:1.5}
+  body.view-compact .members{grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;padding:11px;border-radius:16px}
+  body.view-compact .member{padding:9px 7px 11px;border-radius:16px}
+  body.view-compact .char-links{margin-bottom:8px;gap:6px}
+  body.view-compact .char-link{min-height:36px;font-size:12.5px;border-radius:10px;padding:6px;line-height:1.2}
+  body.view-compact .no-link{min-height:36px;font-size:12px;margin-bottom:8px;border-radius:10px}
+  body.view-compact .character{width:96px}
+  body.view-compact .member .name{font-size:13.5px;padding:3px 10px;margin-top:7px}
+  body.view-compact .member .role{font-size:10.5px;margin-top:4px}
+  body.view-compact .bubble{font-size:10.5px;padding:4px 7px;margin-top:5px;line-height:1.35}
+  body.view-compact .status-badge{font-size:9.5px;padding:3px 7px;margin-top:4px}
+  body.view-compact .dept-detail-btn{min-height:38px;font-size:13px;margin-top:11px}
+  body.view-compact .member[data-dept="purcat"] .character{width:132px}
+  body.view-compact .character .status-dot{right:2px;bottom:22px;width:13px;height:13px;border-width:2px}
+
+  /* --- 크게 보기 (기존 1열 큰 카드) --- */
+  body.view-big .grid{grid-template-columns:1fr;gap:26px;max-width:1120px;margin-left:auto;margin-right:auto}
+  body.view-big .dept-chips{margin-bottom:16px}
+  body.view-big .dept-chip{font-size:13px;padding:9px 14px}
+
+  @media (max-width:900px){
+    body.view-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .top-banners{grid-template-columns:1fr;gap:8px;margin-top:12px}
+    .banner-muse,.banner-blog{min-height:46px;font-size:15px;padding:10px 12px;border-radius:14px}
+    .view-btn{font-size:13px;padding:9px 14px}
+    .view-hint{display:none}
+    .team-nav{gap:6px}
+    .team-nav a{min-height:38px;font-size:12px;border-radius:11px}
+    body.view-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    body.view-compact .dept{padding:0 9px 9px;border-radius:16px}
+    body.view-compact .dept-head{padding-top:13px;flex-wrap:wrap;gap:5px}
+    body.view-compact .dept-head h2{font-size:15.5px}
+    body.view-compact .dept-head .where,
+    body.view-compact .dept .concept{display:none}
+    body.view-compact .dept-badge{font-size:9.5px;padding:3px 7px}
+    body.view-compact .dept-chips{gap:4px;margin-bottom:8px}
+    body.view-compact .dept-chip{font-size:10px;padding:5px 7px;border-radius:8px}
+    body.view-compact .members{grid-template-columns:1fr;gap:8px;padding:8px;border-radius:13px}
+    body.view-compact .member{padding:8px 5px 9px;border-radius:13px}
+    body.view-compact .char-link{min-height:30px;font-size:11px;border-radius:8px}
+    body.view-compact .character{width:76px}
+    body.view-compact .member .name{font-size:11.5px;padding:2px 8px}
+    body.view-compact .member .role,
+    body.view-compact .bubble{display:none}
+    body.view-compact .status-badge{font-size:9px;padding:2px 6px}
+    body.view-compact .dept-detail-btn{min-height:32px;font-size:11px;margin-top:8px;border-radius:10px}
+  }
 </style>
 </head>
 <body>
@@ -511,29 +604,35 @@
     <div class="title-box">
       <span class="eyebrow">ITAN AI OFFICE</span>
       <h1>🏢 이탄 님의 AI 미니사무실</h1>
-      <div class="sub">8개 부서 · 19명 출근 완료 — 캐릭터 위 버튼을 누르면 바로 이동해요</div>
+      <div class="sub">대표실 + 9개 부서 · 20명 출근 완료 — 캐릭터 위 버튼을 누르면 바로 이동해요</div>
     </div>
     <div class="live-box">
       <span class="pill"><span class="live-dot"></span>LIVE</span>
-      <span class="pill">👥 19명 전원 근무 중</span>
+      <span class="pill">👥 20명 전원 근무 중</span>
       <span class="pill clock" id="clock">--</span>
     </div>
   </header>
-  <div style="margin:14px 0 4px;padding:16px 20px;border-radius:20px;background:linear-gradient(135deg,#3b2a1a,#6b4423);color:#fff7e8;font-size:clamp(20px,4.5vw,30px);font-weight:800;text-align:center;box-shadow:0 14px 34px -12px rgba(80,46,14,.45);letter-spacing:-.02em">🔒 🍯 달고나 담당: 뮤즈</div>
-
-  <div style="margin:12px 0 2px;display:flex;flex-wrap:wrap;gap:10px">
-    <a href="https://leetan78.github.io/itan-ai-office/blog/" target="_blank" rel="noopener"
-       style="flex:1 1 280px;display:flex;align-items:center;justify-content:center;gap:9px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#e86a2c,#f4a259);color:#fff;font-weight:800;font-size:clamp(15px,3.6vw,18px);letter-spacing:-.01em;text-decoration:none;box-shadow:0 14px 30px -14px rgba(232,106,44,.85)">📋 블로그 발행 도우미 (골라 &amp; 헤어)</a>
+  <div class="top-banners">
+    <div class="banner-muse">🔒 🍯 달고나 담당: 뮤즈</div>
+    <a class="banner-blog" href="https://leetan78.github.io/itan-ai-office/blog/" target="_blank" rel="noopener">📋 블로그 발행 도우미 (골라 &amp; 헤어)</a>
   </div>
 
   <div class="schedule" id="schedule"></div>
+
+  <div class="view-bar">
+    <div class="view-switch" role="group" aria-label="보기 방식">
+      <button class="view-btn" type="button" data-view="compact" aria-pressed="true">👀 한눈에 보기</button>
+      <button class="view-btn" type="button" data-view="big" aria-pressed="false">🔍 크게 보기</button>
+    </div>
+    <span class="view-hint">팀 버튼을 누르면 그 팀으로 이동해요</span>
+  </div>
 
   <nav class="team-nav" id="teamNav" aria-label="팀 바로가기"></nav>
 
   <main class="grid" id="grid"></main>
 
   <footer class="status">
-    <b>8개 부서·19명</b>이 월급 ₩0으로 오늘도 출근했어요 ·
+    <b>대표실 + 9개 부서·20명</b>이 월급 ₩0으로 오늘도 출근했어요 ·
     피클이 <b>10분마다</b> PC 작업함, <b>30분마다</b> 듀띠 주문·톡톡을 봅니다
   </footer>
 </div>
@@ -567,9 +666,9 @@ var DEPARTMENTS = [
   { id:"ceo", name:"대표실", where:"CEO · 행정·투자", badge:"대표 1 · 비서 1",
     concept:"매장·스토어·채널 총괄 · 행정",
     routine:["피클 10분마다 PC 작업","30분마다 듀띠 주문·톡톡","일요일 19시 주간 결산"],
-    briefing:"8개 부서 · 19명 체제 완성 — 미니사무실 v7.2",
+    briefing:"대표실 + 9개 부서 · 20명 체제 — 미니사무실 v7.3",
     members:[
-      {name:"이탄 대표님", role:"대표", emoji:"👑", say:"8개 부서 완성!"},
+      {name:"이탄 대표님", role:"대표", emoji:"👑", say:"9개 부서 완성!"},
       {name:"피클", role:"총괄 비서", emoji:"🥒", say:"사무실 v7.2!"}
     ]},
   { id:"hair", name:"헤어팀", where:"리안헤어 화명역점", badge:"09:30 점검",
@@ -853,7 +952,7 @@ var MEMBER_LINKS = {
   "hair:플레이스":["플레이스","구글지도"],
   "hair:블로그":["매장블로그","개인블로그","📝 PC블로그도우미"],
   "hair:SNS":["리안인스타"],
-  "golla:창고지기":["티스토리","번호모음","PC도우미"],
+  "golla:창고지기":["티스토리","번호모음","블로그 도우미"],
   "golla:인스타·스레드":["인스타","스레드","네이버블로그"],
   "golla:쇼츠 PD":["유튜브"],
   "coupang:리뷰 요원":["쿠팡","스타일씨"],
@@ -1093,6 +1192,15 @@ function memberHTML(dept, member){
     '<span class="status-badge ' + st + '">' + STATUS[st].icon + " " + STATUS[st].label + "</span>" +
     "</div>";
 }
+function deptChipsHTML(dept){
+  var items = DEPT_LINKS[dept.id] || [];
+  if (!items.length) return "";
+  return '<div class="dept-chips">' + items.map(function(c){
+    return '<a class="dept-chip" href="' + esc(c.u) + '" target="_blank" rel="noopener" style="--lc:' +
+      esc(c.c) + '" aria-label="' + esc(dept.name + " " + c.t) + ' 바로가기, 새 창으로 열림">' +
+      esc(c.t) + '<span class="ar" aria-hidden="true">↗</span></a>';
+  }).join("") + "</div>";
+}
 function renderGrid(){
   document.getElementById("grid").innerHTML = DEPARTMENTS.map(function(dept){
     return '<section class="dept" id="team-' + esc(dept.id) + '" data-dept="' + esc(dept.id) + '">' +
@@ -1100,6 +1208,7 @@ function renderGrid(){
       '<div class="where">' + esc(dept.where) + "</div></div>" +
       '<span class="dept-badge">' + esc(dept.badge) + "</span></div>" +
       '<p class="concept">' + esc(dept.concept) + "</p>" +
+      deptChipsHTML(dept) +
       '<div class="members">' +
       dept.members.map(function(m){ return memberHTML(dept, m); }).join("") +
       "</div>" +
@@ -1228,6 +1337,26 @@ document.getElementById("drawerClose").addEventListener("click", closeDrawer);
 document.getElementById("backdrop").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape") closeDrawer();
+});
+
+/* ================= 보기 모드 (한눈에 ↔ 크게) ================= */
+var LS_VIEW = "itan-office-view-v1";
+function applyView(mode){
+  var compact = mode !== "big";
+  document.body.classList.toggle("view-compact", compact);
+  document.body.classList.toggle("view-big", !compact);
+  var btns = document.querySelectorAll(".view-btn");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].setAttribute("aria-pressed", String(btns[i].getAttribute("data-view") === (compact ? "compact" : "big")));
+  }
+  try{ localStorage.setItem(LS_VIEW, compact ? "compact" : "big"); }catch(e){}
+}
+var savedView = "compact";
+try{ if (localStorage.getItem(LS_VIEW) === "big") savedView = "big"; }catch(e){}
+applyView(savedView);
+document.querySelector(".view-switch").addEventListener("click", function(e){
+  var btn = e.target.closest(".view-btn");
+  if (btn) applyView(btn.getAttribute("data-view"));
 });
 
 /* ================= 시작 ================= */
