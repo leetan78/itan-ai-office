@@ -540,29 +540,35 @@
   .dept-chip .ar{opacity:.7;font-size:10px}
 
   /* --- 한눈에 보기 (기본) --- */
-  body.view-compact .grid{grid-template-columns:repeat(auto-fill,minmax(312px,1fr));gap:14px}
-  body.view-compact .dept{padding:0 13px 13px;border-radius:20px}
-  body.view-compact .dept-head{padding-top:15px;gap:6px}
-  body.view-compact .dept-head h2{font-size:18px}
-  body.view-compact .dept-head .where{font-size:11.5px;margin-top:2px}
-  body.view-compact .dept-badge{font-size:10.5px;padding:4px 9px}
-  body.view-compact .dept .concept{font-size:12px;margin:6px 0 9px;line-height:1.45}
-  body.view-compact .dept-chips{gap:5px;margin-bottom:9px}
-  body.view-compact .dept-chip{font-size:11px;padding:5px 8px}
-  body.view-compact .members{grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:8px;padding:9px;border-radius:14px}
-  body.view-compact .member{padding:8px 6px 9px;border-radius:14px}
-  body.view-compact .char-links{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:7px;width:100%}
-  body.view-compact .char-link{min-height:0;font-size:10.5px;padding:5px 7px;border-radius:999px;line-height:1.1}
+  body.view-compact header.top{padding:18px 24px;border-radius:26px}
+  body.view-compact .top-banners{margin-top:10px}
+  body.view-compact .schedule{margin-top:12px;padding:12px 16px}
+  body.view-compact .view-bar{margin-top:10px}
+  body.view-compact .team-nav{margin-top:10px}
+  body.view-compact .team-nav a{min-height:42px;font-size:14px}
+  body.view-compact .grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:start;margin-top:14px}
+  body.view-compact .dept{padding:0 12px 12px;border-radius:18px}
+  body.view-compact .dept-head{padding-top:14px;gap:5px}
+  body.view-compact .dept-head h2{font-size:17px}
+  body.view-compact .dept-head .where{font-size:11px;margin-top:2px}
+  body.view-compact .dept-badge{font-size:10px;padding:4px 8px}
+  body.view-compact .dept .concept{font-size:11.5px;margin:5px 0 8px;line-height:1.4}
+  body.view-compact .dept-chips{gap:4px;margin-bottom:8px}
+  body.view-compact .dept-chip{font-size:10.5px;padding:5px 7px}
+  body.view-compact .members{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:5px;padding:6px;border-radius:13px}
+  body.view-compact .member{padding:7px 4px 8px;border-radius:12px}
+  body.view-compact .char-links{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px;margin-bottom:6px;width:100%}
+  body.view-compact .char-link{min-height:0;font-size:9.5px;padding:4px 5px;border-radius:999px;line-height:1.15}
   body.view-compact .char-link .cl-more{display:none}
-  body.view-compact .no-link{min-height:0;font-size:10.5px;padding:5px 8px;margin-bottom:7px;border-radius:999px;width:auto}
-  body.view-compact .character{width:78px}
-  body.view-compact .member .name{font-size:12.5px;padding:2px 9px;margin-top:6px}
+  body.view-compact .no-link{min-height:0;font-size:9.5px;padding:4px 6px;margin-bottom:6px;border-radius:999px;width:auto}
+  body.view-compact .character{width:62px}
+  body.view-compact .member .name{font-size:11.5px;padding:2px 8px;margin-top:5px}
   body.view-compact .member .role{display:none}
-  body.view-compact .bubble{font-size:10px;padding:3px 6px;margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  body.view-compact .status-badge{font-size:9px;padding:2px 6px;margin-top:4px}
-  body.view-compact .dept-detail-btn{min-height:34px;font-size:12.5px;margin-top:9px;border-radius:12px}
-  body.view-compact .member[data-dept="purcat"] .character{width:110px}
-  body.view-compact .character .status-dot{right:2px;bottom:18px;width:12px;height:12px;border-width:2px}
+  body.view-compact .bubble{font-size:9.5px;padding:3px 5px;margin-top:4px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body.view-compact .status-badge{font-size:8.5px;padding:2px 5px;margin-top:3px}
+  body.view-compact .dept-detail-btn{min-height:32px;font-size:12px;margin-top:8px;border-radius:10px}
+  body.view-compact .member[data-dept="purcat"] .character{width:88px}
+  body.view-compact .character .status-dot{right:2px;bottom:16px;width:11px;height:11px;border-width:2px}
 
   /* --- 크게 보기 (기존 1열 큰 카드) --- */
   body.view-big .grid{grid-template-columns:1fr;gap:26px;max-width:1120px;margin-left:auto;margin-right:auto}
@@ -573,32 +579,45 @@
     body.view-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
   @media (max-width:640px){
-    .top-banners{grid-template-columns:1fr;gap:8px;margin-top:12px}
-    .banner-muse,.banner-blog{min-height:46px;font-size:15px;padding:10px 12px;border-radius:14px}
-    .view-btn{font-size:13px;padding:9px 14px}
+    body.view-compact header.top{padding:12px 14px;border-radius:20px}
+    body.view-compact .eyebrow{display:none}
+    body.view-compact .title-box h1{font-size:20px}
+    body.view-compact .title-box .sub{font-size:11px;margin-top:4px}
+    body.view-compact .live-box .pill{font-size:10.5px;padding:5px 9px}
+    body.view-compact .live-box .pill:nth-child(2){display:none}
+    .top-banners{grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+    .banner-muse,.banner-blog{min-height:40px;font-size:11.5px;padding:8px;border-radius:12px;line-height:1.25}
+    .schedule{margin-top:9px;padding:9px 11px;border-radius:16px;flex-direction:row;align-items:center;gap:8px}
+    .schedule .sched-title{font-size:11px}
+    .sched-track{padding-bottom:2px}
+    .sched-chip{font-size:10.5px;padding:5px 9px}
+    .view-bar{margin-top:8px}
+    .view-btn{font-size:12px;padding:7px 12px}
     .view-hint{display:none}
-    .team-nav{gap:6px}
-    .team-nav a{min-height:38px;font-size:12px;border-radius:11px}
-    body.view-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-    body.view-compact .dept{padding:0 8px 8px;border-radius:15px}
-    body.view-compact .dept-head{padding-top:11px;flex-wrap:wrap;gap:4px}
-    body.view-compact .dept-head h2{font-size:14px}
+    .team-nav{gap:5px}
+    .team-nav a{min-height:34px;font-size:11.5px;border-radius:10px}
+    body.view-compact .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+    body.view-compact .dept{padding:0 7px 7px;border-radius:14px}
+    body.view-compact .dept-head{padding-top:10px;flex-wrap:wrap;gap:3px}
+    body.view-compact .dept-head h2{font-size:12.5px}
     body.view-compact .dept-head .where,
     body.view-compact .dept .concept{display:none}
     body.view-compact .dept-badge{font-size:8.5px;padding:2px 6px}
-    body.view-compact .dept-chips{gap:3px;margin-bottom:6px}
-    body.view-compact .dept-chip{font-size:9px;padding:4px 6px;border-radius:7px}
+    body.view-compact .dept-chips{gap:3px;margin-bottom:5px}
+    body.view-compact .dept-chip{font-size:8px;padding:3px 4px;border-radius:6px}
     body.view-compact .dept-chip .ar{display:none}
-    body.view-compact .members{grid-template-columns:1fr;gap:6px;padding:6px;border-radius:12px}
-    body.view-compact .member{padding:6px 5px 7px;border-radius:12px}
-    body.view-compact .char-links{gap:3px;margin-bottom:5px}
-    body.view-compact .char-link{font-size:9.5px;padding:4px 6px}
-    body.view-compact .no-link{font-size:9.5px;padding:4px 7px;margin-bottom:5px}
-    body.view-compact .character{width:64px}
-    body.view-compact .member .name{font-size:11px;padding:1px 7px;margin-top:4px}
-    body.view-compact .bubble{font-size:9px;padding:2px 5px;margin-top:3px}
-    body.view-compact .status-badge{font-size:8px;padding:2px 5px;margin-top:3px}
-    body.view-compact .dept-detail-btn{min-height:28px;font-size:10px;margin-top:6px;border-radius:9px}
+    body.view-compact .members{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:5px;border-radius:11px}
+    body.view-compact .member{padding:4px 3px 5px;border-radius:11px}
+    body.view-compact .char-links{gap:3px;margin-bottom:4px}
+    body.view-compact .char-link{font-size:8.5px;padding:3px 4px}
+    body.view-compact .no-link{font-size:8.5px;padding:3px 5px;margin-bottom:4px}
+    body.view-compact .character{width:42px}
+    body.view-compact .member[data-dept="purcat"] .character{width:58px}
+    body.view-compact .member .name{font-size:9.5px;padding:1px 5px;margin-top:3px}
+    body.view-compact .bubble{display:none}
+    body.view-compact .status-badge{font-size:7.5px;padding:2px 4px;margin-top:2px}
+    footer.status{font-size:11.5px;padding:12px 14px;margin-top:14px}
+    body.view-compact .dept-detail-btn{min-height:26px;font-size:9.5px;margin-top:5px;border-radius:8px}
   }
 </style>
 </head>
