@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19호 본문 조합</title>
+<style>
+body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;padding:16px;background:#f7f8fa;color:#222}
+h1{font-size:18px;margin:0 0 8px}
+p.help{font-size:13px;color:#555;margin:0 0 12px;line-height:1.5}
+textarea{width:100%;box-sizing:border-box;height:150px;font-family:monospace;font-size:12px;padding:8px;border:1px solid #ccc;border-radius:6px;background:#fff}
+#out{height:170px}
+button{font-size:16px;padding:14px 20px;margin:10px 8px 10px 0;border:0;border-radius:8px;background:#1a73e8;color:#fff;font-weight:700;cursor:pointer}
+button.gray{background:#5f6368}
+#msg{font-size:15px;font-weight:700;color:#0b8043;min-height:22px;margin-top:6px}
+</style></head><body>
+<h1>18호 티스토리 본문 조합</h1>
+<p class="help">① 티스토리 HTML 모드에서 이미지 5장 토큰을 복사해 아래 칸에 붙여넣기<br>② [본문 조합하고 복사] 누르기 → ③ 티스토리 HTML 모드에서 Ctrl+A → Ctrl+V</p>
+<textarea id="tokens" placeholder="여기에 이미지 토큰 5개를 붙여넣으세요"></textarea>
+<button id="go">본문 조합하고 복사</button>
+<button id="raw" class="gray">템플릿만 복사</button>
+<textarea id="out" readonly></textarea>
+<div id="msg"></div>
+<script type="text/plain" id="tpl"><p>후드 아래를 손전등으로 비춰보면 기름이 보입니다. 낮에는 그냥 어두운 판때기인데, 불빛을 대면 표면이 젖은 것처럼 번들거립니다.</p>
+<p>3년 동안 필터를 갈지 않고 살았습니다. 한 번은 세제를 뿌리고 30분을 문질렀는데, 다음 날 아침에 보니 또 기름이 앉아 있었습니다.</p>
+<p>[[IMG1]]</p>
+<h2>1. 기름때는 닦아서 없애는 게 아니라, 안 앉게 막는 겁니다</h2>
+<p>기름때가 생기는 자리는 정해져 있습니다. 가스레인지에서 튄 기름이 올라가서 앉는 후드 아래, 화구 바로 밑, 렌지 옆 벽 타일, 이 세 곳입니다.</p>
+<p>그래서 닦는 도구를 늘리는 대신 순서를 바꿨습니다. 기름이 앉을 자리를 먼저 가리고, 남은 것만 닦는 쪽으로요.</p>
+<p>결과부터 말하면 벽 닦는 시간이 제일 많이 줄었습니다.</p>
+<h2>2. 다섯 개를 이렇게 골랐습니다</h2>
+<p>기준은 세 가지였습니다. 기름이 앉는 자리를 실제로 덮을 수 있는 것, 붙이고 깔고 버리는 게 쉬운 것, 다 합쳐도 3만원인 것.</p>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;">
+<tr><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">막는 자리</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">제품</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">가격</th></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">후드 아래</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">코멧 가스레인지 후드 커버</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">7,540원</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">화구 밑</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">아리코 오염방지 패드 4개</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">4,500원</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">렌지 옆 벽</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">알루미늄 시트지 대용량</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">6,350원</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">이미 묻은 기름</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">탐사 기름때 세정제 780ml 2개</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">6,120원</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">탄 냄비, 그릴</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">코멧 울스텐 수세미 10개</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">5,490원</td></tr>
+</table>
+<p>다섯 개를 다 합치면 30,000원입니다. 정확히 3만원이라 계산할 것도 없었습니다.</p>
+<h2>3. 하나씩, 붙여보고 남은 것</h2>
+<p>[[IMG2]]</p>
+<p><strong>코멧 키친 가스레인지 후드 커버, 1개 7,540원</strong> 10,500원에서 28퍼센트 내려간 가격입니다. 자석 8개와 벨크로로 후드에 붙입니다. 기름은 커버가 먹고, 커버는 뜯어서 빨면 됩니다. 못질도 접착제도 필요 없습니다.</p>
+<p>후드가 많이 휘어진 집은 자석이 뜰 수 있습니다. 그리고 이 커버도 결국 빨아야 합니다. 안 빨면 냄새가 올라옵니다.</p>
+<p>[[IMG3]]</p>
+<p><strong>아리코 키친 가스레인지 오염방지 패드, 4개 4,500원</strong> 7,000원에서 35퍼센트 내려갔고 한 장에 1,125원입니다. 화구 밑에 깔아두면 국물이 넘치거나 기름이 튀어도 패드가 먼저 맞습니다.</p>
+<p>화구 간격이 다르면 가위로 잘라야 합니다. 가스 불꽃이 패드 위로 올라오는 자리는 결국 눌어붙습니다.</p>
+<p>[[IMG4]]</p>
+<p><strong>쉽게 붙이는 주방 기름때 방지 알루미늄 시트지, 1개 6,350원</strong> 12,000원에서 47퍼센트 내려갔습니다. 렌지 뒤 타일 위에 그대로 붙입니다. 기름은 타일이 아니라 시트지에 앉고, 더러워지면 그 부분만 떼서 버립니다.</p>
+<p>붙일 때 기포가 생깁니다. 카드로 밀면서 붙이세요. 불꽃이 바로 닿는 자리에는 붙이지 마세요. 벽이 뜨거워집니다.</p>
+<p>[[IMG5]]</p>
+<p><strong>탐사 기름때 세정제, 780ml 2개 6,120원</strong> 8,790원에서 30퍼센트 내려갔고 한 통에 3,060원입니다. 사진에 나오는 흰 스프레이입니다. 뿌리고 3분쯤 두면 기름이 풀립니다. 그때 수세미로 한 번만 밀면 됩니다.</p>
+<p>냄새가 센 편이라 창문을 열고 하세요. 몇 년 묵은 기름은 한 번에 안 지워집니다. 두 번 해야 합니다.</p>
+<p><strong>코멧 강력한 울스텐 수세미, 10개 5,490원</strong> 8,500원에서 35퍼센트 내려갔고 한 개에 549원입니다. 스테인리스 냄비와 그릴 탄 자리에 강합니다. 낡으면 버리고 새 걸 쓰면 됩니다.</p>
+<p>코팅팬에 쓰면 코팅이 벗겨집니다. 물 묻은 채로 두면 하루 이틀 만에 녹이 습니다.</p>
+<h2>4. 결제 전에 확인할 것</h2>
+<p>가격은 하루에도 몇 번씩 바뀝니다. 아래 링크에서 결제 직전 가격을 한 번 더 보세요.</p>
+<p><a href="https://link.coupang.com/a/jvgWYRfe0r?subid=tistory" target="_blank" rel="noopener">후드 커버 쿠팡에서 보러 가기 →</a></p>
+<p><a href="https://link.coupang.com/a/jvgZKPa0bI?subid=tistory" target="_blank" rel="noopener">화구 패드 4개 쿠팡에서 보러 가기 →</a></p>
+<p><a href="https://link.coupang.com/a/jvg2A64EfY?subid=tistory" target="_blank" rel="noopener">알루미늄 시트지 쿠팡에서 보러 가기 →</a></p>
+<p><a href="https://link.coupang.com/a/jvgVYaUf9w?subid=tistory" target="_blank" rel="noopener">기름때 세정제 2통 쿠팡에서 보러 가기 →</a></p>
+<p><a href="https://link.coupang.com/a/jvg04K2FyK?subid=tistory" target="_blank" rel="noopener">울스텐 수세미 10개 쿠팡에서 보러 가기 →</a></p>
+<p>기름때는 식으면 더 굳습니다. 불을 끄고 바로 닦지 말고, 아직 따뜻할 때 세정제를 뿌리세요. 그게 제일 빨리 벗겨집니다.</p>
+<p>본문 사진은 분위기용으로 준비한 이미지라 실제 제품과 다를 수 있습니다. 실물 사진과 후기는 링크에 있어요.</p>
+<p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></script>
+<script>
+function copyText(t, okMsg){
+  var out = document.getElementById('out');
+  out.value = t;
+  var msg = document.getElementById('msg');
+  function done(){ msg.textContent = okMsg + ' (' + t.length + '자)'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done).catch(function(){
+      out.focus(); out.select(); document.execCommand('copy'); done();
+    });
+  } else {
+    out.focus(); out.select(); document.execCommand('copy'); done();
+  }
+}
+document.getElementById('go').onclick = function(){
+  var raw = document.getElementById('tokens').value;
+  var tokens = [];
+  var re = /\[##_Image\|[\s\S]*?_##\]/g, m;
+  while ((m = re.exec(raw)) !== null) tokens.push(m[0]);
+  var body = document.getElementById('tpl').textContent;
+  for (var i = 1; i <= 5; i++) {
+    var t = tokens[i-1];
+    if (!t) { document.getElementById('msg').textContent = '이미지 토큰이 ' + tokens.length + '개뿐입니다. 5개를 복사해 주세요.'; return; }
+    if (body.indexOf('<p>[[IMG'+i+']]</p>') >= 0) body = body.replace('<p>[[IMG'+i+']]</p>', t);
+    else body = body.replace('[[IMG'+i+']]', t);
+  }
+  copyText(body, '조합 완료 · 클립보드에 복사됨');
+};
+document.getElementById('raw').onclick = function(){
+  copyText(document.getElementById('tpl').textContent, '템플릿 복사됨');
+};
+</script>
+</body></html>
