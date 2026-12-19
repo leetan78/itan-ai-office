@@ -37,16 +37,18 @@ nav .chip{color:#e8dcc8;background:#ffffff1c;border:1px solid #ffffff33}
  #ceo{grid-column:span 1}.duo{padding:14px 8px 0;gap:8px}.duo img{width:46%;border-width:2px}h1{font-size:32px}h2{font-size:16px}.info{padding:9px}nav a,nav .chip{font-size:11px;padding:4px 7px}
 }
 
-.card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}.card a{touch-action:none;-webkit-tap-highlight-color:transparent}
+.card{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .card img{-webkit-user-drag:none;pointer-events:none}
-.card.dragging{z-index:40;cursor:grabbing;border-color:#f3d38b;box-shadow:0 34px 70px #000d,0 0 0 2px #f3d38b,0 0 44px #e879a666;transition:none}
-.grid.reordering .card:not(.dragging){animation:wiggle .28s ease-in-out infinite alternate}
-@keyframes wiggle{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.move-controls{position:absolute;top:8px;right:8px;z-index:20;display:flex;gap:6px}
+.move-btn{width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #ffe6a3;background:rgba(18,10,30,.88);color:#ffe6a3;font-size:30px;line-height:1;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.25);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.move-btn:active{transform:scale(.92);background:#f3c969;color:#2a1608}
+.move-btn:disabled{opacity:.32;cursor:default;transform:none}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);z-index:60;padding:11px 18px;border-radius:999px;border:1px solid #f3d38b88;background:#1c1026ee;color:#ffe6a3;font-size:14px;font-weight:900;box-shadow:0 18px 44px #000c;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.move-controls{top:7px;right:7px;gap:5px}.move-btn{width:42px;height:42px;font-size:28px}}
 </style></head><body><div class="wrap">
 <header class="top">
-<section class="panel"><div class="eyebrow">ITAN AI OFFICE · LIVE</div><h1>한눈에 보는 <em>AI 사무실</em></h1><p class="sub">전 팀 캐릭터와 바로가기 링크를 한 화면에 모았어요. 카드를 꾹 누르면 순서를 바꿀 수 있어요.</p></section>
+<section class="panel"><div class="eyebrow">ITAN AI OFFICE · LIVE</div><h1>한눈에 보는 <em>AI 사무실</em></h1><p class="sub">전 팀 캐릭터와 바로가기 링크를 한 화면에 모았어요. 카드 위 화살표 버튼을 누르면 순서를 바꿀 수 있어요.</p></section>
 <section class="panel urgent" aria-label="긴급사항"><b>🚨 긴급사항</b><p><strong>지미 첫 영상 승인</strong> → 게시하면 자동 DM 켜기<br><strong>달고나 명세서</strong> 오면 이름·주소·날짜 확인 <span>→ 구글 본인인증</span></p></section>
 <section class="panel count" aria-label="일하는 인원"><div class="num">17</div><div><b>AI 직원 17명 일하는 중</b><p>대표 포함 전원 18명 · 17개 팀<br>2026.12.20 현황</p></div></section>
 </header>
@@ -65,126 +67,56 @@ nav .chip{color:#e8dcc8;background:#ffffff1c;border:1px solid #ffffff33}
   }catch(e){}
   var toast=document.createElement("div");toast.className="toast";document.body.appendChild(toast);
   var toastTimer=null;
-  function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show");},2200);}
+  function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove("show");},1800);}
+  function cards(){return Array.prototype.slice.call(grid.querySelectorAll(".card"));}
   function saveOrder(){
-    var ids=[].map.call(grid.querySelectorAll(".card"),function(c){return c.id;});
-    try{localStorage.setItem(KEY,JSON.stringify(ids));}catch(e){}
+    try{localStorage.setItem(KEY,JSON.stringify(cards().map(function(c){return c.id;})));}catch(e){}
   }
-  var pressTimer=null,startX=0,startY=0,lastX=0,lastY=0,lastT=0,velY=0;
-  var dragCard=null,pressCard=null,offX=0,offY=0,tx=0,ty=0;
-  var suppressClickUntil=0,activePointer=null,scrolling=false,pointerType="",onLink=false;
-  var rafId=null,momentumId=null;
-  function layoutRect(el){var r=el.getBoundingClientRect();return{left:r.left-(el===dragCard?tx:0),top:r.top-(el===dragCard?ty:0),right:r.right-(el===dragCard?tx:0),bottom:r.bottom-(el===dragCard?ty:0),width:r.width,height:r.height};}
-  function applyTransform(){if(dragCard)dragCard.style.transform="translate("+tx+"px,"+ty+"px) scale(1.03)";}
-  function capture(el){try{if(el&&el.setPointerCapture&&activePointer!==null)el.setPointerCapture(activePointer);}catch(e){}}
-  function beginDrag(card,x,y){
-    dragCard=card;tx=0;ty=0;
-    var r=card.getBoundingClientRect();offX=x-r.left;offY=y-r.top;
-    card.classList.add("dragging");grid.classList.add("reordering");
-    capture(card);
-    if(navigator.vibrate)navigator.vibrate(35);
-    showToast("끌어서 옮기세요. 놓으면 저장돼요");
-    applyTransform();
+  function updateButtons(){
+    var list=cards();
+    list.forEach(function(card,i){
+      var prev=card.querySelector(".move-prev");
+      var next=card.querySelector(".move-next");
+      if(prev)prev.disabled=(i===0);
+      if(next)next.disabled=(i===list.length-1);
+    });
   }
-  function moveDrag(x,y){
-    // 포인터가 올라간 다른 카드와 자리 바꾸기
-    var cards=grid.querySelectorAll(".card");
-    for(var i=0;i<cards.length;i++){
-      var other=cards[i];if(other===dragCard)continue;
-      var r=other.getBoundingClientRect();
-      if(x>r.left+8&&x<r.right-8&&y>r.top+8&&y<r.bottom-8){
-        var pos=dragCard.compareDocumentPosition(other);
-        if(pos&Node.DOCUMENT_POSITION_FOLLOWING){grid.insertBefore(dragCard,other.nextSibling);}
-        else{grid.insertBefore(dragCard,other);}
-        break;
-      }
-    }
-    var lr=layoutRect(dragCard);
-    tx=(x-offX)-lr.left;ty=(y-offY)-lr.top;
-    applyTransform();
+  function moveCard(card,dir){
+    var list=cards();
+    var i=list.indexOf(card);
+    var j=i+dir;
+    if(i<0||j<0||j>=list.length)return;
+    var other=list[j];
+    if(dir<0)grid.insertBefore(card,other);
+    else grid.insertBefore(other,card);
+    saveOrder();
+    updateButtons();
+    showToast("순서 저장했어요");
+    if(card.scrollIntoView)card.scrollIntoView({block:"nearest",behavior:"smooth"});
   }
-  function autoScrollLoop(){
-    rafId=null;
-    if(!dragCard)return;
-    var dy=0;
-    if(lastY<80)dy=-14;
-    else if(lastY>window.innerHeight-80)dy=14;
-    if(dy){window.scrollBy(0,dy);moveDrag(lastX,lastY);}
-    rafId=requestAnimationFrame(autoScrollLoop);
-  }
-  function endDrag(){
-    if(!dragCard)return;
-    dragCard.classList.remove("dragging");dragCard.style.transform="";
-    grid.classList.remove("reordering");
-    if(rafId)cancelAnimationFrame(rafId);rafId=null;
-    dragCard=null;tx=0;ty=0;
-    suppressClickUntil=Date.now()+500;
-    saveOrder();showToast("순서 저장했어요");
-  }
-  function startMomentum(){
-    if(Math.abs(velY)<0.25)return;
-    var v=velY*16; // px/frame approx
-    function step(){
-      momentumId=null;
-      v*=0.94;
-      if(Math.abs(v)<0.6)return;
-      window.scrollBy(0,-v);
-      momentumId=requestAnimationFrame(step);
-    }
-    momentumId=requestAnimationFrame(step);
-  }
-  grid.addEventListener("contextmenu",function(e){if(e.target.closest(".card"))e.preventDefault();});
-  grid.addEventListener("click",function(e){
-    if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}
-  },true);
-  grid.addEventListener("pointerdown",function(e){
-    var card=e.target.closest(".card");
-    if(!card)return;
-    if(e.pointerType==="mouse"&&e.button!==0)return;
-    if(momentumId){cancelAnimationFrame(momentumId);momentumId=null;}
-    pressCard=card;onLink=!!e.target.closest("a");
-    startX=lastX=e.clientX;startY=lastY=e.clientY;lastT=Date.now();velY=0;
-    activePointer=e.pointerId;pointerType=e.pointerType;scrolling=false;
-    clearTimeout(pressTimer);
-    if(!onLink){
-      pressTimer=setTimeout(function(){beginDrag(card,lastX,lastY);},350);
-    }
+  cards().forEach(function(card){
+    var titleEl=card.querySelector("h2");
+    var title=titleEl?titleEl.textContent:"카드";
+    var controls=document.createElement("div");
+    controls.className="move-controls";
+    controls.setAttribute("aria-label",title+" 순서 바꾸기");
+    [["move-prev","‹",-1,"앞으로 이동"],["move-next","›",1,"뒤로 이동"]].forEach(function(spec){
+      var btn=document.createElement("button");
+      btn.type="button";
+      btn.className="move-btn "+spec[0];
+      btn.textContent=spec[1];
+      btn.title=title+" "+spec[3];
+      btn.setAttribute("aria-label",title+" "+spec[3]);
+      btn.addEventListener("click",function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        moveCard(card,spec[2]);
+      });
+      controls.appendChild(btn);
+    });
+    card.appendChild(controls);
   });
-  grid.addEventListener("pointermove",function(e){
-    if(activePointer===null||e.pointerId!==activePointer)return;
-    var now=Date.now(),dt=Math.max(1,now-lastT);
-    if(dragCard){
-      e.preventDefault();
-      lastX=e.clientX;lastY=e.clientY;lastT=now;
-      moveDrag(e.clientX,e.clientY);
-      if(!rafId)rafId=requestAnimationFrame(autoScrollLoop);
-      return;
-    }
-    var dx=e.clientX-startX,dy=e.clientY-startY;
-    if(!scrolling&&Math.abs(dx)<=14&&Math.abs(dy)<=14){
-      lastX=e.clientX;lastY=e.clientY;lastT=now;return;
-    }
-    // 꾹 누르기 전에 움직였으면 스크롤 의도: 타이머 취소하고 수동 스크롤
-    clearTimeout(pressTimer);
-    if(pointerType==="mouse"){lastX=e.clientX;lastY=e.clientY;lastT=now;return;}
-    if(!scrolling){scrolling=true;capture(pressCard);}
-    e.preventDefault();
-    velY=(e.clientY-lastY)/dt;
-    window.scrollBy(0,-(e.clientY-lastY));
-    lastX=e.clientX;lastY=e.clientY;lastT=now;
-  },{passive:false});
-  function finish(e,cancelled){
-    if(activePointer!==null&&e&&e.pointerId!==undefined&&e.pointerId!==activePointer)return;
-    clearTimeout(pressTimer);
-    if(dragCard)endDrag();
-    else if(scrolling){
-      suppressClickUntil=Date.now()+500;
-      if(!cancelled)startMomentum();
-    }
-    scrolling=false;pressCard=null;activePointer=null;pointerType="";onLink=false;
-  }
-  grid.addEventListener("pointerup",function(e){finish(e,false);});
-  grid.addEventListener("pointercancel",function(e){finish(e,true);});
+  updateButtons();
 })();
 </script>
 </body></html>
