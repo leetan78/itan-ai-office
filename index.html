@@ -37,7 +37,7 @@ nav .chip{color:#e8dcc8;background:#ffffff1c;border:1px solid #ffffff33}
  #ceo{grid-column:span 1}.duo{padding:14px 8px 0;gap:8px}.duo img{width:46%;border-width:2px}h1{font-size:32px}h2{font-size:16px}.info{padding:9px}nav a,nav .chip{font-size:11px;padding:4px 7px}
 }
 
-.card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}.card a{touch-action:none;-webkit-tap-highlight-color:transparent}
 .card img{-webkit-user-drag:none;pointer-events:none}
 .card.dragging{z-index:40;cursor:grabbing;border-color:#f3d38b;box-shadow:0 34px 70px #000d,0 0 0 2px #f3d38b,0 0 44px #e879a666;transition:none}
 .grid.reordering .card:not(.dragging){animation:wiggle .28s ease-in-out infinite alternate}
@@ -57,7 +57,6 @@ nav .chip{color:#e8dcc8;background:#ffffff1c;border:1px solid #ffffff33}
   var grid=document.querySelector(".grid");
   if(!grid)return;
   var KEY="itan-office-order-v1";
-  // 저장된 순서 복원
   try{
     var saved=JSON.parse(localStorage.getItem(KEY)||"[]");
     if(Array.isArray(saved)&&saved.length){
@@ -71,53 +70,29 @@ nav .chip{color:#e8dcc8;background:#ffffff1c;border:1px solid #ffffff33}
     var ids=[].map.call(grid.querySelectorAll(".card"),function(c){return c.id;});
     try{localStorage.setItem(KEY,JSON.stringify(ids));}catch(e){}
   }
-  var pressTimer=null,startX=0,startY=0,dragCard=null,offX=0,offY=0,tx=0,ty=0,suppressClickUntil=0,activePointer=null;
+  var pressTimer=null,startX=0,startY=0,lastX=0,lastY=0,lastT=0,velY=0;
+  var dragCard=null,pressCard=null,offX=0,offY=0,tx=0,ty=0;
+  var suppressClickUntil=0,activePointer=null,scrolling=false,pointerType="",onLink=false;
+  var rafId=null,momentumId=null;
   function layoutRect(el){var r=el.getBoundingClientRect();return{left:r.left-(el===dragCard?tx:0),top:r.top-(el===dragCard?ty:0),right:r.right-(el===dragCard?tx:0),bottom:r.bottom-(el===dragCard?ty:0),width:r.width,height:r.height};}
   function applyTransform(){if(dragCard)dragCard.style.transform="translate("+tx+"px,"+ty+"px) scale(1.03)";}
+  function capture(el){try{if(el&&el.setPointerCapture&&activePointer!==null)el.setPointerCapture(activePointer);}catch(e){}}
   function beginDrag(card,x,y){
     dragCard=card;tx=0;ty=0;
     var r=card.getBoundingClientRect();offX=x-r.left;offY=y-r.top;
     card.classList.add("dragging");grid.classList.add("reordering");
+    capture(card);
     if(navigator.vibrate)navigator.vibrate(35);
     showToast("끌어서 옮기세요. 놓으면 저장돼요");
     applyTransform();
   }
-  function endDrag(){
-    if(!dragCard)return;
-    dragCard.classList.remove("dragging");dragCard.style.transform="";
-    grid.classList.remove("reordering");
-    dragCard=null;tx=0;ty=0;activePointer=null;
-    suppressClickUntil=Date.now()+400;
-    saveOrder();showToast("순서 저장했어요");
-  }
-  grid.addEventListener("contextmenu",function(e){if(e.target.closest(".card"))e.preventDefault();});
-  grid.addEventListener("click",function(e){
-    if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}
-  },true);
-  grid.addEventListener("pointerdown",function(e){
-    var card=e.target.closest(".card");
-    if(!card||e.target.closest("a"))return;
-    if(e.pointerType==="mouse"&&e.button!==0)return;
-    startX=e.clientX;startY=e.clientY;activePointer=e.pointerId;
-    clearTimeout(pressTimer);
-    pressTimer=setTimeout(function(){beginDrag(card,startX,startY);},450);
-  });
-  grid.addEventListener("pointermove",function(e){
-    if(activePointer!==null&&e.pointerId!==activePointer)return;
-    if(!dragCard){
-      if(Math.abs(e.clientX-startX)>10||Math.abs(e.clientY-startY)>10)clearTimeout(pressTimer);
-      return;
-    }
-    e.preventDefault();
-    // 화면 위/아래 끝에서는 자동 스크롤 (폰)
-    if(e.clientY<80)window.scrollBy(0,-14);
-    else if(e.clientY>window.innerHeight-80)window.scrollBy(0,14);
+  function moveDrag(x,y){
     // 포인터가 올라간 다른 카드와 자리 바꾸기
     var cards=grid.querySelectorAll(".card");
     for(var i=0;i<cards.length;i++){
       var other=cards[i];if(other===dragCard)continue;
       var r=other.getBoundingClientRect();
-      if(e.clientX>r.left+8&&e.clientX<r.right-8&&e.clientY>r.top+8&&e.clientY<r.bottom-8){
+      if(x>r.left+8&&x<r.right-8&&y>r.top+8&&y<r.bottom-8){
         var pos=dragCard.compareDocumentPosition(other);
         if(pos&Node.DOCUMENT_POSITION_FOLLOWING){grid.insertBefore(dragCard,other.nextSibling);}
         else{grid.insertBefore(dragCard,other);}
@@ -125,12 +100,91 @@ nav .chip{color:#e8dcc8;background:#ffffff1c;border:1px solid #ffffff33}
       }
     }
     var lr=layoutRect(dragCard);
-    tx=(e.clientX-offX)-lr.left;ty=(e.clientY-offY)-lr.top;
+    tx=(x-offX)-lr.left;ty=(y-offY)-lr.top;
     applyTransform();
+  }
+  function autoScrollLoop(){
+    rafId=null;
+    if(!dragCard)return;
+    var dy=0;
+    if(lastY<80)dy=-14;
+    else if(lastY>window.innerHeight-80)dy=14;
+    if(dy){window.scrollBy(0,dy);moveDrag(lastX,lastY);}
+    rafId=requestAnimationFrame(autoScrollLoop);
+  }
+  function endDrag(){
+    if(!dragCard)return;
+    dragCard.classList.remove("dragging");dragCard.style.transform="";
+    grid.classList.remove("reordering");
+    if(rafId)cancelAnimationFrame(rafId);rafId=null;
+    dragCard=null;tx=0;ty=0;
+    suppressClickUntil=Date.now()+500;
+    saveOrder();showToast("순서 저장했어요");
+  }
+  function startMomentum(){
+    if(Math.abs(velY)<0.25)return;
+    var v=velY*16; // px/frame approx
+    function step(){
+      momentumId=null;
+      v*=0.94;
+      if(Math.abs(v)<0.6)return;
+      window.scrollBy(0,-v);
+      momentumId=requestAnimationFrame(step);
+    }
+    momentumId=requestAnimationFrame(step);
+  }
+  grid.addEventListener("contextmenu",function(e){if(e.target.closest(".card"))e.preventDefault();});
+  grid.addEventListener("click",function(e){
+    if(Date.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}
+  },true);
+  grid.addEventListener("pointerdown",function(e){
+    var card=e.target.closest(".card");
+    if(!card)return;
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    if(momentumId){cancelAnimationFrame(momentumId);momentumId=null;}
+    pressCard=card;onLink=!!e.target.closest("a");
+    startX=lastX=e.clientX;startY=lastY=e.clientY;lastT=Date.now();velY=0;
+    activePointer=e.pointerId;pointerType=e.pointerType;scrolling=false;
+    clearTimeout(pressTimer);
+    if(!onLink){
+      pressTimer=setTimeout(function(){beginDrag(card,lastX,lastY);},350);
+    }
+  });
+  grid.addEventListener("pointermove",function(e){
+    if(activePointer===null||e.pointerId!==activePointer)return;
+    var now=Date.now(),dt=Math.max(1,now-lastT);
+    if(dragCard){
+      e.preventDefault();
+      lastX=e.clientX;lastY=e.clientY;lastT=now;
+      moveDrag(e.clientX,e.clientY);
+      if(!rafId)rafId=requestAnimationFrame(autoScrollLoop);
+      return;
+    }
+    var dx=e.clientX-startX,dy=e.clientY-startY;
+    if(!scrolling&&Math.abs(dx)<=14&&Math.abs(dy)<=14){
+      lastX=e.clientX;lastY=e.clientY;lastT=now;return;
+    }
+    // 꾹 누르기 전에 움직였으면 스크롤 의도: 타이머 취소하고 수동 스크롤
+    clearTimeout(pressTimer);
+    if(pointerType==="mouse"){lastX=e.clientX;lastY=e.clientY;lastT=now;return;}
+    if(!scrolling){scrolling=true;capture(pressCard);}
+    e.preventDefault();
+    velY=(e.clientY-lastY)/dt;
+    window.scrollBy(0,-(e.clientY-lastY));
+    lastX=e.clientX;lastY=e.clientY;lastT=now;
   },{passive:false});
-  function cancelPress(){clearTimeout(pressTimer);}
-  grid.addEventListener("pointerup",function(e){cancelPress();if(dragCard)endDrag();else activePointer=null;});
-  grid.addEventListener("pointercancel",function(){cancelPress();if(dragCard)endDrag();else activePointer=null;});
+  function finish(e,cancelled){
+    if(activePointer!==null&&e&&e.pointerId!==undefined&&e.pointerId!==activePointer)return;
+    clearTimeout(pressTimer);
+    if(dragCard)endDrag();
+    else if(scrolling){
+      suppressClickUntil=Date.now()+500;
+      if(!cancelled)startMomentum();
+    }
+    scrolling=false;pressCard=null;activePointer=null;pointerType="";onLink=false;
+  }
+  grid.addEventListener("pointerup",function(e){finish(e,false);});
+  grid.addEventListener("pointercancel",function(e){finish(e,true);});
 })();
 </script>
 </body></html>
