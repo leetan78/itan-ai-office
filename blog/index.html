@@ -604,12 +604,34 @@
   function escHtml(s){
     return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
+  var URL_RE = /https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&'()*+,;=%]+/g;
+  /* 본문 속 http(s) 주소를 <a href>로 감싼다 → 스마트에디터 ONE이 파란 클릭 링크(se-link)로 붙여넣음.
+     (링크 색은 네이버가 정하도록 인라인 색은 넣지 않고 표준 <a href target="_blank">만 쓴다) */
+  function linkifyEsc(t){
+    var out = '', last = 0, m;
+    URL_RE.lastIndex = 0;
+    while ((m = URL_RE.exec(t))){
+      var raw = m[0], trail = '';
+      var tm = raw.match(/[.,;:!?)\]}>"']+$/);
+      if (tm){ trail = tm[0]; raw = raw.slice(0, -trail.length); }
+      out += escHtml(t.slice(last, m.index));
+      if (raw){
+        out += '<a href="' + escHtml(raw).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener noreferrer">' + escHtml(raw) + '</a>';
+      }
+      out += escHtml(trail);
+      last = m.index + m[0].length;
+    }
+    out += escHtml(t.slice(last));
+    return out;
+  }
   function buildHtml(R){
     var bolds = R.boldLines || [];
     var rows = R.body.replace(/\s+$/, '').split('\n').map(function(line){
       var t = line.replace(/\s+$/, '');
       if (!t) return '<p style="text-align:center"><br></p>';
-      var inner = escHtml(t).replace(/^\s+/, function(m){ return new Array(m.length + 1).join('&nbsp;'); });
+      var lead = t.match(/^\s+/);
+      var body = lead ? t.slice(lead[0].length) : t;
+      var inner = (lead ? new Array(lead[0].length + 1).join('&nbsp;') : '') + linkifyEsc(body);
       if (bolds.indexOf(t) >= 0) inner = '<b>' + inner + '</b>';
       return '<p style="text-align:center">' + inner + '</p>';
     });
