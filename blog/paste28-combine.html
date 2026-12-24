@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28호 티스토리 본문 조합</title>
+<style>
+body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;padding:16px;background:#f7f8fa;color:#222}
+h1{font-size:18px;margin:0 0 8px}
+p.help{font-size:13px;color:#555;margin:0 0 12px;line-height:1.5}
+textarea{width:100%;box-sizing:border-box;height:150px;font-family:monospace;font-size:12px;padding:8px;border:1px solid #ccc;border-radius:6px;background:#fff}
+#out{height:170px}
+button{font-size:16px;padding:14px 20px;margin:10px 8px 10px 0;border:0;border-radius:8px;background:#1a73e8;color:#fff;font-weight:700;cursor:pointer}
+button.gray{background:#5f6368}
+#msg{font-size:15px;font-weight:700;color:#0b8043;min-height:22px;margin-top:6px}
+</style></head><body>
+<h1>28호 티스토리 본문 조합</h1>
+<p class="help">① 티스토리 HTML 모드에서 이미지 5장 토큰을 복사해 아래 칸에 붙여넣기<br>② [본문 조합하고 복사] 누르기 → ③ 티스토리 HTML 모드에서 Ctrl+A → Ctrl+V</p>
+<textarea id="tokens" placeholder="여기에 이미지 토큰 5개를 붙여넣으세요"></textarea>
+<button id="go">본문 조합하고 복사</button>
+<button id="raw" class="gray">템플릿만 복사</button>
+<textarea id="out" readonly></textarea>
+<div id="msg"></div>
+<script type="text/plain" id="tpl"><p style="padding:10px 12px;background:#f7f7f7;border-left:3px solid #f2c94c;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p>28호는 겨울옷과 이불을 <strong>손상 없이 오래 입는 방법</strong> 기준으로 정리했습니다.</p>
+<p>세탁은 한 번에 몰아서 하게 되고, 그 한 번을 잘못하면 옷이 상합니다. 그래서 이번엔 손질 도구를 세탁 전후 순서로 배치했습니다.</p>
+<p>저가 4종 합계 33,170원, 스팀 다리미까지 전체 130,280원입니다. 가격은 2026년 12월 쿠팡 판매가 기준이고, 쿠폰과 옵션에 따라 달라질 수 있어요.</p>
+[##_Image|kage@k3QY6/dJMcadErQbO/AAAAAAAAAAAAAAAAAAAAADnyXttXLnroLSADQN85Xj7iBwpfma4RfiptiI8RFuTM/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=z4kFFumqc6jv3lExythXiLbRonk%3D|CDM|1.3|{"originWidth":720,"originHeight":1280,"style":"alignCenter","filename":"p28_1.jpg"}_##]
+<h2>5종 요약표</h2>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;">
+<tr><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">제품</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">가격</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">쓰는 시점</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">소재 주의</th></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">필립스 심플 스탠드 스팀 다리미 1000 시리즈 STE1040/60</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>97,110원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">외출 전, 코트와 니트</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">울은 짧게, 멀리서</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">코멧 홈 메쉬 사각 세탁망 65 x 73 cm 2개</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>8,570원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">세탁 전</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">이불 한 장씩</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">홈플래닛 보풀제거기 DS02-LR-01</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>4,990원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">세탁 후, 착용 전</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">얇은 니트는 사용 금지</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">탐사 정전기 방지 스프레이 2개(500ml)</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>11,620원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">외출 직전</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">실크와 가죽 제외</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">코멧 사선컷팅 테이프 클리너 (핸들+리필 4개)</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>7,990원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">침구 교체 시</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">젖은 상태 사용 금지</td></tr>
+</table>
+<h2>1. 필립스 심플 스탠드 스팀 다리미 1000 시리즈 STE1040/60 — 97,110원</h2>
+<p><strong>분류</strong>: 스탠드형 스팀 다리미 / 9만 7천원대</p>
+[##_Image|kage@ba7cQz/dJMcajdOQRd/AAAAAAAAAAAAAAAAAAAAACgt_MLqzxNQSoa0JIp56UoR5Jr4kK_JDkmOPT0KOHXW/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=zntaG6v4gO8xYmcRknE3joIZ65c%3D|CDM|1.3|{"originWidth":720,"originHeight":1280,"style":"alignCenter","filename":"p28_5.jpg"}_##]
+<p><strong>구매 판단</strong> 겨울 외투는 세탁 주기가 깁니다. 세탁 대신 스팀으로 냄새와 구김을 관리하면 원단 손상을 줄이면서 착용감을 유지할 수 있습니다.</p>
+<p><strong>장점</strong></p>
+<p>· 옷을 걸어 둔 채로 위아래로 쓸 수 있어 코트에 적합합니다</p>
+<p>· 다리미판에 눌러 붙이지 않아 울 소재의 광택 손상이 적습니다</p>
+<p>· 물탱크가 커서 외투 두세 벌을 연속으로 처리합니다</p>
+<p><strong>단점</strong></p>
+<p>· 9만 7천원대라 부담이 있는 가격입니다</p>
+<p>· 자리를 차지하므로 수납 공간을 미리 정해야 합니다</p>
+<p>· 증기가 뜨거워 어린이와 반려동물을 멀리해야 합니다</p>
+<p><strong>가격 판단</strong> 코트와 정장을 자주 입는 집이라면 세탁소 비용을 대신합니다. 맨투맨과 패딩 위주라면 핸디형으로도 충분합니다.</p>
+<p><a href="https://link.coupang.com/a/jD1y579fdk?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 스팀 다리미</a></p>
+<h2>2. 코멧 홈 메쉬 사각 세탁망 65 x 73 cm 2개 — 8,570원</h2>
+<p><strong>분류</strong>: 메쉬 세탁망 / 2개(65×73cm)</p>
+[##_Image|kage@bXI41a/dJMcah8jbBQ/AAAAAAAAAAAAAAAAAAAAAN9y13T6DpQj1zRL26CpmEBeVRFyTMlCncj44LpmLC2s/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=GvcpmLQG%2Bxgb3zFd95x7IyKFZv8%3D|CDM|1.3|{"originWidth":720,"originHeight":1280,"style":"alignCenter","filename":"p28_4.jpg"}_##]
+<p><strong>구매 판단</strong> 겨울 이불은 부피가 커서 드럼 안에서 뭉칩니다. 뭉친 채로 세탁하면 헹굼이 부족해 눅눅한 냄새가 남습니다.</p>
+<p><strong>장점</strong></p>
+<p>· 이불이 고르게 퍼져 세제와 물이 골고루 닿습니다</p>
+<p>· 세탁기 벽에 눌려 생기는 자국을 줄입니다</p>
+<p>· 2개라 계절 이불을 나눠 쓸 수 있습니다</p>
+<p><strong>단점</strong></p>
+<p>· 망에 넣으면 드럼이 덜 차서 세탁 용량이 줄어듭니다</p>
+<p>· 지퍼를 잠그지 않으면 이불이 빠져나옵니다</p>
+<p>· 두꺼운 이불은 한 장씩만 넣어야 합니다</p>
+<p><strong>가격 판단</strong> 8,570원으로 이불 수명을 늘리는 품목입니다.</p>
+<p><a href="https://link.coupang.com/a/jD1yqcJnbg?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 이불 세탁망</a></p>
+<h2>3. 홈플래닛 보풀제거기 DS02-LR-01 — 4,990원</h2>
+<p><strong>분류</strong>: 보풀 제거기 / 소형</p>
+<p><strong>구매 판단</strong> 보풀을 손으로 뜯으면 원단이 늘어나고 그 자리에 보풀이 다시 생깁니다. 칼날로 표면만 정리하는 방식이 옷을 덜 상하게 합니다.</p>
+<p><strong>장점</strong></p>
+<p>· 니트, 코트, 소파까지 같은 방식으로 정리합니다</p>
+<p>· 작고 가벼워서 자리 이동이 자유롭습니다</p>
+<p>· 4,990원으로 여러 벌을 한 번에 처리합니다</p>
+<p><strong>단점</strong></p>
+<p>· 얇은 니트와 린넨에는 쓸 수 없습니다</p>
+<p>· 힘을 주면 원단에 자국이 남습니다</p>
+<p>· 칼날 덮개를 열어 자주 비워야 성능이 유지됩니다</p>
+<p><strong>가격 판단</strong> 한 겨울에 두세 번 쓰면 값이 뽑히는 도구입니다.</p>
+<p><a href="https://link.coupang.com/a/jD1wqs4Hvg?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 보풀제거기</a></p>
+<h2>4. 탐사 정전기 방지 스프레이 2개(500ml) — 11,620원</h2>
+<p><strong>분류</strong>: 의류용 정전기 방지 스프레이 / 2개(500ml)</p>
+[##_Image|kage@bM0dQM/dJMcagVKkhI/AAAAAAAAAAAAAAAAAAAAACbBr1p-KWlfRN21YrL33NvJdqxVVpVQW3QpBSHcJ_U2/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=ALDxItBkj211Xgr6TvjBHQnrRc4%3D|CDM|1.3|{"originWidth":720,"originHeight":1280,"style":"alignCenter","filename":"p28_2.jpg"}_##]
+<p><strong>구매 판단</strong> 겨울 실내는 습도가 낮아 정전기가 쉽게 생깁니다. 옷에 막을 만들어 전기가 쌓이는 것을 줄이는 방식입니다.</p>
+<p><strong>장점</strong></p>
+<p>· 겉옷 안쪽과 안감에 뿌리면 지직거림이 줄어듭니다</p>
+<p>· 2개라 현관과 옷장에 나눠 둘 수 있습니다</p>
+<p>· 향이 강하지 않아 외출 전에 부담이 없습니다</p>
+<p><strong>단점</strong></p>
+<p>· 가죽과 실크에는 얼룩이 남을 수 있습니다</p>
+<p>· 뿌린 직후 문지르면 효과가 떨어집니다</p>
+<p>· 습도가 매우 낮으면 하루면 다시 생깁니다</p>
+<p><strong>가격 판단</strong> 11,620원으로 겨울 외출 스트레스를 줄이는 품목입니다.</p>
+<p><a href="https://link.coupang.com/a/jD1w6xEh4u?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 정전기 방지제</a></p>
+<h2>5. 코멧 사선컷팅 테이프 클리너 (핸들+리필 4개) — 7,990원</h2>
+<p><strong>분류</strong>: 롤클리너 / 패브릭용</p>
+[##_Image|kage@yKp8i/dJMcag9bP4a/AAAAAAAAAAAAAAAAAAAAAGUPRfNu3_fHvDNjJwSCIv0PrPgcUHj5BuOJpmxlZOnk/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=EzK6ZRbbKmArRVAXVCrJxmbyKvw%3D|CDM|1.3|{"originWidth":720,"originHeight":1280,"style":"alignCenter","filename":"p28_3.jpg"}_##]
+<p><strong>구매 판단</strong> 겨울 이불은 세탁 주기가 길어 겉면에 먼지와 털이 쌓입니다. 덮개를 갈 때 한 번 훑는 것만으로 체감이 달라집니다.</p>
+<p><strong>장점</strong></p>
+<p>· 침대 한 면을 3분 안에 정리할 수 있습니다</p>
+<p>· 반려동물 털 제거에 효과적입니다</p>
+<p>· 7,990원이라 부담 없이 반복 구매할 수 있습니다</p>
+<p><strong>단점</strong></p>
+<p>· 접착면이 마르면 성능이 떨어집니다</p>
+<p>· 젖은 이불에는 사용할 수 없습니다</p>
+<p>· 사용한 면을 뜯어 내는 소모 방식입니다</p>
+<p><strong>가격 판단</strong> 가장 싼 가격에 가장 즉각적인 결과가 나오는 품목입니다.</p>
+<p><a href="https://link.coupang.com/a/jD1xNnYz5U?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 이불 롤클리너</a></p>
+<h2>예산별 조합</h2>
+<p><strong>7천 원 (이불부터)</strong> 롤클리너(7,990). 오늘 밤 바로 쓸 수 있는 것부터.</p>
+<p><strong>1만 7천 원 (옷 손질 기본)</strong> 보풀제거기(4,990) + 정전기 방지제(11,620) = <strong>16,610원</strong> 외출 전 10분 손질이 가능해집니다.</p>
+<p><strong>3만 원대 (세탁과 손질)</strong> 저가 4종 전부 = <strong>33,170원</strong> 세탁망, 보풀, 정전기, 이불 먼지가 한 번에 해결됩니다.</p>
+<p><strong>13만 원 (겨울옷 완성)</strong> 저가 4종에 스팀 다리미를 더해 <strong>130,280원</strong>.</p>
+<h2>구매 전 체크리스트</h2>
+<p>1. <strong>소재 표기</strong> — 울, 캐시미어, 린넨은 도구 사용 전에 표기를 확인하세요. 2. <strong>보풀제거기 사용 금지 소재</strong> — 얇은 니트, 레이스, 망사는 제외하세요. 3. <strong>세탁망 크기</strong> — 이불 펼친 크기가 아니라 접었을 때 부피로 고르세요. 4. <strong>스프레이 금지 소재</strong> — 가죽, 실크, 새틴은 피하세요. 5. <strong>스팀 다리미 보관</strong> — 물을 비우고 세워서 보관해야 냄새가 안 납니다.</p>
+<p>겨울철 실내 습도가 40% 아래로 내려가면 정전기가 심해집니다. 가습을 같이 하면 스프레이 없이도 증상이 줄어요.</p>
+<h2>짧은 Q&amp;A</h2>
+<p><strong>Q. 보풀제거기와 면도기 중 뭐가 낫나요?</strong></p>
+<p>A. 보풀제거기가 원단 손상이 적습니다. 면도기는 날 각도에 따라 원단을 긁어요.</p>
+<p><strong>Q. 이불은 세탁망 없이 돌려도 되나요?</strong></p>
+<p>A. 큰 이불은 뭉쳐서 헹굼이 부족해집니다. 세탁망이 없으면 세탁 시간을 한 단계 늘리세요.</p>
+<p><strong>Q. 스팀 다리미로 패딩도 될까요?</strong></p>
+<p>A. 겉감에 따라 다릅니다. 코팅 소재는 스팀을 멀리서 짧게 하세요.</p>
+<h2>정리</h2>
+<p>겨울옷은 관리 순서만 바꿔도 수명이 달라집니다. 세탁 전 망에 넣고, 세탁 후 보풀을 정리하고, 외출 전 스팀과 정전기. 저가 4종 33,170원, 스팀 다리미까지 130,280원이었습니다. 크리스마스 외출 전에 하나만 골라 써 보세용 ^^ 28호까지 함께해 주셔서 고맙습니다!</p>
+<p style="padding:10px 12px;background:#f7f7f7;border-left:3px solid #f2c94c;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></script>
+<script>
+function copyText(t, okMsg){
+  var out = document.getElementById('out');
+  out.value = t;
+  var msg = document.getElementById('msg');
+  function done(){ msg.textContent = okMsg + ' (' + t.length + '자)'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done).catch(function(){
+      out.focus(); out.select(); document.execCommand('copy'); done();
+    });
+  } else {
+    out.focus(); out.select(); document.execCommand('copy'); done();
+  }
+}
+document.getElementById('go').onclick = function(){
+  var raw = document.getElementById('tokens').value;
+  var tokens = [];
+  var re = /\[##_Image\|[\s\S]*?_##\]/g, m;
+  while ((m = re.exec(raw)) !== null) tokens.push(m[0]);
+  var body = document.getElementById('tpl').textContent;
+  for (var i = 1; i <= 5; i++) {
+    var t = tokens[i-1];
+    if (!t) { document.getElementById('msg').textContent = '이미지 토큰이 ' + tokens.length + '개뿐입니다. 5개를 복사해 주세요.'; return; }
+    if (body.indexOf('<p>[[IMG'+i+']]</p>') >= 0) body = body.replace('<p>[[IMG'+i+']]</p>', t);
+    else body = body.replace('[[IMG'+i+']]', t);
+  }
+  copyText(body, '조합 완료 · 클립보드에 복사됨');
+};
+document.getElementById('raw').onclick = function(){
+  copyText(document.getElementById('tpl').textContent, '템플릿 복사됨');
+};
+</script>
+<button id="full">최종 본문 바로 복사</button>
+<script>
+document.getElementById('full').onclick = function(){
+  var t = document.getElementById('tpl').textContent;
+  var out = document.getElementById('out'); out.value = t;
+  var msg = document.getElementById('msg');
+  function done(){ msg.textContent = '최종 본문 복사됨 (' + t.length + '자)'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(function(){ out.focus(); out.select(); document.execCommand('copy'); done(); });
+  else { out.focus(); out.select(); document.execCommand('copy'); done(); }
+};
+</script>
+</body></html>
