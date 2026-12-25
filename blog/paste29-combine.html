@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29호 티스토리 본문 조합</title>
+<style>
+body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0;padding:16px;background:#f7f8fa;color:#222}
+h1{font-size:18px;margin:0 0 8px}
+p.help{font-size:13px;color:#555;margin:0 0 12px;line-height:1.5}
+textarea{width:100%;box-sizing:border-box;height:150px;font-family:monospace;font-size:12px;padding:8px;border:1px solid #ccc;border-radius:6px;background:#fff}
+#out{height:170px}
+button{font-size:16px;padding:14px 20px;margin:10px 8px 10px 0;border:0;border-radius:8px;background:#1a73e8;color:#fff;font-weight:700;cursor:pointer}
+button.gray{background:#5f6368}
+#msg{font-size:15px;font-weight:700;color:#0b8043;min-height:22px;margin-top:6px}
+</style></head><body>
+<h1>29호 티스토리 본문 조합</h1>
+<p class="help">① 티스토리 HTML 모드에서 이미지 5장 토큰을 복사해 아래 칸에 붙여넣기<br>② [본문 조합하고 복사] 누르기 → ③ 티스토리 HTML 모드에서 Ctrl+A → Ctrl+V</p>
+<textarea id="tokens" placeholder="여기에 이미지 토큰 5개를 붙여넣으세요"></textarea>
+<button id="go">본문 조합하고 복사</button>
+<button id="raw" class="gray">템플릿만 복사</button>
+<textarea id="out" readonly></textarea>
+<div id="msg"></div>
+<script type="text/plain" id="tpl"><p style="padding:10px 12px;background:#f7f7f7;border-left:3px solid #f2c94c;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<p>29호는 겨울 설거지에서 <strong>손이 시리고, 물이 튀고, 발이 시린 세 가지</strong>를 먼저 잡는 순서로 골랐습니다.</p>
+<p>싱크대 앞에 서 있는 시간이 길어지는 계절이라, 비싼 것보다 매일 닿는 것부터 바꾸는 게 체감이 큽니다.</p>
+<p>저가 4종 합계 35,610원, 전기온수기까지 전체 137,910원입니다. 가격은 2026년 12월 쿠팡 판매가 기준이고, 쿠폰과 옵션에 따라 달라질 수 있어요.</p>
+<p>[##_Image|kage@nKAyT/dJMcaiF6Ydx/AAAAAAAAAAAAAAAAAAAAAP-r129RQFAIgMYsOYiqSGmRv-6mdUvXf7Xd5LkyDChO/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=Zo3Xqfl6bznYHilwI1fr94IwMD8%3D|CDM|1.3|{\"originWidth\":720,\"originHeight\":1280,\"style\":\"alignCenter\",\"filename\":\"p29_1.jpg\"}_##]</p>
+<h2>5종 요약표</h2>
+<table style="border-collapse:collapse;width:100%;margin:18px 0;">
+<tr><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">제품</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">가격</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">언제 쓰나</th><th style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;background:#f4f6f8;font-weight:bold;">핵심</th></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">크린랩 기모 고무장갑 5개(M)</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>8,980원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">설거지·청소·빨래</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">기모 안감, 5켤레</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">한샘 싱크대 실리콘 물막이 51.5cm</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>9,900원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">설거지하는 동안</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">앞태 물 튐 차단</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">다루오 PVC 쿠션 주방매트 (더블우드)</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>6,750원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">싱크대 앞에 서 있을 때</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">찬 바닥·피로 완화</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">코멧 스테인레스 사각 설거지통 10L</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>9,980원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">설거지 전 그릇 모을 때</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">기름진 그릇 불리기</td></tr>
+<tr><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">귀뚜라미 전기온수기 G15U 15리터</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;"><strong>102,300원</strong></td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">온수가 안 나올 때</td><td style="border:1px solid #dcdcdc;padding:9px 8px;text-align:center;">15L 저장식, 상향식</td></tr>
+</table>
+<h2>1. 귀뚜라미 전기온수기 G15U 15리터 — 102,300원</h2>
+<p><strong>분류</strong>: 전기온수기 / 15리터 저장식</p>
+<p>[##_Image|kage@c2pXtj/dJMcahgcjRB/AAAAAAAAAAAAAAAAAAAAAOhG5ZcwBGTdSUPELYaNdi7oGD3quFJf_ZtPBGPeGoiz/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=vTXDu6fP0SNY1dHUx04ZrywMIWo%3D|CDM|1.3|{\"originWidth\":700,\"originHeight\":1244,\"style\":\"alignCenter\",\"filename\":\"p29b_5.jpg\"}_##]</p>
+<p><strong>구매 판단</strong> 주방에 온수가 잘 안 나오면 장갑을 껴도 물은 차갑습니다. 물을 미리 데워 두는 저장식이라 설거지하는 동안 온도가 고른 편입니다.</p>
+<p><strong>장점</strong></p>
+<p>· 15리터를 미리 데워 두어 물 온도가 일정합니다</p>
+<p>· 상향식 바닥설치형이라 싱크대 옆에 두기 편합니다</p>
+<p>· 셀프설치 제품이라 설치 비용을 아낄 수 있습니다</p>
+<p><strong>단점</strong></p>
+<p>· 10만 원대라 부담이 있는 가격입니다</p>
+<p>· 전원과 수도 배관 연결이 필요해 처음엔 어렵습니다</p>
+<p>· 15리터는 주방·1인용이라 가족 샤워까지는 부족합니다</p>
+<p><strong>가격 판단</strong> 찬물이 계속 신경 쓰이는 집이라면 가장 확실한 해결책입니다. 온수가 이미 잘 나온다면 이 항목은 건너뛰어도 됩니다.</p>
+<p><a href="https://link.coupang.com/a/jHSk0qNx1g?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 전기온수기</a></p>
+<h2>2. 크린랩 기모 고무장갑 5개(M) — 8,980원</h2>
+<p><strong>분류</strong>: 기모 고무장갑 / 5켤레</p>
+<p><strong>구매 판단</strong> 얇은 고무장갑은 물 온도가 그대로 손에 전해집니다. 기모 안감이 그 사이를 한 겹 막아 주고, 손목까지 덮여서 손등이 젖을 일도 줄어요.</p>
+<p><strong>장점</strong></p>
+<p>· 기모 안감이라 손끝이 덜 시립니다</p>
+<p>· 5켤레라 설거지용·청소용·빨래용으로 나눠 쓸 수 있습니다</p>
+<p>· 손목이 덮여 물이 안쪽으로 덜 들어옵니다</p>
+<p><strong>단점</strong></p>
+<p>· 일반 고무장갑보다 살짝 두툼합니다</p>
+<p>· 안감이 젖으면 잘 안 말라 뒤집어 말려야 합니다</p>
+<p>· 뜨거운 물에 오래 담그면 안감이 상할 수 있습니다</p>
+<p><strong>가격 판단</strong> 8,980원으로 5켤레, 한 겨울 내내 돌려 쓰기 좋습니다.</p>
+<p><a href="https://link.coupang.com/a/jHSjMVMxZk?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 기모 고무장갑</a></p>
+<h2>3. 한샘 싱크대 실리콘 물막이 51.5cm — 9,900원</h2>
+<p><strong>분류</strong>: 실리콘 싱크대 물막이 / 51.5cm</p>
+<p>[##_Image|kage@bqUS7Y/dJMcabfB9Fw/AAAAAAAAAAAAAAAAAAAAAIMB3E9NrkOim7d7CBTIfMnZ-6kDA9kL3coeZqQltl43/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=Sr6Ced1kxlVPtnygysG3cBS8CFw%3D|CDM|1.3|{\"originWidth\":720,\"originHeight\":1280,\"style\":\"alignCenter\",\"filename\":\"p29_2.jpg\"}_##]</p>
+<p><strong>구매 판단</strong> 싱크대 앞턱이 낮아서 물이 자꾸 밖으로 튑니다. 물막이를 붙여 두면 튀는 물이 안쪽으로 떨어져 옷 앞이 덜 젖습니다.</p>
+<p><strong>장점</strong></p>
+<p>· 흡착 방식이라 못이나 공구 없이 붙입니다</p>
+<p>· 51.5cm로 일반 가정집 싱크대 앞폭에 대부분 맞습니다</p>
+<p>· 그레이 색이라 스테인리스 싱크대와 잘 어울립니다</p>
+<p><strong>단점</strong></p>
+<p>· 싱크대 앞 라인이 곡선이면 들뜨는 곳이 생깁니다</p>
+<p>· 붙이는 면에 물기·기름때가 있으면 흡착이 약해집니다</p>
+<p>· 한 달에 한 번씩 떼어 물때를 닦아야 합니다</p>
+<p><strong>가격 판단</strong> 9,900원으로 설거지할 때 옷을 지키는 품목입니다.</p>
+<p><a href="https://link.coupang.com/a/jHSiKgPPGe?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 싱크대 물막이</a></p>
+<h2>4. 다루오 PVC 쿠션 주방매트 (더블우드) — 6,750원</h2>
+<p><strong>분류</strong>: PVC 쿠션 주방매트 / 더블우드</p>
+<p>[##_Image|kage@cEwPqD/dJMcadY4y6q/AAAAAAAAAAAAAAAAAAAAAL1Vaz-MHh2cTs6fIx2V4FGAOPuzqQZEekxvd4ODRjDR/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=ZZpA2oNRaticITliOLb2fGm9TBk%3D|CDM|1.3|{\"originWidth\":720,\"originHeight\":1280,\"style\":\"alignCenter\",\"filename\":\"p29_3.jpg\"}_##]</p>
+<p><strong>구매 판단</strong> 겨울 싱크대 앞 타일 바닥은 생각보다 차갑습니다. 쿠션감 있는 매트를 깔아 두면 발이 바닥에서 한 두께만큼 떨어져 체감이 바로 달라집니다.</p>
+<p><strong>장점</strong></p>
+<p>· 쿠션감이 있어 오래 서 있어도 발이 덜 아픕니다</p>
+<p>· PVC라 튄 물을 닦기만 하면 됩니다</p>
+<p>· 우드 패턴이라 주방이 덜 차가워 보입니다</p>
+<p><strong>단점</strong></p>
+<p>· 물이 고인 채로 두면 미끄러울 수 있습니다</p>
+<p>· 두꺼운 카펫처럼 푹신한 소재는 아닙니다</p>
+<p>· 싱크대 문이 닿는 자리에는 깔 수 없습니다</p>
+<p><strong>가격 판단</strong> 6,750원으로 가장 가격이 낮고 체감이 바로 오는 품목입니다.</p>
+<p><a href="https://link.coupang.com/a/jHShM4T0X6?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 쿠션 주방매트</a></p>
+<h2>5. 코멧 스테인레스 사각 설거지통 10L — 9,980원</h2>
+<p><strong>분류</strong>: 스테인리스 설거지통 / 10L</p>
+<p>[##_Image|kage@CfDti/dJMcacZ6DgR/AAAAAAAAAAAAAAAAAAAAAC8AOloGMHnPBKCOh6nhyZjWi-Et-BP5cXdUtoC0LyHG/img.jpg?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&amp;expires=1798729199&amp;allow_ip=&amp;allow_referer=&amp;signature=KDv1Z7RgxoR3wUY3rtcJdTDkoMc%3D|CDM|1.3|{\"originWidth\":700,\"originHeight\":1244,\"style\":\"alignCenter\",\"filename\":\"p29b_4.jpg\"}_##]</p>
+<p><strong>구매 판단</strong> 연말에 기름진 그릇을 싱크대에 바로 쌓으면 배수구 근처가 금방 미끌미끌해집니다. 설거지통에 모아 불려 두면 기름기가 잘 빠지고 싱크대도 덜 더러워집니다.</p>
+<p><strong>장점</strong></p>
+<p>· 10L라 그릇을 제법 많이 담아 둘 수 있습니다</p>
+<p>· 스테인리스라 뜨거운 물에도 변형이 적습니다</p>
+<p>· 사각형이라 싱크대 안이나 옆에 두기 좋습니다</p>
+<p><strong>단점</strong></p>
+<p>· 물을 채운 채로 두면 무겁습니다</p>
+<p>· 기울여 말리지 않으면 물때가 남습니다</p>
+<p>· 배수구를 막고 그대로 두면 물이 고입니다</p>
+<p><strong>가격 판단</strong> 9,980원으로 설거지 전후 정리를 한 번에 잡아 주는 품목입니다.</p>
+<p><a href="https://link.coupang.com/a/jHSeIDWkpM?subid=tistory" target="_blank" rel="noopener">👉 쿠팡 최저가 확인하기 — 설거지통</a></p>
+<h2>예산별 조합</h2>
+<p><strong>7천 원 (발 시림부터)</strong> 쿠션 주방매트(6,750). 오늘 저녁 설거지부터 바로 써볼 수 있는 것.</p>
+<p><strong>1만 6천 원 (손·발 시림)</strong> 기모 고무장갑(8,980) + 쿠션 주방매트(6,750) = <strong>15,730원</strong> 손끝과 발끝이 같이 따뜻해집니다.</p>
+<p><strong>3만 5천 원대 (겨울 설거지 기본)</strong> 저가 4종 전부 = <strong>35,610원</strong> 장갑, 물막이, 매트, 설거지통이 한 번에 해결됩니다.</p>
+<p><strong>13만 원대 (찬물까지)</strong> 저가 4종에 전기온수기를 더해 <strong>137,910원</strong>.</p>
+<h2>구매 전 체크리스트</h2>
+<p>1. <strong>싱크대 앞면 상태</strong> — 물막이는 앞면이 평평한지 먼저 확인하세요. 2. <strong>장갑 사이즈</strong> — 손목 밴드가 있는 제품은 한 사이즈 여유 있게 고르세요. 3. <strong>매트 두께와 문 여닫이</strong> — 싱크대 문이 닿는 자리인지 보세요. 4. <strong>설거지통 크기</strong> — 10L는 그릇 10~15개 정도가 들어가는 크기입니다. 5. <strong>온수기 용량</strong> — 주방 설거지만이면 15리터, 샤워까지 하면 30리터 이상을 보세요.</p>
+<p>겨울에는 손끝과 발끝처럼 말단이 먼저 시립니다. 장갑과 매트로 버티는 것도 좋지만, 온수가 안 나온다면 온수기가 근본 해결이에요.</p>
+<h2>짧은 Q&amp;A</h2>
+<p><strong>Q. 기모 고무장갑은 두껍지 않나요?</strong></p>
+<p>A. 일반 고무장갑보다 살짝 두툼합니다. 대신 손목이 길어서 물이 안쪽으로 덜 들어와요.</p>
+<p><strong>Q. 물막이를 붙였는데 자꾸 떨어져요.</strong></p>
+<p>A. 붙이는 면의 물기와 기름때를 닦고 완전히 말린 뒤 다시 붙여 보세요.</p>
+<p><strong>Q. 전기온수기 셀프 설치가 어렵나요?</strong></p>
+<p>A. 바닥에 두는 상향식이라 설치는 어렵지 않습니다. 다만 전원과 수도 배관을 연결해야 하니 처음이라면 기사님께 맡기세요.</p>
+<h2>정리</h2>
+<p>겨울 설거지는 장갑과 매트만 바꿔도 체감이 커집니다. 손 시림, 물 튐, 발 시림을 먼저 잡고 남은 건 설거지통과 온수기 순서예요. 저가 4종 35,610원, 전기온수기까지 137,910원이었습니다. 오늘 저녁 설거지부터 하나만 바꿔 보세용 ^^</p>
+<p style="padding:10px 12px;background:#f7f7f7;border-left:3px solid #f2c94c;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></script>
+<script>
+function copyText(t, okMsg){
+  var out = document.getElementById('out');
+  out.value = t;
+  var msg = document.getElementById('msg');
+  function done(){ msg.textContent = okMsg + ' (' + t.length + '자)'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(done).catch(function(){
+      out.focus(); out.select(); document.execCommand('copy'); done();
+    });
+  } else {
+    out.focus(); out.select(); document.execCommand('copy'); done();
+  }
+}
+document.getElementById('go').onclick = function(){
+  var raw = document.getElementById('tokens').value;
+  var tokens = [];
+  var re = /\[##_Image\|[\s\S]*?_##\]/g, m;
+  while ((m = re.exec(raw)) !== null) tokens.push(m[0]);
+  var body = document.getElementById('tpl').textContent;
+  for (var i = 1; i <= 5; i++) {
+    var t = tokens[i-1];
+    if (!t) { document.getElementById('msg').textContent = '이미지 토큰이 ' + tokens.length + '개뿐입니다. 5개를 복사해 주세요.'; return; }
+    if (body.indexOf('<p>[[IMG'+i+']]</p>') >= 0) body = body.replace('<p>[[IMG'+i+']]</p>', t);
+    else body = body.replace('[[IMG'+i+']]', t);
+  }
+  copyText(body, '조합 완료 · 클립보드에 복사됨');
+};
+document.getElementById('raw').onclick = function(){
+  copyText(document.getElementById('tpl').textContent, '템플릿 복사됨');
+};
+</script>
+<button id="full">최종 본문 바로 복사</button>
+<script>
+document.getElementById('full').onclick = function(){
+  var t = document.getElementById('tpl').textContent;
+  var out = document.getElementById('out'); out.value = t;
+  var msg = document.getElementById('msg');
+  function done(){ msg.textContent = '최종 본문 복사됨 (' + t.length + '자)'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(function(){ out.focus(); out.select(); document.execCommand('copy'); done(); });
+  else { out.focus(); out.select(); document.execCommand('copy'); done(); }
+};
+</script>
+</body></html>
