@@ -108,6 +108,20 @@ body.drag-lock{overflow:hidden;overscroll-behavior:none}
  .tick{flex-basis:calc(50% - 4px)}
  h2{white-space:normal}
 }
+
+/* 2026-12-26 꾹눌러 끌기 + 헤어팀 등 카드 가림 수정 */
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{min-width:0}
+.info{max-height:100%}
+.info h2{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.15}
+nav a,nav .chip{white-space:nowrap}
+.card.pressing{transform:scale(.985);border-color:#ffe6a3;box-shadow:0 0 0 2px #f3c969,0 24px 55px #000c}
+@media(min-width:1024px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:250px}
+ .card{min-height:250px}
+}
+@media(max-width:1023px) and (min-width:761px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:280px}}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.card{min-height:310px}nav a,nav .chip{font-size:10.5px;padding:3px 6px}}
 </style></head><body><div class="wrap">
 <header class="top">
 <section class="panel"><div class="eyebrow">ITAN AI OFFICE · LIVE</div><h1>한눈에 보는 <em>AI 사무실</em></h1><p class="sub">전 팀 캐릭터와 바로가기 링크를 한 화면에 모았어요. 카드를 꾹 눌러 끌면 순서를 바꿀 수 있어요.</p></section>
@@ -258,20 +272,22 @@ body.drag-lock{overflow:hidden;overscroll-behavior:none}
     card.addEventListener("pointerdown",function(e){
       if(drag||press)return;
       if(e.pointerType==="mouse"&&e.button!==0)return;
-      if(e.target.closest("a"))return; // 바로가기 링크는 그대로
+      card.classList.add("pressing");
       press={card:card,id:e.pointerId,x:e.clientX,y:e.clientY,
         timer:setTimeout(function(){
           if(!press)return;
           var p=press;press=null;
+          p.card.classList.remove("pressing");
+          suppressClickUntil=Date.now()+600;
           startDrag(p.card,p.x,p.y);
-        },450)};
+        },380)};
     });
   });
 
   document.addEventListener("pointermove",function(e){
     if(press&&e.pointerId===press.id){
       if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>10){
-        clearTimeout(press.timer);press=null; // 스크롤/이동이면 취소
+        clearTimeout(press.timer);press.card.classList.remove("pressing");press=null;
       }
       return;
     }
@@ -283,7 +299,7 @@ body.drag-lock{overflow:hidden;overscroll-behavior:none}
   },{passive:false});
 
   function release(e){
-    if(press&&e.pointerId===press.id){clearTimeout(press.timer);press=null;}
+    if(press&&e.pointerId===press.id){clearTimeout(press.timer);press.card.classList.remove("pressing");press=null;}
     if(drag)endDrag();
   }
   document.addEventListener("pointerup",release);
